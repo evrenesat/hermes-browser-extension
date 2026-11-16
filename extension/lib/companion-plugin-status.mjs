@@ -49,6 +49,13 @@ export const COMPANION_CONTROL_REGISTER_PATH = `/api/plugins/${COMPANION_PLUGIN_
 // The plugin version this extension build expects. companion-plugin/plugin.yaml
 // carries the same value and a test keeps the two equal: bump them together.
 export const COMPANION_EXPECTED_VERSION = '0.4.0';
+// Tools a NEWER plugin may ship that an older copy legitimately lacks: their
+// absence must not demote the plugin to outdated, because every feature the
+// extension already uses (context upload, control) keeps working.
+export const COMPANION_OPTIONAL_TOOLS = Object.freeze([
+  'browser_get_capture_chunk',
+]);
+
 export const COMPANION_EXPECTED_TOOLS = Object.freeze([
   'browser_clear_context',
   'browser_context_journal',
@@ -145,18 +152,19 @@ function stringList(value) {
  * plugin's own words and `missing` is what this extension expects and the
  * plugin did not list.
  */
-export function parseCompanionStatusPayload(payload, { expectedTools = COMPANION_EXPECTED_TOOLS } = {}) {
+export function parseCompanionStatusPayload(payload, { expectedTools = COMPANION_EXPECTED_TOOLS, optionalTools = COMPANION_OPTIONAL_TOOLS } = {}) {
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return { ok: false };
   if (payload.object !== COMPANION_STATUS_OBJECT || payload.plugin !== COMPANION_PLUGIN_NAME) return { ok: false };
   const tools = stringList(payload.tools);
   const have = new Set(tools);
+  const optionalSet = new Set(optionalTools);
   return {
     ok: true,
     version: clean(payload.version),
     profile: clean(payload.profile),
     tools,
     routes: stringList(payload.routes),
-    missing: expectedTools.filter((name) => !have.has(name)),
+    missing: expectedTools.filter((name) => !have.has(name) && !optionalSet.has(name)),
   };
 }
 

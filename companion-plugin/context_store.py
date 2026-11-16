@@ -566,10 +566,14 @@ class BrowserContextStore:
             metadata = self._metadata(record)
             # A turn naming a capture (re)binds it to this session's fence, so
             # browser_get_capture_chunk stays readable across turns. Both the
-            # full-turn and the reference-adoption paths go through here.
-            capture = metadata.get("capture") or {}
+            # full-turn and the reference-adoption paths go through here. When
+            # binding fails (expired pending upload, another session's fence),
+            # the metadata stays empty so no notice ever points at an
+            # unreachable capture id.
+            capture = metadata.pop("capture", {}) or {}
             if isinstance(capture, dict) and capture.get("id"):
-                self.captures.adopt_or_refresh(capture.get("id"), owner)
+                if self.captures.adopt_or_refresh(capture.get("id"), owner):
+                    metadata["capture"] = capture
             return metadata
 
     # -- Side-channel upload (the extension's HTTP route) ------------------

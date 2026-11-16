@@ -215,7 +215,7 @@ def make_capture_upload_handler(adapter: Any) -> Callable[..., Any]:
             return _error(400, "invalid_capture", "The body must be UTF-8 JSON with a text field.")
         if not isinstance(payload, dict) or not isinstance(payload.get("text"), str):
             return _error(400, "invalid_capture", "The body must be UTF-8 JSON with a text field.")
-        stored = lp.store.captures.upload(session, payload["text"])
+        stored = lp.store.captures.upload(session, payload["text"], clipped=payload.get("clipped") is True)
         if not stored.get("available"):
             return _error(422, "capture_unusable", str(stored.get("reason") or "The capture was not stored."), )
         return web.json_response(

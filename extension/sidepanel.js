@@ -28467,7 +28467,7 @@ async function askHermes(userText, turnAttachments = [...attachments], turnOptio
     // unchanged (the plugin refreshes the binding on every turn that names it).
     // Fail-soft: any problem sends the turn exactly as it would have been
     // without chunking, and the dashboard-WS transport is untouched.
-    let pageContextForEnvelope = context.pageContext;
+    const currentSessionId = String(settings.sessionId || '').trim();
     const captureTextForTurn = String(context.pageContext?.captureText || '');
     if (settings.contextDepth === 'full' && settings.includePageText !== false && !dashboardTransport && captureTextForTurn) {
       const capturePlanFor = () => {
@@ -28481,12 +28481,12 @@ async function askHermes(userText, turnAttachments = [...attachments], turnOptio
         capturePlan = capturePlanFor();
       }
       if (capturePlan === 'upload') {
-        const fingerprint = captureTextFingerprint(captureTextForTurn);
+        const fingerprint = `${currentSessionId}:${captureTextFingerprint(captureTextForTurn)}`;
         const reused = captureIdForFingerprint(fingerprint);
         if (reused) {
           context.pageContext = { ...context.pageContext, capture: { id: reused.id, chunkChars: reused.chunkChars } };
         } else {
-          const uploaded = await uploadCompanionCapture({ fetchFn: (path, init) => apiFetch(path, init), sessionId: currentSessionId, text: captureTextForTurn });
+          const uploaded = await uploadCompanionCapture({ fetchFn: (path, init) => apiFetch(path, init), sessionId: currentSessionId, text: captureTextForTurn, clipped: context.pageContext?.captureClipped === true });
           if (uploaded.ok) {
             rememberCaptureForFingerprint(fingerprint, uploaded);
             context.pageContext = { ...context.pageContext, capture: { id: uploaded.capture_id, chunkChars: uploaded.chunk_chars } };
@@ -28512,7 +28512,6 @@ async function askHermes(userText, turnAttachments = [...attachments], turnOptio
       basePromptText = resolved?.prompt || userText;
     }
     if (!runIsViewed()) throw new Error('Session changed before submission. The original draft is held and was not sent.');
-    const currentSessionId = String(settings.sessionId || '').trim();
     const profileContextHandoff = profileContextHandoffForSession(settings, currentSessionId);
     const outboundUserText = profileContextHandoff
       ? `${profileContextHandoff}\n\n[New profile message]\n${basePromptText}`

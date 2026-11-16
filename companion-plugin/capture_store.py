@@ -27,6 +27,7 @@ DEFAULT_MAX_CAPTURES = 32
 DEFAULT_MAX_CAPTURES_PER_SESSION = 2
 DEFAULT_MAX_CAPTURE_CHARS = 512_000
 DEFAULT_MAX_CAPTURE_BYTES = 3_000_000
+DEFAULT_MAX_CAPTURE_TOTAL_BYTES = 48_000_000
 DEFAULT_CHUNK_CHARS = 24_000
 MIN_CHUNK_CHARS = 4_000
 MAX_CHUNK_CHARS = 64_000
@@ -95,6 +96,7 @@ class CaptureStore:
         max_per_session: int = DEFAULT_MAX_CAPTURES_PER_SESSION,
         max_chars: int = DEFAULT_MAX_CAPTURE_CHARS,
         max_bytes: int = DEFAULT_MAX_CAPTURE_BYTES,
+        max_total_bytes: int = DEFAULT_MAX_CAPTURE_TOTAL_BYTES,
         chunk_chars: int = DEFAULT_CHUNK_CHARS,
         clock: Callable[[], float] = time,
     ) -> None:
@@ -104,6 +106,7 @@ class CaptureStore:
         self._max_per_session = max(1, int(max_per_session))
         self._max_chars = max(1000, int(max_chars))
         self._max_bytes = max(1000, int(max_bytes))
+        self._max_total_bytes = max(self._max_bytes, int(max_total_bytes))
         self._chunk_chars = max(MIN_CHUNK_CHARS, min(MAX_CHUNK_CHARS, int(chunk_chars)))
         self._clock = clock
         self._enabled = True
@@ -144,8 +147,14 @@ class CaptureStore:
         same = [cid for cid, capture in self._captures.items() if capture.fence == fence]
         while len(same) > self._max_per_session:
             self._captures.pop(same.pop(0), None)
+        # Aggregate byte ceiling across every adopted capture: evict oldest
+        # (per-session caps first) until the shelf fits the configured budget.
+        total = sum(len(capture.text.encode("utf-8", "ignore")) for capture in self._captures.values())
+        while total > self._max_total_bytes and self._captures:
+            oldest_id = next(iter(self._captures))
+            total -= len(self._captures.pop(oldest_id).text.encode("utf-8", "ignore"))
 
-    def upload(self, session_id: Any, text: Any) -> dict[str, Any]:
+    def upload(self, session_id: Any, text: Any, clipped: bool = False) -> dict[str, Any]:
         """Park one uploaded capture for ``session_id``; metadata-only answer."""
         if not self._enabled:
             return {"available": False, "reason": "Capture chunking is disabled."}
@@ -169,7 +178,7 @@ class CaptureStore:
                 session_id=session,
                 text=text,
                 total_chars=len(text),
-                clipped=False,
+                clipped=bool(clipped),
                 created_at=now,
                 expires_at=now + self._upload_ttl_seconds,
             )
@@ -207,7 +216,7 @@ class CaptureStore:
         now = self._clock()
         with self._lock:
             self._prune_locked(now)
-            pending = self._pending.pop((owner.session_id, normalized_id), None)
+            pending = self._pending.pop((_trusted(owner.session_id), normalized_id), None)
             if pending is not None:
                 text = pending.text
                 pending.text = ""

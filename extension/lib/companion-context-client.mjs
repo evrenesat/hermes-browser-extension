@@ -199,7 +199,7 @@ export function companionCapturePlan(probe, { dashboardTransport = false, sessio
  * opaque capture id the envelope must name. Bounded and never throws: any
  * problem returns `{ ok: false }` and the turn goes out without chunking.
  */
-export async function uploadCompanionCapture({ fetchFn, sessionId, text, timeoutMs = DEFAULT_TIMEOUT_MS } = {}) {
+export async function uploadCompanionCapture({ fetchFn, sessionId, text, clipped = false, timeoutMs = DEFAULT_TIMEOUT_MS } = {}) {
   try {
     const captureText = String(text || '');
     if (typeof fetchFn !== 'function' || !clean(sessionId) || !captureText.trim() || captureText.length > MAX_CAPTURE_BODY_CHARS) {
@@ -208,7 +208,7 @@ export async function uploadCompanionCapture({ fetchFn, sessionId, text, timeout
     const response = await fetchFn(COMPANION_CAPTURE_UPLOAD_PATH, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', [COMPANION_SESSION_HEADER]: sessionId },
-      body: JSON.stringify({ text: captureText }),
+      body: JSON.stringify({ text: captureText, clipped: clipped === true }),
       signal: timeoutSignal(timeoutMs),
     });
     if (!response?.ok) return { ok: false, status: Number(response?.status) || 0, error: 'capture-upload-refused' };

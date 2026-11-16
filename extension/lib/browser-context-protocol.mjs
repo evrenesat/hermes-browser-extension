@@ -352,13 +352,25 @@ function normalizeAttachment(attachment = {}) {
 // chunk offsets line up by construction. captureText itself never enters the
 // serialized envelope; it travels to the companion plugin through its own
 // upload route.
+// Code-point counts keep the capture block's numbers aligned with the
+// companion plugin's Python-side string indexing (JS .length counts UTF-16
+// units, which diverges on astral characters like emoji).
+function codePointLength(value = '') {
+  let count = 0;
+  for (let index = 0; index < value.length; index += 1) {
+    if (value.codePointAt(index) > 0xffff) index += 1;
+    count += 1;
+  }
+  return count;
+}
+
 function normalizeCaptureBlock(pageContext = {}, captureProcessed = '', normalLimit = 0) {
   const id = String(pageContext?.capture?.id || '');
   if (!captureProcessed || captureProcessed.length <= normalLimit || !id) return null;
   return {
     id: id.slice(0, BROWSER_CONTEXT_TURN_BUDGETS.captureIdChars),
-    totalChars: captureProcessed.length,
-    deliveredChars: Math.min(captureProcessed.length, normalLimit),
+    totalChars: codePointLength(captureProcessed),
+    deliveredChars: codePointLength(captureProcessed.slice(0, normalLimit)),
     chunkChars: BROWSER_CONTEXT_TURN_BUDGETS.captureChunkChars,
   };
 }
@@ -367,8 +379,11 @@ function normalizeProtocolPageContext(pageContext = {}, settings = DEFAULT_BROWS
   const mergedSettings = protocolSettings(settings);
   const normalLimit = contextCharLimit(mergedSettings.contextDepth);
   const captureTextRaw = mergedSettings.includePageText ? String(pageContext?.captureText || '') : '';
+  // captureText arrives already normalize+redacted from the extractor (one
+  // shared pipeline, so offsets match the stored capture 1:1); the protocol
+  // treats it as final and only bounds it.
   const captureProcessed = captureTextRaw
-    ? clampText(redactSensitiveText(normalizeReadableWhitespace(captureTextRaw)), BROWSER_CONTEXT_CAPTURE_MAX_CHARS + 32).slice(0, BROWSER_CONTEXT_CAPTURE_MAX_CHARS)
+    ? captureTextRaw.slice(0, BROWSER_CONTEXT_CAPTURE_MAX_CHARS)
     : '';
   return {
     restricted: Boolean(pageContext?.restricted),
@@ -1050,6 +1065,10 @@ function reduceEnvelopeToSerializedBudget(envelope, state) {
     }
     page[key] = prior.slice(0, low);
     if (key === 'text' && page.extraction) page.extraction.truncated = true;
+    // A reducer cut changes how much page text the envelope actually carries;
+    // capture.deliveredChars must track it or the notice's resume offset
+    // points past a gap the model never received.
+    if (key === 'text' && page.capture) page.capture.deliveredChars = codePointLength(prior.slice(0, low));
     recordTruncation(state, source, prior.length - low);
   }
   if (size() > BROWSER_CONTEXT_TURN_BUDGETS.totalSerializedChars && page?.meta) {

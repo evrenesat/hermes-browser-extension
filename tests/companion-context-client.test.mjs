@@ -248,7 +248,7 @@ test('uploadCompanionCapture: happy path, bounds, and never-throw', async () => 
   assert.equal(calls[0].path, COMPANION_CAPTURE_UPLOAD_PATH);
   assert.equal(calls[0].init.method, 'POST');
   assert.equal(calls[0].init.headers['X-Hermes-Session-Id'], 'session-1');
-  assert.deepEqual(JSON.parse(calls[0].init.body), { text: 'page text' });
+  assert.deepEqual(JSON.parse(calls[0].init.body), { text: 'page text', clipped: false });
 
   const refused = await uploadCompanionCapture({ fetchFn: async () => ({ ok: false, status: 413 }), sessionId: 's', text: 'page' });
   assert.equal(refused.ok, false);
@@ -284,4 +284,29 @@ test('companionCapturePlan: fresh proven route uploads; dashboard, missing sessi
   assert.equal(companionCapturePlan(probe, { sessionId: '' }), 'skip');
   assert.equal(companionCapturePlan({ ...probe, routes: [] }, { sessionId: 's' }), 'skip', 'an older plugin without the route skips');
   assert.equal(companionCapturePlan({ ...probe, checkedAt: Date.now() - 10 * 60 * 1000 }, { sessionId: 's' }), 'reprobe');
+});
+
+test('uploadCompanionCapture forwards the clipped flag and the plan gates on optional-tool readiness', async () => {
+  const calls = [];
+  const fetchFn = async (path, init) => {
+    calls.push(JSON.parse(init.body));
+    return { ok: true, status: 200, json: async () => ({ object: 'hermes.browser_companion.capture_upload', plugin: 'hermes-browser-extension', capture_id: 'b'.repeat(32), chunk_chars: 24000 }) };
+  };
+  const result = await uploadCompanionCapture({ fetchFn, sessionId: 's', text: 'page', clipped: true });
+  assert.equal(result.ok, true);
+  assert.equal(calls[0].clipped, true);
+
+  // An old plugin (7 required tools, no capture tool, no capture route) stays
+  // ready for its existing features: the capture plan skips, the reference
+  // upload plan still uploads.
+  const oldPluginProbe = {
+    state: COMPANION_STATES.ready,
+    via: 'route',
+    version: '0.4.0',
+    tools: ['browser_clear_context', 'browser_context_journal', 'browser_context_status', 'browser_control_status', 'browser_event_log', 'browser_get_context', 'browser_text_utility'],
+    routes: ['/api/plugins/hermes-browser-extension/status', '/api/plugins/hermes-browser-extension/context', '/api/plugins/hermes-browser-extension/context/status', '/api/plugins/hermes-browser-extension/actions'],
+    checkedAt: Date.now(),
+  };
+  assert.equal(companionCapturePlan(oldPluginProbe, { sessionId: 's' }), 'skip', 'old plugin: capture skips');
+  assert.equal(companionUploadPlan(oldPluginProbe, { deliveryMode: 'reference', sessionId: 's' }), 'upload', 'old plugin: reference upload keeps working');
 });

@@ -598,4 +598,64 @@ test('capture block: oversized capture text is bounded and long ids clamp', () =
   assert.equal(page.capture.totalChars, 512_000);
   assert.equal(page.text, 'k'.repeat(40_000));
   assert.ok(envelope.source_receipt.budgets.serialized_chars <= BROWSER_CONTEXT_TURN_BUDGETS.totalSerializedChars);
+});test('capture block: the envelope reducer keeps deliveredChars in sync when it cuts the page text', () => {
+  const envelope = buildBrowserTurnEnvelope({
+    humanInput: 'y'.repeat(6_000),
+    activeTab: { id: 7, title: 'Thread', url: 'https://old.reddit.com/r/LocalLLaMA/comments/abc/' },
+    tabs: [{ id: 7, active: true, title: 'Thread', url: 'https://old.reddit.com/r/LocalLLaMA/comments/abc/' }],
+    pageContext: {
+      text: 'z'.repeat(45_000),
+      captureText: 'z'.repeat(45_000),
+      selectedText: 's'.repeat(6_000),
+      youtubeTranscript: 't'.repeat(6_000),
+      capture: { id: 'c'.repeat(32), totalChars: 45_000, deliveredChars: 40_000, chunkChars: 24_000 },
+    },
+    settings: { ...BASE_SETTINGS, contextDepth: 'full' },
+  });
+  const page = envelope.browser_context.payload.pageContext;
+  // With a max human input the serialized envelope overflows the 48k budget;
+  // the reducer cuts the page text and the capture block must track the cut.
+  const delivered = page.text.length;
+  assert.ok(delivered < 40_000, 'the reducer actually cut the page text');
+  assert.equal(page.capture.deliveredChars, delivered);
+  assert.ok(envelope.source_receipt.truncation.any);
+  assert.ok(envelope.source_receipt.budgets.serialized_chars <= BROWSER_CONTEXT_TURN_BUDGETS.totalSerializedChars);
+});
+
+test('capture block: astral characters count as one char so plugin offsets stay aligned', () => {
+  // 40,000 emoji are 80,000 UTF-16 units; the block numbers must be code points.
+  const emoji = String.fromCodePoint(0x1f600).repeat(40_000);
+  const envelope = buildBrowserTurnEnvelope({
+    humanInput: 'hi',
+    activeTab: { id: 7, title: 'Page', url: 'https://example.com/' },
+    pageContext: {
+      text: emoji.slice(0, 40_000),
+      captureText: emoji,
+      capture: { id: 'd'.repeat(32) },
+    },
+    settings: { ...BASE_SETTINGS, contextDepth: 'full' },
+  });
+  const page = envelope.browser_context.payload.pageContext;
+  assert.equal(page.capture.totalChars, 40_000);
+  assert.equal(page.capture.deliveredChars, 20_000, 'the delivered head is 40k UTF-16 units = 20k code points');
+});
+
+test('optional tools: a plugin missing only browser_get_capture_chunk stays ready', async () => {
+  const { parseCompanionStatusPayload } = await import('../extension/lib/companion-plugin-status.mjs');
+  const parsed = parseCompanionStatusPayload({
+    object: 'hermes.browser_companion.status',
+    plugin: 'hermes-browser-extension',
+    version: '0.4.0',
+    tools: ['browser_clear_context', 'browser_context_journal', 'browser_context_status', 'browser_control_status', 'browser_event_log', 'browser_get_context', 'browser_text_utility'],
+    routes: [],
+  });
+  assert.deepEqual(parsed.missing, [], 'the capture tool is optional, not missing');
+  const parsedRequired = parseCompanionStatusPayload({
+    object: 'hermes.browser_companion.status',
+    plugin: 'hermes-browser-extension',
+    version: '0.4.0',
+    tools: ['browser_clear_context', 'browser_context_journal', 'browser_context_status', 'browser_control_status', 'browser_event_log', 'browser_text_utility'],
+    routes: [],
+  });
+  assert.deepEqual(parsedRequired.missing, ['browser_get_context'], 'a required tool still counts as missing');
 });
