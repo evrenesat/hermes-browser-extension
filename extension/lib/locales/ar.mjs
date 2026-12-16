@@ -2315,4 +2315,10 @@ export default Object.freeze({
   "actions.needs_selection.detail": "يعمل هذا الإجراء على النص المحدد. حدّد نصًا في الصفحة ثم شغّله مرة أخرى.",
   "actions.failed.title": "لم يُنفَّذ الإجراء",
   "actions.no_tab": "لم يجد Hermes صفحة ويب في هذه النافذة لتشغيل الإجراء عليها.",
+  "settings.categories.actions.title": "الإجراءات والموجّهات",
+  "settings.categories.actions.summary": "إجراءات النقر بزر الفأرة الأيمن وشريط الإجراءات للوحة المفاتيح.",
+  "actions.settings.strip_hint": "في مربع الدردشة، اضغط Tab للوصول إلى هذه الإجراءات من لوحة المفاتيح. الأسهم للاختيار وEnter للتشغيل وEsc للرجوع.",
+  "ui.context.menu.editor.list.hint": "يفتح Enter إجراءً. يغيّر Alt+أعلى وAlt+أسفل الترتيب.",
+  "ui.context.menu.editor.back": "كل الإجراءات",
+  "ui.context.menu.editor.remove.confirm": "انقر مرة أخرى للحذف",
 });

@@ -2315,4 +2315,10 @@ export default Object.freeze({
   "actions.needs_selection.detail": "Diese Aktion arbeitet mit markiertem Text. Markiere Text auf der Seite und starte sie dann erneut.",
   "actions.failed.title": "Aktion wurde nicht ausgeführt",
   "actions.no_tab": "Hermes hat in diesem Fenster keine Webseite gefunden, auf der die Aktion laufen kann.",
+  "settings.categories.actions.title": "Aktionen & Prompts",
+  "settings.categories.actions.summary": "Rechtsklick-Aktionen und die Aktionsleiste für die Tastatur.",
+  "actions.settings.strip_hint": "Drücke im Chatfeld Tab, um diese Aktionen per Tastatur zu erreichen. Pfeiltasten wählen, Enter startet, Esc geht zurück.",
+  "ui.context.menu.editor.list.hint": "Enter öffnet eine Aktion. Alt+Pfeil hoch/runter ändert die Reihenfolge.",
+  "ui.context.menu.editor.back": "Alle Aktionen",
+  "ui.context.menu.editor.remove.confirm": "Zum Löschen erneut klicken",
 });

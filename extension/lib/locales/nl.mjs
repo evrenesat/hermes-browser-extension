@@ -2315,4 +2315,10 @@ export default Object.freeze({
   "actions.needs_selection.detail": "Deze actie werkt met geselecteerde tekst. Selecteer tekst op de pagina en voer haar opnieuw uit.",
   "actions.failed.title": "Actie is niet uitgevoerd",
   "actions.no_tab": "Hermes vond in dit venster geen webpagina om de actie op uit te voeren.",
+  "settings.categories.actions.title": "Acties en prompts",
+  "settings.categories.actions.summary": "Rechtsklikacties en de actiebalk voor het toetsenbord.",
+  "actions.settings.strip_hint": "Druk in het chatvak op Tab om deze acties met het toetsenbord te bereiken. Pijlen kiezen, Enter voert uit, Esc gaat terug.",
+  "ui.context.menu.editor.list.hint": "Enter opent een actie. Alt+Omhoog en Alt+Omlaag wijzigen de volgorde.",
+  "ui.context.menu.editor.back": "Alle acties",
+  "ui.context.menu.editor.remove.confirm": "Klik nogmaals om te verwijderen",
 });

@@ -2315,4 +2315,10 @@ export default Object.freeze({
   "actions.needs_selection.detail": "此動作針對選取的文字。請在頁面上選取文字後再執行。",
   "actions.failed.title": "動作未執行",
   "actions.no_tab": "Hermes 在此視窗中找不到可執行該動作的網頁。",
+  "settings.categories.actions.title": "動作與提示詞",
+  "settings.categories.actions.summary": "右鍵動作和鍵盤動作列。",
+  "actions.settings.strip_hint": "在聊天框中按 Tab 即可用鍵盤選擇這些動作。方向鍵選擇，Enter 執行，Esc 返回。",
+  "ui.context.menu.editor.list.hint": "Enter 開啟動作。Alt+上/下 調整順序。",
+  "ui.context.menu.editor.back": "所有動作",
+  "ui.context.menu.editor.remove.confirm": "再次點擊以刪除",
 });

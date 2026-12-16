@@ -2315,4 +2315,10 @@ export default Object.freeze({
   "actions.needs_selection.detail": "Questa azione lavora sul testo selezionato. Seleziona del testo nella pagina e riprova.",
   "actions.failed.title": "L’azione non è stata eseguita",
   "actions.no_tab": "Hermes non ha trovato una pagina web in questa finestra su cui eseguire l’azione.",
+  "settings.categories.actions.title": "Azioni e prompt",
+  "settings.categories.actions.summary": "Azioni del clic destro e la barra delle azioni da tastiera.",
+  "actions.settings.strip_hint": "Nella chat premi Tab per raggiungere queste azioni da tastiera. Le frecce scelgono, Invio esegue, Esc torna indietro.",
+  "ui.context.menu.editor.list.hint": "Invio apre un’azione. Alt+Su e Alt+Giù cambiano l’ordine.",
+  "ui.context.menu.editor.back": "Tutte le azioni",
+  "ui.context.menu.editor.remove.confirm": "Fai di nuovo clic per eliminare",
 });

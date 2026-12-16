@@ -2315,4 +2315,10 @@ export default Object.freeze({
   "actions.needs_selection.detail": "Это действие работает с выделенным текстом. Выделите текст на странице и запустите снова.",
   "actions.failed.title": "Действие не выполнено",
   "actions.no_tab": "Hermes не нашёл в этом окне веб-страницу для выполнения действия.",
+  "settings.categories.actions.title": "Действия и промпты",
+  "settings.categories.actions.summary": "Действия правой кнопки и панель действий для клавиатуры.",
+  "actions.settings.strip_hint": "В поле чата нажмите Tab, чтобы перейти к этим действиям с клавиатуры. Стрелки выбирают, Enter запускает, Esc возвращает.",
+  "ui.context.menu.editor.list.hint": "Enter открывает действие. Alt+Вверх и Alt+Вниз меняют порядок.",
+  "ui.context.menu.editor.back": "Все действия",
+  "ui.context.menu.editor.remove.confirm": "Нажмите ещё раз, чтобы удалить",
 });

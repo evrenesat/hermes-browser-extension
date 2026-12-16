@@ -2315,4 +2315,10 @@ export default Object.freeze({
   "actions.needs_selection.detail": "이 작업은 선택한 텍스트에 적용됩니다. 페이지에서 텍스트를 선택한 뒤 다시 실행하세요.",
   "actions.failed.title": "작업이 실행되지 않았습니다",
   "actions.no_tab": "Hermes가 이 창에서 작업을 실행할 웹 페이지를 찾지 못했습니다.",
+  "settings.categories.actions.title": "작업 및 프롬프트",
+  "settings.categories.actions.summary": "오른쪽 클릭 작업과 키보드 작업 표시줄.",
+  "actions.settings.strip_hint": "채팅 입력란에서 Tab을 누르면 키보드로 이 작업에 갈 수 있습니다. 화살표로 고르고 Enter로 실행, Esc로 돌아갑니다.",
+  "ui.context.menu.editor.list.hint": "Enter로 작업을 엽니다. Alt+위/아래로 순서를 바꿉니다.",
+  "ui.context.menu.editor.back": "모든 작업",
+  "ui.context.menu.editor.remove.confirm": "다시 클릭하면 삭제됩니다",
 });

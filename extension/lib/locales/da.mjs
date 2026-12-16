@@ -2315,4 +2315,10 @@ export default Object.freeze({
   "actions.needs_selection.detail": "Denne handling bruger markeret tekst. Markér tekst på siden, og kør den igen.",
   "actions.failed.title": "Handlingen kørte ikke",
   "actions.no_tab": "Hermes kunne ikke finde en webside i dette vindue at køre handlingen på.",
+  "settings.categories.actions.title": "Handlinger og prompts",
+  "settings.categories.actions.summary": "Højreklikhandlinger og handlingsbjælken til tastaturet.",
+  "actions.settings.strip_hint": "Tryk Tab i chatfeltet for at nå disse handlinger med tastaturet. Pile vælger, Enter kører, Esc går tilbage.",
+  "ui.context.menu.editor.list.hint": "Enter åbner en handling. Alt+Op og Alt+Ned ændrer rækkefølgen.",
+  "ui.context.menu.editor.back": "Alle handlinger",
+  "ui.context.menu.editor.remove.confirm": "Klik igen for at slette",
 });

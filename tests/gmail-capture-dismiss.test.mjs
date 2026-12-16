@@ -15,7 +15,9 @@ test('the Gmail capture button can be dismissed and re-enabled from settings', (
 
   const settingsToggleIndex = html.indexOf('id="gmailCaptureEnabledInput"');
   assert.ok(settingsToggleIndex >= 0, 'the settings toggle must exist');
-  assert.ok(settingsToggleIndex > html.indexOf('id="contextMenuSettingsTitle"'), 'the toggle lives in the Right-click actions section');
+  const assistPane = html.indexOf('id="settingsPane-assist"');
+  const nextPane = html.indexOf('<section id="settingsPane-', assistPane + 1);
+  assert.ok(settingsToggleIndex > assistPane && settingsToggleIndex < nextPane, 'the toggle stays in the Assist pane when right-click actions move out');
 });
 
 test('dismissing the capture button persists the opt-out and hides it', () => {

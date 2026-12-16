@@ -159,6 +159,10 @@
     "message": "Hermes को इस विंडो में क्रिया चलाने के लिए कोई वेब पेज नहीं मिला।",
     "description": "Runtime interface message actions.no_tab"
   },
+  "runtime_actions_settings_strip_hint": {
+    "message": "चैट बॉक्स में Tab दबाकर कीबोर्ड से इन क्रियाओं तक पहुँचें। तीर चुनते हैं, Enter चलाता है, Esc वापस ले जाता है।",
+    "description": "Runtime interface message actions.settings.strip_hint"
+  },
   "runtime_actions_strip_label": {
     "message": "क्रियाएँ",
     "description": "Runtime interface message actions.strip.label"
@@ -4103,6 +4107,14 @@
     "message": "परिचय और निदान",
     "description": "Runtime interface message settings.categories.about.title"
   },
+  "runtime_settings_categories_actions_summary": {
+    "message": "राइट-क्लिक क्रियाएँ और कीबोर्ड क्रिया पट्टी।",
+    "description": "Runtime interface message settings.categories.actions.summary"
+  },
+  "runtime_settings_categories_actions_title": {
+    "message": "क्रियाएँ और प्रॉम्प्ट",
+    "description": "Runtime interface message settings.categories.actions.title"
+  },
   "runtime_settings_categories_agents_summary": {
     "message": "एजेंट सूची, Bot चैट और निर्धारित कार्य।",
     "description": "Runtime interface message settings.categories.agents.summary"
@@ -5479,6 +5491,10 @@
     "message": "Add action",
     "description": "Runtime interface message ui.context.menu.editor.add"
   },
+  "runtime_ui_context_menu_editor_back": {
+    "message": "सभी क्रियाएँ",
+    "description": "Runtime interface message ui.context.menu.editor.back"
+  },
   "runtime_ui_context_menu_editor_collapse": {
     "message": "Close action editor",
     "description": "Runtime interface message ui.context.menu.editor.collapse"
@@ -5543,6 +5559,10 @@
     "message": "Edit action",
     "description": "Runtime interface message ui.context.menu.editor.expand"
   },
+  "runtime_ui_context_menu_editor_list_hint": {
+    "message": "Enter क्रिया खोलता है। Alt+ऊपर और Alt+नीचे क्रम बदलते हैं।",
+    "description": "Runtime interface message ui.context.menu.editor.list.hint"
+  },
   "runtime_ui_context_menu_editor_move_down": {
     "message": "Move down",
     "description": "Runtime interface message ui.context.menu.editor.move.down"
@@ -5570,6 +5590,10 @@
   "runtime_ui_context_menu_editor_remove": {
     "message": "Remove action",
     "description": "Runtime interface message ui.context.menu.editor.remove"
+  },
+  "runtime_ui_context_menu_editor_remove_confirm": {
+    "message": "हटाने के लिए फिर क्लिक करें",
+    "description": "Runtime interface message ui.context.menu.editor.remove.confirm"
   },
   "runtime_ui_context_menu_editor_restore": {
     "message": "Restore defaults",

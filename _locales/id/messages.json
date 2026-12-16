@@ -159,6 +159,10 @@
     "message": "Hermes tidak menemukan halaman web di jendela ini untuk menjalankan tindakan.",
     "description": "Runtime interface message actions.no_tab"
   },
+  "runtime_actions_settings_strip_hint": {
+    "message": "Di kotak obrolan, tekan Tab untuk menjangkau tindakan ini dari keyboard. Panah memilih, Enter menjalankan, Esc kembali.",
+    "description": "Runtime interface message actions.settings.strip_hint"
+  },
   "runtime_actions_strip_label": {
     "message": "Tindakan",
     "description": "Runtime interface message actions.strip.label"
@@ -4103,6 +4107,14 @@
     "message": "Tentang & diagnostik",
     "description": "Runtime interface message settings.categories.about.title"
   },
+  "runtime_settings_categories_actions_summary": {
+    "message": "Tindakan klik kanan dan strip Tindakan untuk keyboard.",
+    "description": "Runtime interface message settings.categories.actions.summary"
+  },
+  "runtime_settings_categories_actions_title": {
+    "message": "Tindakan & prompt",
+    "description": "Runtime interface message settings.categories.actions.title"
+  },
   "runtime_settings_categories_agents_summary": {
     "message": "Daftar agen, obrolan Bot, dan tugas terjadwal.",
     "description": "Runtime interface message settings.categories.agents.summary"
@@ -5479,6 +5491,10 @@
     "message": "Add action",
     "description": "Runtime interface message ui.context.menu.editor.add"
   },
+  "runtime_ui_context_menu_editor_back": {
+    "message": "Semua tindakan",
+    "description": "Runtime interface message ui.context.menu.editor.back"
+  },
   "runtime_ui_context_menu_editor_collapse": {
     "message": "Close action editor",
     "description": "Runtime interface message ui.context.menu.editor.collapse"
@@ -5543,6 +5559,10 @@
     "message": "Edit action",
     "description": "Runtime interface message ui.context.menu.editor.expand"
   },
+  "runtime_ui_context_menu_editor_list_hint": {
+    "message": "Enter membuka tindakan. Alt+Atas dan Alt+Bawah mengubah urutan.",
+    "description": "Runtime interface message ui.context.menu.editor.list.hint"
+  },
   "runtime_ui_context_menu_editor_move_down": {
     "message": "Move down",
     "description": "Runtime interface message ui.context.menu.editor.move.down"
@@ -5570,6 +5590,10 @@
   "runtime_ui_context_menu_editor_remove": {
     "message": "Remove action",
     "description": "Runtime interface message ui.context.menu.editor.remove"
+  },
+  "runtime_ui_context_menu_editor_remove_confirm": {
+    "message": "Klik lagi untuk menghapus",
+    "description": "Runtime interface message ui.context.menu.editor.remove.confirm"
   },
   "runtime_ui_context_menu_editor_restore": {
     "message": "Restore defaults",

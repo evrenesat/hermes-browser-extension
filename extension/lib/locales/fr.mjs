@@ -2315,4 +2315,10 @@ export default Object.freeze({
   "actions.needs_selection.detail": "Cette action agit sur le texte sélectionné. Sélectionnez du texte sur la page, puis relancez-la.",
   "actions.failed.title": "L’action ne s’est pas lancée",
   "actions.no_tab": "Hermes n’a trouvé aucune page web dans cette fenêtre pour lancer l’action.",
+  "settings.categories.actions.title": "Actions et prompts",
+  "settings.categories.actions.summary": "Actions du clic droit et la barre d’actions au clavier.",
+  "actions.settings.strip_hint": "Dans le chat, appuyez sur Tab pour atteindre ces actions au clavier. Les flèches choisissent, Entrée lance, Échap revient.",
+  "ui.context.menu.editor.list.hint": "Entrée ouvre une action. Alt+Haut et Alt+Bas changent l’ordre.",
+  "ui.context.menu.editor.back": "Toutes les actions",
+  "ui.context.menu.editor.remove.confirm": "Cliquez à nouveau pour supprimer",
 });

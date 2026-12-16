@@ -2315,4 +2315,10 @@ export default Object.freeze({
   "actions.needs_selection.detail": "Ta akcja działa na zaznaczonym tekście. Zaznacz tekst na stronie i uruchom ją ponownie.",
   "actions.failed.title": "Akcja nie została uruchomiona",
   "actions.no_tab": "Hermes nie znalazł w tym oknie strony, na której można uruchomić akcję.",
+  "settings.categories.actions.title": "Akcje i prompty",
+  "settings.categories.actions.summary": "Akcje prawego przycisku i pasek akcji z klawiatury.",
+  "actions.settings.strip_hint": "W polu czatu naciśnij Tab, aby przejść do tych akcji z klawiatury. Strzałki wybierają, Enter uruchamia, Esc wraca.",
+  "ui.context.menu.editor.list.hint": "Enter otwiera akcję. Alt+Góra i Alt+Dół zmieniają kolejność.",
+  "ui.context.menu.editor.back": "Wszystkie akcje",
+  "ui.context.menu.editor.remove.confirm": "Kliknij ponownie, aby usunąć",
 });

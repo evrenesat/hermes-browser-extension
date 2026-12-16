@@ -15,7 +15,7 @@ test('the Settings header adds no side inset, so its ends meet the divider', () 
 test('every category pane opens with an icon-only back button and a proper heading', () => {
   const html = read('extension/sidepanel.html');
   const bars = [...html.matchAll(/<div class="settings-pane-bar">([\s\S]*?)<\/div>\s*<\/div>/g)].map((match) => match[1]);
-  assert.equal(bars.length, 9, 'nine category panes');
+  assert.equal(bars.length, 10, 'ten category panes');
   for (const bar of bars) {
     const back = bar.match(/<button[^>]*data-settings-back[^>]*>([\s\S]*?)<\/button>/);
     assert.ok(back, 'back button present');

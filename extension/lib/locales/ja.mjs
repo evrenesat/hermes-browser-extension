@@ -2315,4 +2315,10 @@ export default Object.freeze({
   "actions.needs_selection.detail": "このアクションは選択したテキストに対して動作します。ページのテキストを選択してからもう一度実行してください。",
   "actions.failed.title": "アクションを実行できませんでした",
   "actions.no_tab": "Hermes はこのウィンドウでアクションを実行できるウェブページを見つけられませんでした。",
+  "settings.categories.actions.title": "アクションとプロンプト",
+  "settings.categories.actions.summary": "右クリックのアクションとキーボード用のアクションバー。",
+  "actions.settings.strip_hint": "チャット欄で Tab を押すと、キーボードでこれらのアクションに移動できます。矢印で選び、Enter で実行、Esc で戻ります。",
+  "ui.context.menu.editor.list.hint": "Enter でアクションを開きます。Alt+↑ と Alt+↓ で並べ替えます。",
+  "ui.context.menu.editor.back": "すべてのアクション",
+  "ui.context.menu.editor.remove.confirm": "もう一度クリックすると削除します",
 });

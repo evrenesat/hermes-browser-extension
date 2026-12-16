@@ -723,6 +723,11 @@
               <span class="settings-category-copy"><strong data-i18n="settings.categories.assist.title">Assist &amp; Actions</strong><small id="settingsCategorySummary-assist" data-i18n="settings.categories.assist.summary">Inline Assist and the right-click actions.</small></span>
               <span class="settings-category-edited" hidden data-i18n="settings.categories.edited">Edited</span>
             </button>
+            <button type="button" class="settings-category-card" data-settings-category="actions" aria-describedby="settingsCategorySummary-actions">
+              <span class="settings-category-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="list"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg></span>
+              <span class="settings-category-copy"><strong data-i18n="settings.categories.actions.title">Actions &amp; prompts</strong><small id="settingsCategorySummary-actions" data-i18n="settings.categories.actions.summary">Right-click actions and the keyboard Actions strip.</small></span>
+              <span class="settings-category-edited" hidden data-i18n="settings.categories.edited">Edited</span>
+            </button>
             <button type="button" class="settings-category-card" data-settings-category="voice" aria-describedby="settingsCategorySummary-voice">
               <span class="settings-category-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="mic"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg></span>
               <span class="settings-category-copy"><strong data-i18n="settings.categories.voice.title">Voice &amp; Wake</strong><small id="settingsCategorySummary-voice" data-i18n="settings.categories.voice.summary">Wake word and spoken replies.</small></span>
@@ -1572,6 +1577,21 @@
           <p id="assistModelCapabilityHint" class="hint">Choose any available model for Hermes Assist. If the gateway cannot enforce that exact model, Assist transparently falls back to the gateway default and labels the result.</p>
         </section>
 
+        <section class="settings-section gmail-capture-settings">
+          <label class="settings-toggle-card compact-toggle-card">
+            <span class="settings-toggle-copy"><strong id="gmailCaptureToggleTitle"></strong><small id="gmailCaptureToggleHint"></small></span>
+            <input id="gmailCaptureEnabledInput" data-settings-live class="settings-switch-input" type="checkbox" role="switch" />
+            <span class="settings-switch" aria-hidden="true"></span>
+          </label>
+        </section>
+        </section>
+
+        <section id="settingsPane-actions" class="settings-pane" data-settings-pane="actions" aria-labelledby="settingsPaneTitle-actions" hidden>
+          <div class="settings-pane-bar">
+            <button type="button" class="settings-pane-back" data-settings-back aria-label="Back to categories" title="Back to categories" data-i18n-aria-label="settings.categories.back_to" data-i18n-title="settings.categories.back_to"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="arrow-left"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button>
+            <div class="settings-pane-heading"><span class="settings-pane-crumb" aria-hidden="true" data-i18n="ui.settings">Settings</span><h3 id="settingsPaneTitle-actions" class="settings-pane-title" tabindex="-1" data-i18n="settings.categories.actions.title">Actions &amp; prompts</h3></div>
+            <span class="settings-pane-flags"><span class="settings-pane-edited" hidden data-i18n="settings.categories.edited_hint">Unsaved edits</span><span class="settings-pane-saved" role="status" aria-live="polite" hidden></span></span>
+          </div>
         <section class="settings-section context-menu-settings" aria-labelledby="contextMenuSettingsTitle">
           <div class="settings-section-head"><div><h3 id="contextMenuSettingsTitle" data-i18n="ui.right.click.actions">Right-click actions</h3><p data-i18n="ui.choose.where.ask.explain.improve.and.summarize.selection.tasks.run">Choose where Ask, Explain, Improve, and Summarize selection tasks run.</p></div></div>
           <label>
@@ -1584,18 +1604,9 @@
             </select>
           </label>
           <p class="hint" data-i18n="ui.context.menu.editor.opening.behavior">Actions that open Hermes use the side panel when available and the extension full view as a confirmed fallback.</p>
-          <details id="contextMenuActionsDisclosure" class="context-menu-actions-disclosure">
-            <summary class="context-menu-actions-summary" aria-controls="contextMenuEditor">
-              <span data-i18n="ui.configure">Configure</span>
-            </summary>
-            <div id="contextMenuEditor" data-context-menu-surface="side-panel"></div>
-          </details>
-          <label class="settings-toggle-card compact-toggle-card">
-            <span class="settings-toggle-copy"><strong id="gmailCaptureToggleTitle"></strong><small id="gmailCaptureToggleHint"></small></span>
-            <input id="gmailCaptureEnabledInput" data-settings-live class="settings-switch-input" type="checkbox" role="switch" />
-            <span class="settings-switch" aria-hidden="true"></span>
-          </label>
+          <div id="contextMenuEditor" data-context-menu-surface="side-panel"></div>
         </section>
+        <p class="hint actions-strip-hint" data-i18n="actions.settings.strip_hint">In the chat box, press Tab to reach these actions from the keyboard. Arrows pick, Enter runs, Esc goes back.</p>
         </section>
 
         <section id="settingsPane-voice" class="settings-pane" data-settings-pane="voice" aria-labelledby="settingsPaneTitle-voice" hidden>

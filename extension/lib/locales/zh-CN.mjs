@@ -2314,4 +2314,10 @@ export default Object.freeze({
   "actions.needs_selection.detail": "此操作针对选中的文字。请在页面上选择文字后再运行。",
   "actions.failed.title": "操作未运行",
   "actions.no_tab": "Hermes 在此窗口中找不到可运行该操作的网页。",
+  "settings.categories.actions.title": "操作与提示词",
+  "settings.categories.actions.summary": "右键操作和键盘操作栏。",
+  "actions.settings.strip_hint": "在聊天框中按 Tab 即可用键盘选择这些操作。方向键选择，Enter 运行，Esc 返回。",
+  "ui.context.menu.editor.list.hint": "Enter 打开操作。Alt+上/下 调整顺序。",
+  "ui.context.menu.editor.back": "全部操作",
+  "ui.context.menu.editor.remove.confirm": "再次点击以删除",
 });

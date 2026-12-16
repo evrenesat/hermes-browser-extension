@@ -159,6 +159,10 @@
     "message": "Hermes non ha trovato una pagina web in questa finestra su cui eseguire l’azione.",
     "description": "Runtime interface message actions.no_tab"
   },
+  "runtime_actions_settings_strip_hint": {
+    "message": "Nella chat premi Tab per raggiungere queste azioni da tastiera. Le frecce scelgono, Invio esegue, Esc torna indietro.",
+    "description": "Runtime interface message actions.settings.strip_hint"
+  },
   "runtime_actions_strip_label": {
     "message": "Azioni",
     "description": "Runtime interface message actions.strip.label"
@@ -4103,6 +4107,14 @@
     "message": "Info e diagnostica",
     "description": "Runtime interface message settings.categories.about.title"
   },
+  "runtime_settings_categories_actions_summary": {
+    "message": "Azioni del clic destro e la barra delle azioni da tastiera.",
+    "description": "Runtime interface message settings.categories.actions.summary"
+  },
+  "runtime_settings_categories_actions_title": {
+    "message": "Azioni e prompt",
+    "description": "Runtime interface message settings.categories.actions.title"
+  },
   "runtime_settings_categories_agents_summary": {
     "message": "Elenco agenti, chat Bot e attività pianificate.",
     "description": "Runtime interface message settings.categories.agents.summary"
@@ -5479,6 +5491,10 @@
     "message": "Add action",
     "description": "Runtime interface message ui.context.menu.editor.add"
   },
+  "runtime_ui_context_menu_editor_back": {
+    "message": "Tutte le azioni",
+    "description": "Runtime interface message ui.context.menu.editor.back"
+  },
   "runtime_ui_context_menu_editor_collapse": {
     "message": "Close action editor",
     "description": "Runtime interface message ui.context.menu.editor.collapse"
@@ -5543,6 +5559,10 @@
     "message": "Edit action",
     "description": "Runtime interface message ui.context.menu.editor.expand"
   },
+  "runtime_ui_context_menu_editor_list_hint": {
+    "message": "Invio apre un’azione. Alt+Su e Alt+Giù cambiano l’ordine.",
+    "description": "Runtime interface message ui.context.menu.editor.list.hint"
+  },
   "runtime_ui_context_menu_editor_move_down": {
     "message": "Move down",
     "description": "Runtime interface message ui.context.menu.editor.move.down"
@@ -5570,6 +5590,10 @@
   "runtime_ui_context_menu_editor_remove": {
     "message": "Remove action",
     "description": "Runtime interface message ui.context.menu.editor.remove"
+  },
+  "runtime_ui_context_menu_editor_remove_confirm": {
+    "message": "Fai di nuovo clic per eliminare",
+    "description": "Runtime interface message ui.context.menu.editor.remove.confirm"
   },
   "runtime_ui_context_menu_editor_restore": {
     "message": "Restore defaults",

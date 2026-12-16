@@ -2315,4 +2315,10 @@ export default Object.freeze({
   "actions.needs_selection.detail": "Bu eylem seçili metinle çalışır. Sayfada metin seçip yeniden çalıştırın.",
   "actions.failed.title": "Eylem çalışmadı",
   "actions.no_tab": "Hermes bu pencerede eylemi çalıştıracak bir web sayfası bulamadı.",
+  "settings.categories.actions.title": "Eylemler ve istemler",
+  "settings.categories.actions.summary": "Sağ tık eylemleri ve klavye eylem şeridi.",
+  "actions.settings.strip_hint": "Sohbet kutusunda bu eylemlere klavyeyle ulaşmak için Tab'a basın. Oklar seçer, Enter çalıştırır, Esc geri döner.",
+  "ui.context.menu.editor.list.hint": "Enter bir eylemi açar. Alt+Yukarı ve Alt+Aşağı sırayı değiştirir.",
+  "ui.context.menu.editor.back": "Tüm eylemler",
+  "ui.context.menu.editor.remove.confirm": "Silmek için tekrar tıklayın",
 });

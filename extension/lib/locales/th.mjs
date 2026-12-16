@@ -2315,4 +2315,10 @@ export default Object.freeze({
   "actions.needs_selection.detail": "การทำงานนี้ใช้กับข้อความที่เลือก เลือกข้อความในหน้าแล้วเรียกใช้อีกครั้ง",
   "actions.failed.title": "การทำงานไม่สำเร็จ",
   "actions.no_tab": "Hermes ไม่พบหน้าเว็บในหน้าต่างนี้ที่จะเรียกใช้การทำงาน",
+  "settings.categories.actions.title": "การทำงานและพรอมต์",
+  "settings.categories.actions.summary": "การทำงานจากคลิกขวาและแถบการทำงานสำหรับคีย์บอร์ด",
+  "actions.settings.strip_hint": "ในช่องแชท กด Tab เพื่อไปยังการทำงานเหล่านี้ด้วยคีย์บอร์ด ลูกศรเลือก Enter เรียกใช้ Esc ย้อนกลับ",
+  "ui.context.menu.editor.list.hint": "Enter เปิดการทำงาน Alt+ขึ้น และ Alt+ลง เปลี่ยนลำดับ",
+  "ui.context.menu.editor.back": "การทำงานทั้งหมด",
+  "ui.context.menu.editor.remove.confirm": "คลิกอีกครั้งเพื่อลบ",
 });

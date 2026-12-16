@@ -2315,4 +2315,10 @@ export default Object.freeze({
   "actions.needs_selection.detail": "यह क्रिया चुने गए टेक्स्ट पर काम करती है। पेज पर टेक्स्ट चुनें, फिर दोबारा चलाएँ।",
   "actions.failed.title": "क्रिया नहीं चली",
   "actions.no_tab": "Hermes को इस विंडो में क्रिया चलाने के लिए कोई वेब पेज नहीं मिला।",
+  "settings.categories.actions.title": "क्रियाएँ और प्रॉम्प्ट",
+  "settings.categories.actions.summary": "राइट-क्लिक क्रियाएँ और कीबोर्ड क्रिया पट्टी।",
+  "actions.settings.strip_hint": "चैट बॉक्स में Tab दबाकर कीबोर्ड से इन क्रियाओं तक पहुँचें। तीर चुनते हैं, Enter चलाता है, Esc वापस ले जाता है।",
+  "ui.context.menu.editor.list.hint": "Enter क्रिया खोलता है। Alt+ऊपर और Alt+नीचे क्रम बदलते हैं।",
+  "ui.context.menu.editor.back": "सभी क्रियाएँ",
+  "ui.context.menu.editor.remove.confirm": "हटाने के लिए फिर क्लिक करें",
 });

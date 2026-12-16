@@ -2315,4 +2315,10 @@ export default Object.freeze({
   "actions.needs_selection.detail": "Ця дія працює з виділеним текстом. Виділіть текст на сторінці й запустіть знову.",
   "actions.failed.title": "Дію не виконано",
   "actions.no_tab": "Hermes не знайшов у цьому вікні вебсторінку для виконання дії.",
+  "settings.categories.actions.title": "Дії та промпти",
+  "settings.categories.actions.summary": "Дії правої кнопки та панель дій для клавіатури.",
+  "actions.settings.strip_hint": "У полі чату натисніть Tab, щоб перейти до цих дій з клавіатури. Стрілки вибирають, Enter запускає, Esc повертає.",
+  "ui.context.menu.editor.list.hint": "Enter відкриває дію. Alt+Вгору та Alt+Вниз змінюють порядок.",
+  "ui.context.menu.editor.back": "Усі дії",
+  "ui.context.menu.editor.remove.confirm": "Натисніть ще раз, щоб видалити",
 });

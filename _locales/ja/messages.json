@@ -159,6 +159,10 @@
     "message": "Hermes はこのウィンドウでアクションを実行できるウェブページを見つけられませんでした。",
     "description": "Runtime interface message actions.no_tab"
   },
+  "runtime_actions_settings_strip_hint": {
+    "message": "チャット欄で Tab を押すと、キーボードでこれらのアクションに移動できます。矢印で選び、Enter で実行、Esc で戻ります。",
+    "description": "Runtime interface message actions.settings.strip_hint"
+  },
   "runtime_actions_strip_label": {
     "message": "アクション",
     "description": "Runtime interface message actions.strip.label"
@@ -4103,6 +4107,14 @@
     "message": "情報と診断",
     "description": "Runtime interface message settings.categories.about.title"
   },
+  "runtime_settings_categories_actions_summary": {
+    "message": "右クリックのアクションとキーボード用のアクションバー。",
+    "description": "Runtime interface message settings.categories.actions.summary"
+  },
+  "runtime_settings_categories_actions_title": {
+    "message": "アクションとプロンプト",
+    "description": "Runtime interface message settings.categories.actions.title"
+  },
   "runtime_settings_categories_agents_summary": {
     "message": "エージェント一覧、Bot チャット、スケジュール済みジョブ。",
     "description": "Runtime interface message settings.categories.agents.summary"
@@ -5479,6 +5491,10 @@
     "message": "Add action",
     "description": "Runtime interface message ui.context.menu.editor.add"
   },
+  "runtime_ui_context_menu_editor_back": {
+    "message": "すべてのアクション",
+    "description": "Runtime interface message ui.context.menu.editor.back"
+  },
   "runtime_ui_context_menu_editor_collapse": {
     "message": "Close action editor",
     "description": "Runtime interface message ui.context.menu.editor.collapse"
@@ -5543,6 +5559,10 @@
     "message": "Edit action",
     "description": "Runtime interface message ui.context.menu.editor.expand"
   },
+  "runtime_ui_context_menu_editor_list_hint": {
+    "message": "Enter でアクションを開きます。Alt+↑ と Alt+↓ で並べ替えます。",
+    "description": "Runtime interface message ui.context.menu.editor.list.hint"
+  },
   "runtime_ui_context_menu_editor_move_down": {
     "message": "Move down",
     "description": "Runtime interface message ui.context.menu.editor.move.down"
@@ -5570,6 +5590,10 @@
   "runtime_ui_context_menu_editor_remove": {
     "message": "Remove action",
     "description": "Runtime interface message ui.context.menu.editor.remove"
+  },
+  "runtime_ui_context_menu_editor_remove_confirm": {
+    "message": "もう一度クリックすると削除します",
+    "description": "Runtime interface message ui.context.menu.editor.remove.confirm"
   },
   "runtime_ui_context_menu_editor_restore": {
     "message": "Restore defaults",

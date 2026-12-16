@@ -2315,4 +2315,10 @@ export default Object.freeze({
   "actions.needs_selection.detail": "Tindakan ini bekerja pada teks yang dipilih. Pilih teks di halaman, lalu jalankan lagi.",
   "actions.failed.title": "Tindakan tidak berjalan",
   "actions.no_tab": "Hermes tidak menemukan halaman web di jendela ini untuk menjalankan tindakan.",
+  "settings.categories.actions.title": "Tindakan & prompt",
+  "settings.categories.actions.summary": "Tindakan klik kanan dan strip Tindakan untuk keyboard.",
+  "actions.settings.strip_hint": "Di kotak obrolan, tekan Tab untuk menjangkau tindakan ini dari keyboard. Panah memilih, Enter menjalankan, Esc kembali.",
+  "ui.context.menu.editor.list.hint": "Enter membuka tindakan. Alt+Atas dan Alt+Bawah mengubah urutan.",
+  "ui.context.menu.editor.back": "Semua tindakan",
+  "ui.context.menu.editor.remove.confirm": "Klik lagi untuk menghapus",
 });

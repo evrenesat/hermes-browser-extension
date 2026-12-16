@@ -2315,4 +2315,10 @@ export default Object.freeze({
   "actions.needs_selection.detail": "This action works on selected text. Select some text on the page, then run it again.",
   "actions.failed.title": "Action did not run",
   "actions.no_tab": "Hermes could not find a web page in this window to run the action on.",
+  "settings.categories.actions.title": "Actions & prompts",
+  "settings.categories.actions.summary": "Right-click actions and the keyboard Actions strip.",
+  "actions.settings.strip_hint": "In the chat box, press Tab to reach these actions from the keyboard. Arrows pick, Enter runs, Esc goes back.",
+  "ui.context.menu.editor.list.hint": "Enter opens an action. Alt+Up and Alt+Down reorder.",
+  "ui.context.menu.editor.back": "All actions",
+  "ui.context.menu.editor.remove.confirm": "Click again to delete",
 });

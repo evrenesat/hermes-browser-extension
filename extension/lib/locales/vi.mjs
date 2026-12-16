@@ -2315,4 +2315,10 @@ export default Object.freeze({
   "actions.needs_selection.detail": "Thao tác này dùng văn bản đã chọn. Hãy chọn văn bản trên trang rồi chạy lại.",
   "actions.failed.title": "Thao tác không chạy",
   "actions.no_tab": "Hermes không tìm thấy trang web nào trong cửa sổ này để chạy thao tác.",
+  "settings.categories.actions.title": "Thao tác và lời nhắc",
+  "settings.categories.actions.summary": "Thao tác chuột phải và dải Thao tác cho bàn phím.",
+  "actions.settings.strip_hint": "Trong ô chat, nhấn Tab để tới các thao tác này bằng bàn phím. Phím mũi tên để chọn, Enter để chạy, Esc để quay lại.",
+  "ui.context.menu.editor.list.hint": "Enter mở một thao tác. Alt+Lên và Alt+Xuống để đổi thứ tự.",
+  "ui.context.menu.editor.back": "Tất cả thao tác",
+  "ui.context.menu.editor.remove.confirm": "Nhấn lần nữa để xóa",
 });
