@@ -19,6 +19,14 @@
     "message": "افتح الشريط الجانبي لـ Hermes Browser Extension",
     "description": "Hermes Browser openSidebar"
   },
+  "commandFocusChat": {
+    "message": "افتح Hermes وانتقل إلى مربع الدردشة",
+    "description": "Hermes Browser commandFocusChat"
+  },
+  "commandVoiceAsk": {
+    "message": "اسأل Hermes عن هذه الصفحة بالصوت",
+    "description": "Hermes Browser commandVoiceAsk"
+  },
   "runtime_a11y_extension_controls": {
     "message": "عناصر تحكم Hermes Browser Extension",
     "description": "Runtime interface message a11y.extension_controls"
@@ -1611,6 +1619,18 @@
     "message": "البديل: {text}",
     "description": "Runtime interface message browser_limits.instead"
   },
+  "runtime_browser_limits_menus_sidebar_shortcut_instead": {
+    "message": "انقر مرة على مربع الدردشة، أو استخدم Alt+Shift+H للسؤال بالصوت.",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.instead"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_label": {
+    "message": "اختصار الدردشة: Ctrl+Shift+H",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.label"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_reason": {
+    "message": "يفتح Ctrl+Shift+H (أو Command+Shift+H على macOS) الشريط الجانبي ويضع المؤشر في مربع الدردشة، لكن Firefox يبقي تركيز لوحة المفاتيح على الصفحة أو شريط العنوان. لا يغلق شريطًا جانبيًا مفتوحًا أبدًا.",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.reason"
+  },
   "runtime_browser_limits_side_panel_dictation_instead": {
     "message": "اكتب بدلًا من ذلك، أو فعّل نسخ الصوت على بوابة Hermes.",
     "description": "Runtime interface message browser_limits.side_panel_dictation.instead"
@@ -2942,6 +2962,14 @@
   "runtime_live_tools_using_count": {
     "message": "الأدوات قيد الاستخدام: {count}",
     "description": "Runtime interface message live_tools.using_count"
+  },
+  "runtime_manifest_command_focus_chat": {
+    "message": "افتح Hermes وانتقل إلى مربع الدردشة",
+    "description": "Runtime interface message manifest.command_focus_chat"
+  },
+  "runtime_manifest_command_voice_ask": {
+    "message": "اسأل Hermes عن هذه الصفحة بالصوت",
+    "description": "Runtime interface message manifest.command_voice_ask"
   },
   "runtime_manifest_extension_description": {
     "message": "لوحة جانبية مدمجة في المتصفح لـ Hermes Agent. اربط سياق الويب ببيئة تشغيل Hermes المحلية أو البعيدة.",

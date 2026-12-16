@@ -19,6 +19,14 @@
     "message": "打开 Hermes Browser Extension 侧边栏",
     "description": "Hermes Browser openSidebar"
   },
+  "commandFocusChat": {
+    "message": "打开 Hermes 并聚焦聊天框",
+    "description": "Hermes Browser commandFocusChat"
+  },
+  "commandVoiceAsk": {
+    "message": "用语音向 Hermes 询问此页面",
+    "description": "Hermes Browser commandVoiceAsk"
+  },
   "runtime_a11y_extension_controls": {
     "message": "Hermes Browser Extension 控件",
     "description": "Runtime interface message a11y.extension_controls"
@@ -1611,6 +1619,18 @@
     "message": "替代方案：{text}",
     "description": "Runtime interface message browser_limits.instead"
   },
+  "runtime_browser_limits_menus_sidebar_shortcut_instead": {
+    "message": "点击一次聊天框，或用 Alt+Shift+H 语音提问。",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.instead"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_label": {
+    "message": "聊天快捷键：Ctrl+Shift+H",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.label"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_reason": {
+    "message": "Ctrl+Shift+H（macOS 上为 Command+Shift+H）会打开侧边栏并把光标放进聊天框，但 Firefox 会把键盘焦点留在页面或地址栏。它不会关闭已打开的侧边栏。",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.reason"
+  },
   "runtime_browser_limits_side_panel_dictation_instead": {
     "message": "请改为手动输入，或在您的 Hermes 网关上开启音频转写。",
     "description": "Runtime interface message browser_limits.side_panel_dictation.instead"
@@ -2942,6 +2962,14 @@
   "runtime_live_tools_using_count": {
     "message": "正在使用 {count} 个工具",
     "description": "Runtime interface message live_tools.using_count"
+  },
+  "runtime_manifest_command_focus_chat": {
+    "message": "打开 Hermes 并聚焦聊天框",
+    "description": "Runtime interface message manifest.command_focus_chat"
+  },
+  "runtime_manifest_command_voice_ask": {
+    "message": "用语音向 Hermes 询问此页面",
+    "description": "Runtime interface message manifest.command_voice_ask"
   },
   "runtime_manifest_extension_description": {
     "message": "Hermes Agent 的浏览器原生侧边栏，可将网页上下文连接到本地或远程 Hermes 运行时。",

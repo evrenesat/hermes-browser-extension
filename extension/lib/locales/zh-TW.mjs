@@ -2304,4 +2304,9 @@ export default Object.freeze({
   "voice.monitor_unavailable.title": "正在錄音",
   "voice.monitor_unavailable.detail": "此側邊欄無法顯示音量。再次點擊麥克風即可停止並轉寫。",
   "voice.remember_hint": "在 Firefox 詢問時勾選「記住此決定」。下次側邊欄麥克風即可直接使用。",
+  "manifest.command_focus_chat": "開啟 Hermes 並聚焦聊天框",
+  "manifest.command_voice_ask": "用語音向 Hermes 詢問此頁面",
+  "browser_limits.menus_sidebar_shortcut.label": "聊天快捷鍵：Ctrl+Shift+H",
+  "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H（macOS 上為 Command+Shift+H）會開啟側邊欄並把游標放進聊天框，但 Firefox 會把鍵盤焦點留在頁面或網址列。它不會關閉已開啟的側邊欄。",
+  "browser_limits.menus_sidebar_shortcut.instead": "點擊一次聊天框，或用 Alt+Shift+H 語音提問。",
 });

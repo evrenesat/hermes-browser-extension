@@ -19,6 +19,14 @@
     "message": "Hermes Browser Extension 사이드바 열기",
     "description": "Hermes Browser openSidebar"
   },
+  "commandFocusChat": {
+    "message": "Hermes를 열고 채팅 입력란에 포커스",
+    "description": "Hermes Browser commandFocusChat"
+  },
+  "commandVoiceAsk": {
+    "message": "이 페이지에 대해 Hermes에게 음성으로 질문",
+    "description": "Hermes Browser commandVoiceAsk"
+  },
   "runtime_a11y_extension_controls": {
     "message": "Hermes Browser Extension 제어",
     "description": "Runtime interface message a11y.extension_controls"
@@ -1611,6 +1619,18 @@
     "message": "대신: {text}",
     "description": "Runtime interface message browser_limits.instead"
   },
+  "runtime_browser_limits_menus_sidebar_shortcut_instead": {
+    "message": "채팅 입력란을 한 번 클릭하거나 Alt+Shift+H로 음성 질문하세요.",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.instead"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_label": {
+    "message": "채팅 단축키: Ctrl+Shift+H",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.label"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_reason": {
+    "message": "Ctrl+Shift+H(macOS에서는 Command+Shift+H)는 사이드바를 열고 커서를 채팅 입력란에 두지만, Firefox는 키보드 포커스를 페이지나 주소 표시줄에 그대로 둡니다. 열린 사이드바를 닫지 않습니다.",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.reason"
+  },
   "runtime_browser_limits_side_panel_dictation_instead": {
     "message": "대신 직접 입력하거나, Hermes 게이트웨이에서 오디오 전사를 켜세요.",
     "description": "Runtime interface message browser_limits.side_panel_dictation.instead"
@@ -2942,6 +2962,14 @@
   "runtime_live_tools_using_count": {
     "message": "{count}개 도구 사용 중",
     "description": "Runtime interface message live_tools.using_count"
+  },
+  "runtime_manifest_command_focus_chat": {
+    "message": "Hermes를 열고 채팅 입력란에 포커스",
+    "description": "Runtime interface message manifest.command_focus_chat"
+  },
+  "runtime_manifest_command_voice_ask": {
+    "message": "이 페이지에 대해 Hermes에게 음성으로 질문",
+    "description": "Runtime interface message manifest.command_voice_ask"
   },
   "runtime_manifest_extension_description": {
     "message": "Hermes Agent용 브라우저 네이티브 사이드 패널입니다. 웹 컨텍스트를 로컬 또는 원격 Hermes 런타임에 연결하세요.",

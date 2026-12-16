@@ -19,6 +19,14 @@
     "message": "Åbn Hermes Browser Extension-sidepanel",
     "description": "Hermes Browser openSidebar"
   },
+  "commandFocusChat": {
+    "message": "Åbn Hermes og fokuser på chatfeltet",
+    "description": "Hermes Browser commandFocusChat"
+  },
+  "commandVoiceAsk": {
+    "message": "Spørg Hermes om denne side med stemmen",
+    "description": "Hermes Browser commandVoiceAsk"
+  },
   "runtime_a11y_extension_controls": {
     "message": "Kontrolelementer til Hermes Browser Extension",
     "description": "Runtime interface message a11y.extension_controls"
@@ -1611,6 +1619,18 @@
     "message": "I stedet: {text}",
     "description": "Runtime interface message browser_limits.instead"
   },
+  "runtime_browser_limits_menus_sidebar_shortcut_instead": {
+    "message": "Klik én gang i chatfeltet, eller brug Alt+Shift+H til at spørge med stemmen.",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.instead"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_label": {
+    "message": "Genvej til chat: Ctrl+Shift+H",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.label"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_reason": {
+    "message": "Ctrl+Shift+H (Command+Shift+H på macOS) åbner sidebjælken og sætter markøren i chatfeltet, men Firefox beholder tastaturfokus på siden eller adresselinjen. Den lukker aldrig en åben sidebjælke.",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.reason"
+  },
   "runtime_browser_limits_side_panel_dictation_instead": {
     "message": "Skriv i stedet, eller slå lydtranskription til på din Hermes-gateway.",
     "description": "Runtime interface message browser_limits.side_panel_dictation.instead"
@@ -2942,6 +2962,14 @@
   "runtime_live_tools_using_count": {
     "message": "Bruger {count} værktøjer",
     "description": "Runtime interface message live_tools.using_count"
+  },
+  "runtime_manifest_command_focus_chat": {
+    "message": "Åbn Hermes og fokuser på chatfeltet",
+    "description": "Runtime interface message manifest.command_focus_chat"
+  },
+  "runtime_manifest_command_voice_ask": {
+    "message": "Spørg Hermes om denne side med stemmen",
+    "description": "Runtime interface message manifest.command_voice_ask"
   },
   "runtime_manifest_extension_description": {
     "message": "Browserintegreret sidepanel til Hermes Agent. Forbind webkontekst med din lokale eller eksterne Hermes-runtime.",

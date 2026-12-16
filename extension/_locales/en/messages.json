@@ -19,6 +19,14 @@
     "message": "Open Hermes Browser Extension Sidebar",
     "description": "Hermes Browser openSidebar"
   },
+  "commandFocusChat": {
+    "message": "Open Hermes and focus the chat box",
+    "description": "Hermes Browser commandFocusChat"
+  },
+  "commandVoiceAsk": {
+    "message": "Ask Hermes about this page by voice",
+    "description": "Hermes Browser commandVoiceAsk"
+  },
   "runtime_a11y_extension_controls": {
     "message": "Hermes Browser Extension controls",
     "description": "Runtime interface message a11y.extension_controls"
@@ -1611,6 +1619,18 @@
     "message": "Instead: {text}",
     "description": "Runtime interface message browser_limits.instead"
   },
+  "runtime_browser_limits_menus_sidebar_shortcut_instead": {
+    "message": "Click the chat box once, or use Alt+Shift+H to ask by voice.",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.instead"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_label": {
+    "message": "Chat shortcut: Ctrl+Shift+H",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.label"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_reason": {
+    "message": "Ctrl+Shift+H (Command+Shift+H on macOS) opens the sidebar and puts the cursor in the chat box, but Firefox keeps keyboard focus on the page or address bar. It never closes an open sidebar.",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.reason"
+  },
   "runtime_browser_limits_side_panel_dictation_instead": {
     "message": "Type instead, or turn on audio transcription on your Hermes gateway.",
     "description": "Runtime interface message browser_limits.side_panel_dictation.instead"
@@ -2942,6 +2962,14 @@
   "runtime_live_tools_using_count": {
     "message": "Using {count} tools",
     "description": "Runtime interface message live_tools.using_count"
+  },
+  "runtime_manifest_command_focus_chat": {
+    "message": "Open Hermes and focus the chat box",
+    "description": "Runtime interface message manifest.command_focus_chat"
+  },
+  "runtime_manifest_command_voice_ask": {
+    "message": "Ask Hermes about this page by voice",
+    "description": "Runtime interface message manifest.command_voice_ask"
   },
   "runtime_manifest_extension_description": {
     "message": "Browser-native side panel for Hermes Agent. Connect web context to your local or remote Hermes runtime.",

@@ -19,6 +19,14 @@
     "message": "開啟 Hermes Browser Extension 側邊欄",
     "description": "Hermes Browser openSidebar"
   },
+  "commandFocusChat": {
+    "message": "開啟 Hermes 並聚焦聊天框",
+    "description": "Hermes Browser commandFocusChat"
+  },
+  "commandVoiceAsk": {
+    "message": "用語音向 Hermes 詢問此頁面",
+    "description": "Hermes Browser commandVoiceAsk"
+  },
   "runtime_a11y_extension_controls": {
     "message": "Hermes Browser Extension 控制項",
     "description": "Runtime interface message a11y.extension_controls"
@@ -1611,6 +1619,18 @@
     "message": "改用：{text}",
     "description": "Runtime interface message browser_limits.instead"
   },
+  "runtime_browser_limits_menus_sidebar_shortcut_instead": {
+    "message": "點擊一次聊天框，或用 Alt+Shift+H 語音提問。",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.instead"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_label": {
+    "message": "聊天快捷鍵：Ctrl+Shift+H",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.label"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_reason": {
+    "message": "Ctrl+Shift+H（macOS 上為 Command+Shift+H）會開啟側邊欄並把游標放進聊天框，但 Firefox 會把鍵盤焦點留在頁面或網址列。它不會關閉已開啟的側邊欄。",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.reason"
+  },
   "runtime_browser_limits_side_panel_dictation_instead": {
     "message": "請改為輸入文字，或在您的 Hermes 閘道器上開啟音訊轉錄。",
     "description": "Runtime interface message browser_limits.side_panel_dictation.instead"
@@ -2942,6 +2962,14 @@
   "runtime_live_tools_using_count": {
     "message": "正在使用 {count} 個工具",
     "description": "Runtime interface message live_tools.using_count"
+  },
+  "runtime_manifest_command_focus_chat": {
+    "message": "開啟 Hermes 並聚焦聊天框",
+    "description": "Runtime interface message manifest.command_focus_chat"
+  },
+  "runtime_manifest_command_voice_ask": {
+    "message": "用語音向 Hermes 詢問此頁面",
+    "description": "Runtime interface message manifest.command_voice_ask"
   },
   "runtime_manifest_extension_description": {
     "message": "Hermes Agent 的瀏覽器原生側邊欄，可將網頁內容連線到您的本機或遠端 Hermes 執行環境。",

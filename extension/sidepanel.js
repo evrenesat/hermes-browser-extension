@@ -565,6 +565,13 @@ import {
 } from './lib/voice-capture.mjs';
 import { createVoiceTrace } from './lib/voice-trace.mjs';
 import {
+  PANEL_INTENTS,
+  PANEL_INTENT_MESSAGE,
+  PANEL_INTENT_STORAGE_KEY,
+  isFreshPanelIntent,
+  panelIntentStorageArea,
+} from './lib/panel-intent.mjs';
+import {
   WAKE_MESSAGES,
   WAKE_STORAGE_KEYS,
   normalizeWakeWordSettings,
@@ -29823,6 +29830,53 @@ async function handleContextMenuRouteChoice(event) {
   await executeContextMenuRequest(request, route);
 }
 
+let lastPanelIntentAt = 0;
+
+function focusComposerFromShortcut() {
+  try {
+    window.focus();
+  } catch {
+    /* some hosts refuse programmatic window focus; the element focus below still applies */
+  }
+  const input = els.input;
+  const target = input && !input.disabled && input.getClientRects().length
+    ? input
+    : document.querySelector('#startupScreen:not([hidden]) :is(input, textarea):not([disabled])');
+  if (!target) return false;
+  target.focus();
+  if (typeof target.setSelectionRange === 'function') {
+    const end = String(target.value || '').length;
+    target.setSelectionRange(end, end);
+  }
+  return true;
+}
+
+async function handlePanelIntent(value) {
+  const windowId = await sidePanelWindowId();
+  if (!isFreshPanelIntent(value, { windowId: windowId || null })) return false;
+  const createdAt = Number(value.createdAt) || 0;
+  if (createdAt && createdAt <= lastPanelIntentAt) return false;
+  lastPanelIntentAt = createdAt;
+  await Promise.resolve(panelIntentStorageArea(browserApi)?.remove?.(PANEL_INTENT_STORAGE_KEY)).catch(() => {});
+  if (value.intent === PANEL_INTENTS.voiceAsk) {
+    await startVoiceAsk();
+    return true;
+  }
+  return focusComposerFromShortcut();
+}
+
+async function consumePendingPanelIntent() {
+  const area = panelIntentStorageArea(browserApi);
+  if (!area?.get) return false;
+  const stored = await area.get(PANEL_INTENT_STORAGE_KEY);
+  return handlePanelIntent(stored?.[PANEL_INTENT_STORAGE_KEY]);
+}
+
+async function startVoiceAsk() {
+  focusComposerFromShortcut();
+  if (!dictating) await toggleVoiceDictation();
+}
+
 async function consumePendingContextMenuRequest() {
   if (!browserApi.runtime?.sendMessage) return false;
   const claim = await browserApi.runtime.sendMessage({
@@ -31864,6 +31918,11 @@ function bindEvents() {
       sendResponse?.({ ok: true, accepted: true, surface: SURFACE_KINDS.SIDE_PANEL });
       return false;
     }
+    if (message?.type === PANEL_INTENT_MESSAGE) {
+      handlePanelIntent(message).catch((error) => console.warn('[Hermes Browser] Shortcut intent failed:', error));
+      sendResponse?.({ ok: true });
+      return false;
+    }
     if (message?.type === 'HERMES_VOICE_TRANSCRIPT') {
       consumeVoiceDraft(message).then((ok) => sendResponse?.({ ok })).catch((error) => sendResponse?.({ ok: false, error: error?.message || String(error) }));
       return true;
@@ -32073,6 +32132,7 @@ try {
   await consumePendingInlineDraftRequest();
   await consumePendingContextMenuRequest();
   await consumePendingOpenSessionRequest();
+  await consumePendingPanelIntent();
   await persistInlineSessionState();
 } catch (error) {
   console.warn('[Hermes Browser] Pending Browser handoff could not be restored:', error);

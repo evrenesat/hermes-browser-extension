@@ -75,7 +75,8 @@ The tables below are generated from `extension/lib/browser-capability-matrix.mjs
 | Right-click menu | Supported | Supported | The same submenu, on the same kinds of target, through the contextMenus permission. | Browser API | - |
 | Toolbar button | Supported | Supported | Opens the sidebar, and closes it again when it is already open. | Browser API | - |
 | Open shortcut: Alt+H | Supported | Supported | Alt+H runs the toolbar button. Change it on about:addons under Manage Extension Shortcuts. | Browser API | - |
-| Sidebar shortcut: Ctrl+Shift+H | Unavailable | Supported | Ctrl+Shift+H (Command+Shift+H on macOS) opens the sidebar. | Browser API | - |
+| Chat shortcut: Ctrl+Shift+H | Supported | Limited | Ctrl+Shift+H (Command+Shift+H on macOS) opens the sidebar and puts the cursor in the chat box, but Firefox keeps keyboard focus on the page or address bar. It never closes an open sidebar. | Browser API | Click the chat box once, or use Alt+Shift+H to ask by voice. |
+| Voice question shortcut: Alt+Shift+H | Supported | Supported | Alt+Shift+H opens the sidebar and starts listening; a pause sends the question. The first time, Firefox asks for the mic in a Hermes tab. | Browser API | - |
 
 ### What is not fully supported on Chromium
 
@@ -83,7 +84,6 @@ The tables below are generated from `extension/lib/browser-capability-matrix.mjs
 | --- | --- | --- | --- |
 | The extension chat in a full tab | Unavailable | The full-page chat view was retired; the side panel is the supported surface. | Use Hermes Web for a full page. |
 | Hermes Control: controls inside frames | Limited | Controls in same-site frames of an attached page. Frames from other sites run in their own process and are not read or acted on. | Open the framed page in its own tab. |
-| Sidebar shortcut: Ctrl+Shift+H | Unavailable | Chromium has no sidebar command, so the manifest entry registers nothing there. | Use Alt+H. |
 
 <!-- capability-matrix:end -->
 

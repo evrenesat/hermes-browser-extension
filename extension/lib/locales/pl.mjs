@@ -2304,4 +2304,9 @@ export default Object.freeze({
   "voice.monitor_unavailable.title": "Nagrywanie",
   "voice.monitor_unavailable.detail": "Wskaźnik poziomu jest niedostępny na tym pasku bocznym. Kliknij mikrofon ponownie, aby zatrzymać i przepisać.",
   "voice.remember_hint": "W przeglądarce Firefox zaznacz „Zapamiętaj tę decyzję”, gdy pojawi się pytanie. Następnym razem mikrofon na pasku bocznym zadziała od razu.",
+  "manifest.command_focus_chat": "Otwórz Hermes i przejdź do pola czatu",
+  "manifest.command_voice_ask": "Zapytaj Hermes głosowo o tę stronę",
+  "browser_limits.menus_sidebar_shortcut.label": "Skrót czatu: Ctrl+Shift+H",
+  "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (Command+Shift+H w macOS) otwiera pasek boczny i ustawia kursor w polu czatu, ale Firefox zostawia fokus klawiatury na stronie lub pasku adresu. Nigdy nie zamyka otwartego paska.",
+  "browser_limits.menus_sidebar_shortcut.instead": "Kliknij raz w pole czatu albo zapytaj głosowo skrótem Alt+Shift+H.",
 });

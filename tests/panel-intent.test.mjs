@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+
+import {
+  PANEL_INTENTS,
+  PANEL_INTENT_TTL_MS,
+  isFreshPanelIntent,
+  isPanelIntentCommand,
+  makePanelIntent,
+  panelIntentStorageArea,
+} from '../extension/lib/panel-intent.mjs';
+
+const root = path.resolve(import.meta.dirname, '..');
+const read = (relativePath) => fs.readFileSync(path.join(root, relativePath), 'utf8');
+
+test('only the two panel commands are panel intents', () => {
+  assert.equal(isPanelIntentCommand('focus-chat'), true);
+  assert.equal(isPanelIntentCommand('voice-ask'), true);
+  assert.equal(isPanelIntentCommand('_execute_action'), false);
+  assert.equal(isPanelIntentCommand(''), false);
+});
+
+test('a fresh intent for this window is accepted', () => {
+  const intent = makePanelIntent(PANEL_INTENTS.focusChat, { windowId: 3, now: 1000 });
+  assert.deepEqual(intent, { intent: 'focus-chat', windowId: 3, createdAt: 1000, expiresAt: 1000 + PANEL_INTENT_TTL_MS });
+  assert.equal(isFreshPanelIntent(intent, { now: 1500, windowId: 3 }), true);
+});
+
+test('expired, foreign-window and unknown intents are ignored', () => {
+  const intent = makePanelIntent(PANEL_INTENTS.voiceAsk, { windowId: 3, now: 1000 });
+  assert.equal(isFreshPanelIntent(intent, { now: 1000 + PANEL_INTENT_TTL_MS, windowId: 3 }), false, 'expired');
+  assert.equal(isFreshPanelIntent(intent, { now: 1500, windowId: 4 }), false, 'other window');
+  assert.equal(isFreshPanelIntent({ ...intent, intent: 'other' }, { now: 1500 }), false, 'unknown');
+  assert.equal(isFreshPanelIntent(null), false);
+});
+
+test('an intent without a window applies to any panel', () => {
+  const intent = makePanelIntent(PANEL_INTENTS.focusChat, { now: 1000 });
+  assert.equal(intent.windowId, null);
+  assert.equal(isFreshPanelIntent(intent, { now: 1200, windowId: 9 }), true);
+});
+
+test('intents prefer session storage and fall back to local', () => {
+  const session = { set() {} };
+  const local = { set() {} };
+  assert.equal(panelIntentStorageArea({ storage: { session, local } }), session);
+  assert.equal(panelIntentStorageArea({ storage: { local } }), local);
+  assert.equal(panelIntentStorageArea(null), null);
+});
+
+test('the background opens the panel before its first await, with open() and not toggle()', () => {
+  const source = read('extension/background.js');
+  const start = source.indexOf('function handlePanelCommand(command, tab)');
+  const body = source.slice(start, source.indexOf('\n}\n', start));
+  assert.ok(start > 0, 'handler present');
+  assert.doesNotMatch(body.split('openHermesPanelFromGesture(tab)')[0], /await/, 'nothing awaited before the open');
+  assert.doesNotMatch(body, /toggle\(/);
+  assert.match(source, /browserApi\.commands\?\.onCommand\?\.addListener\?\.\(handlePanelCommand\)/);
+});
+
+test('the panel acts on stored and messaged intents', () => {
+  const source = read('extension/sidepanel.js');
+  assert.match(source, /message\?\.type === PANEL_INTENT_MESSAGE/);
+  assert.match(source, /await consumePendingPanelIntent\(\);/);
+  assert.match(source, /if \(value\.intent === PANEL_INTENTS\.voiceAsk\)/);
+});

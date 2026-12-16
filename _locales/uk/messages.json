@@ -19,6 +19,14 @@
     "message": "Відкрити бічну панель Hermes Browser Extension",
     "description": "Hermes Browser openSidebar"
   },
+  "commandFocusChat": {
+    "message": "Відкрити Hermes і перейти в поле чату",
+    "description": "Hermes Browser commandFocusChat"
+  },
+  "commandVoiceAsk": {
+    "message": "Запитати Hermes голосом про цю сторінку",
+    "description": "Hermes Browser commandVoiceAsk"
+  },
   "runtime_a11y_extension_controls": {
     "message": "Елементи керування Hermes Browser Extension",
     "description": "Runtime interface message a11y.extension_controls"
@@ -1611,6 +1619,18 @@
     "message": "Натомість: {text}",
     "description": "Runtime interface message browser_limits.instead"
   },
+  "runtime_browser_limits_menus_sidebar_shortcut_instead": {
+    "message": "Клацніть один раз у полі чату або запитайте голосом через Alt+Shift+H.",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.instead"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_label": {
+    "message": "Комбінація клавіш для чату: Ctrl+Shift+H",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.label"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_reason": {
+    "message": "Ctrl+Shift+H (Command+Shift+H у macOS) відкриває бічну панель і ставить курсор у поле чату, але Firefox залишає фокус клавіатури на сторінці або в адресному рядку. Відкриту панель комбінація не закриває.",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.reason"
+  },
   "runtime_browser_limits_side_panel_dictation_instead": {
     "message": "Вводьте текст вручну або увімкніть аудіотранскрипцію на шлюзі Hermes.",
     "description": "Runtime interface message browser_limits.side_panel_dictation.instead"
@@ -2942,6 +2962,14 @@
   "runtime_live_tools_using_count": {
     "message": "Інструменти в роботі: {count}",
     "description": "Runtime interface message live_tools.using_count"
+  },
+  "runtime_manifest_command_focus_chat": {
+    "message": "Відкрити Hermes і перейти в поле чату",
+    "description": "Runtime interface message manifest.command_focus_chat"
+  },
+  "runtime_manifest_command_voice_ask": {
+    "message": "Запитати Hermes голосом про цю сторінку",
+    "description": "Runtime interface message manifest.command_voice_ask"
   },
   "runtime_manifest_extension_description": {
     "message": "Вбудована в браузер бічна панель для Hermes Agent. Підключіть вебконтекст до локального або віддаленого середовища виконання Hermes.",

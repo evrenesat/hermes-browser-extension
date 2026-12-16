@@ -2304,4 +2304,9 @@ export default Object.freeze({
   "voice.monitor_unavailable.title": "Optager",
   "voice.monitor_unavailable.detail": "Niveaumåleren er ikke tilgængelig i denne sidebjælke. Klik på mikrofonen igen for at stoppe og transskribere.",
   "voice.remember_hint": "Sæt i Firefox flueben ved “Husk denne beslutning”, når du bliver spurgt. Så virker mikrofonen i sidebjælken direkte næste gang.",
+  "manifest.command_focus_chat": "Åbn Hermes og fokuser på chatfeltet",
+  "manifest.command_voice_ask": "Spørg Hermes om denne side med stemmen",
+  "browser_limits.menus_sidebar_shortcut.label": "Genvej til chat: Ctrl+Shift+H",
+  "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (Command+Shift+H på macOS) åbner sidebjælken og sætter markøren i chatfeltet, men Firefox beholder tastaturfokus på siden eller adresselinjen. Den lukker aldrig en åben sidebjælke.",
+  "browser_limits.menus_sidebar_shortcut.instead": "Klik én gang i chatfeltet, eller brug Alt+Shift+H til at spørge med stemmen.",
 });

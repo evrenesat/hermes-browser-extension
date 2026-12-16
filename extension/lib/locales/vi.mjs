@@ -2304,4 +2304,9 @@ export default Object.freeze({
   "voice.monitor_unavailable.title": "Đang ghi âm",
   "voice.monitor_unavailable.detail": "Thanh mức âm không khả dụng trong thanh bên này. Nhấn micro lần nữa để dừng và chép lời.",
   "voice.remember_hint": "Trong Firefox, hãy chọn “Ghi nhớ quyết định này” khi được hỏi. Lần sau micro ở thanh bên sẽ dùng được ngay.",
+  "manifest.command_focus_chat": "Mở Hermes và đặt con trỏ vào ô chat",
+  "manifest.command_voice_ask": "Hỏi Hermes về trang này bằng giọng nói",
+  "browser_limits.menus_sidebar_shortcut.label": "Phím tắt chat: Ctrl+Shift+H",
+  "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (Command+Shift+H trên macOS) mở thanh bên và đặt con trỏ vào ô chat, nhưng Firefox vẫn giữ tiêu điểm bàn phím ở trang hoặc thanh địa chỉ. Phím tắt không bao giờ đóng thanh bên đang mở.",
+  "browser_limits.menus_sidebar_shortcut.instead": "Nhấn vào ô chat một lần, hoặc dùng Alt+Shift+H để hỏi bằng giọng nói.",
 });

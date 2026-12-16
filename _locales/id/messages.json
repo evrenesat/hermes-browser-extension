@@ -19,6 +19,14 @@
     "message": "Buka bilah samping Hermes Browser Extension",
     "description": "Hermes Browser openSidebar"
   },
+  "commandFocusChat": {
+    "message": "Buka Hermes dan fokus ke kotak obrolan",
+    "description": "Hermes Browser commandFocusChat"
+  },
+  "commandVoiceAsk": {
+    "message": "Tanya Hermes tentang halaman ini dengan suara",
+    "description": "Hermes Browser commandVoiceAsk"
+  },
   "runtime_a11y_extension_controls": {
     "message": "Hermes Browser Extension kontrol",
     "description": "Runtime interface message a11y.extension_controls"
@@ -1611,6 +1619,18 @@
     "message": "Sebagai gantinya: {text}",
     "description": "Runtime interface message browser_limits.instead"
   },
+  "runtime_browser_limits_menus_sidebar_shortcut_instead": {
+    "message": "Klik kotak obrolan sekali, atau gunakan Alt+Shift+H untuk bertanya dengan suara.",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.instead"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_label": {
+    "message": "Pintasan obrolan: Ctrl+Shift+H",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.label"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_reason": {
+    "message": "Ctrl+Shift+H (Command+Shift+H di macOS) membuka bilah sisi dan menaruh kursor di kotak obrolan, tetapi Firefox tetap menaruh fokus keyboard di halaman atau bilah alamat. Pintasan ini tidak pernah menutup bilah sisi yang terbuka.",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.reason"
+  },
   "runtime_browser_limits_side_panel_dictation_instead": {
     "message": "Ketik saja, atau aktifkan transkripsi audio di gateway Hermes Anda.",
     "description": "Runtime interface message browser_limits.side_panel_dictation.instead"
@@ -2942,6 +2962,14 @@
   "runtime_live_tools_using_count": {
     "message": "Menggunakan {count} alat",
     "description": "Runtime interface message live_tools.using_count"
+  },
+  "runtime_manifest_command_focus_chat": {
+    "message": "Buka Hermes dan fokus ke kotak obrolan",
+    "description": "Runtime interface message manifest.command_focus_chat"
+  },
+  "runtime_manifest_command_voice_ask": {
+    "message": "Tanya Hermes tentang halaman ini dengan suara",
+    "description": "Runtime interface message manifest.command_voice_ask"
   },
   "runtime_manifest_extension_description": {
     "message": "Panel samping bawaan browser untuk Hermes Agent. Hubungkan konteks web ke runtime Hermes lokal atau jarak jauh Anda.",

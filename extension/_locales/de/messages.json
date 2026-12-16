@@ -19,6 +19,14 @@
     "message": "Seitenleiste der Hermes Browser Extension öffnen",
     "description": "Hermes Browser openSidebar"
   },
+  "commandFocusChat": {
+    "message": "Hermes öffnen und das Chatfeld fokussieren",
+    "description": "Hermes Browser commandFocusChat"
+  },
+  "commandVoiceAsk": {
+    "message": "Hermes per Sprache zu dieser Seite fragen",
+    "description": "Hermes Browser commandVoiceAsk"
+  },
   "runtime_a11y_extension_controls": {
     "message": "Steuerelemente der Hermes Browser Extension",
     "description": "Runtime interface message a11y.extension_controls"
@@ -1611,6 +1619,18 @@
     "message": "Stattdessen: {text}",
     "description": "Runtime interface message browser_limits.instead"
   },
+  "runtime_browser_limits_menus_sidebar_shortcut_instead": {
+    "message": "Klicke einmal ins Chatfeld oder frage mit Alt+Shift+H per Sprache.",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.instead"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_label": {
+    "message": "Chat-Tastenkürzel: Ctrl+Shift+H",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.label"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_reason": {
+    "message": "Ctrl+Shift+H (Command+Shift+H unter macOS) öffnet die Seitenleiste und setzt den Cursor ins Chatfeld, aber Firefox behält den Tastaturfokus auf der Seite oder der Adressleiste. Eine offene Seitenleiste wird nie geschlossen.",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.reason"
+  },
   "runtime_browser_limits_side_panel_dictation_instead": {
     "message": "Tippe stattdessen, oder aktiviere die Audiotranskription auf deinem Hermes-Gateway.",
     "description": "Runtime interface message browser_limits.side_panel_dictation.instead"
@@ -2942,6 +2962,14 @@
   "runtime_live_tools_using_count": {
     "message": "Verwendet {count} Werkzeuge",
     "description": "Runtime interface message live_tools.using_count"
+  },
+  "runtime_manifest_command_focus_chat": {
+    "message": "Hermes öffnen und das Chatfeld fokussieren",
+    "description": "Runtime interface message manifest.command_focus_chat"
+  },
+  "runtime_manifest_command_voice_ask": {
+    "message": "Hermes per Sprache zu dieser Seite fragen",
+    "description": "Runtime interface message manifest.command_voice_ask"
   },
   "runtime_manifest_extension_description": {
     "message": "Native Browser-Seitenleiste für Hermes Agent. Verbindet Webkontext mit Ihrer lokalen oder entfernten Hermes-Laufzeit.",

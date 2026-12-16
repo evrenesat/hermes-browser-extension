@@ -19,6 +19,14 @@
     "message": "Abrir barra lateral de Hermes Browser Extension",
     "description": "Hermes Browser openSidebar"
   },
+  "commandFocusChat": {
+    "message": "Abrir Hermes y enfocar el cuadro de chat",
+    "description": "Hermes Browser commandFocusChat"
+  },
+  "commandVoiceAsk": {
+    "message": "Preguntar a Hermes por voz sobre esta página",
+    "description": "Hermes Browser commandVoiceAsk"
+  },
   "runtime_a11y_extension_controls": {
     "message": "controles de Hermes Browser Extension",
     "description": "Runtime interface message a11y.extension_controls"
@@ -1611,6 +1619,18 @@
     "message": "En su lugar: {text}",
     "description": "Runtime interface message browser_limits.instead"
   },
+  "runtime_browser_limits_menus_sidebar_shortcut_instead": {
+    "message": "Haz clic una vez en el cuadro de chat o usa Alt+Shift+H para preguntar por voz.",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.instead"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_label": {
+    "message": "Atajo de chat: Ctrl+Shift+H",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.label"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_reason": {
+    "message": "Ctrl+Shift+H (Command+Shift+H en macOS) abre la barra lateral y pone el cursor en el cuadro de chat, pero Firefox mantiene el foco del teclado en la página o la barra de direcciones. Nunca cierra una barra lateral abierta.",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.reason"
+  },
   "runtime_browser_limits_side_panel_dictation_instead": {
     "message": "Escribe en su lugar, o activa la transcripción de audio en tu gateway de Hermes.",
     "description": "Runtime interface message browser_limits.side_panel_dictation.instead"
@@ -2942,6 +2962,14 @@
   "runtime_live_tools_using_count": {
     "message": "Usando {count} herramientas",
     "description": "Runtime interface message live_tools.using_count"
+  },
+  "runtime_manifest_command_focus_chat": {
+    "message": "Abrir Hermes y enfocar el cuadro de chat",
+    "description": "Runtime interface message manifest.command_focus_chat"
+  },
+  "runtime_manifest_command_voice_ask": {
+    "message": "Preguntar a Hermes por voz sobre esta página",
+    "description": "Runtime interface message manifest.command_voice_ask"
   },
   "runtime_manifest_extension_description": {
     "message": "Panel lateral nativo del navegador para Hermes Agent. Conecta el contexto web con tu entorno de ejecución Hermes local o remoto.",

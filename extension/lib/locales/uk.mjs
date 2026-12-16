@@ -2304,4 +2304,9 @@ export default Object.freeze({
   "voice.monitor_unavailable.title": "Триває запис",
   "voice.monitor_unavailable.detail": "Індикатор рівня недоступний у цій бічній панелі. Натисніть мікрофон ще раз, щоб зупинити й розпізнати.",
   "voice.remember_hint": "У Firefox позначте «Запам’ятати це рішення», коли з’явиться запит. Тоді мікрофон у бічній панелі наступного разу працюватиме одразу.",
+  "manifest.command_focus_chat": "Відкрити Hermes і перейти в поле чату",
+  "manifest.command_voice_ask": "Запитати Hermes голосом про цю сторінку",
+  "browser_limits.menus_sidebar_shortcut.label": "Комбінація клавіш для чату: Ctrl+Shift+H",
+  "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (Command+Shift+H у macOS) відкриває бічну панель і ставить курсор у поле чату, але Firefox залишає фокус клавіатури на сторінці або в адресному рядку. Відкриту панель комбінація не закриває.",
+  "browser_limits.menus_sidebar_shortcut.instead": "Клацніть один раз у полі чату або запитайте голосом через Alt+Shift+H.",
 });

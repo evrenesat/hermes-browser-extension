@@ -19,6 +19,14 @@
     "message": "Hermes Browser Extension kenar çubuğunu aç",
     "description": "Hermes Browser openSidebar"
   },
+  "commandFocusChat": {
+    "message": "Hermes'i aç ve sohbet kutusuna odaklan",
+    "description": "Hermes Browser commandFocusChat"
+  },
+  "commandVoiceAsk": {
+    "message": "Bu sayfa hakkında Hermes'e sesle sor",
+    "description": "Hermes Browser commandVoiceAsk"
+  },
   "runtime_a11y_extension_controls": {
     "message": "Hermes Browser Extension kontrolleri",
     "description": "Runtime interface message a11y.extension_controls"
@@ -1611,6 +1619,18 @@
     "message": "Bunun yerine: {text}",
     "description": "Runtime interface message browser_limits.instead"
   },
+  "runtime_browser_limits_menus_sidebar_shortcut_instead": {
+    "message": "Sohbet kutusuna bir kez tıklayın veya sesle sormak için Alt+Shift+H kullanın.",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.instead"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_label": {
+    "message": "Sohbet kısayolu: Ctrl+Shift+H",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.label"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_reason": {
+    "message": "Ctrl+Shift+H (macOS'ta Command+Shift+H) kenar çubuğunu açar ve imleci sohbet kutusuna koyar, ancak Firefox klavye odağını sayfada veya adres çubuğunda tutar. Açık kenar çubuğunu asla kapatmaz.",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.reason"
+  },
   "runtime_browser_limits_side_panel_dictation_instead": {
     "message": "Bunun yerine yazın ya da Hermes ağ geçidinizde ses transkripsiyonunu açın.",
     "description": "Runtime interface message browser_limits.side_panel_dictation.instead"
@@ -2942,6 +2962,14 @@
   "runtime_live_tools_using_count": {
     "message": "{count} araç kullanılıyor",
     "description": "Runtime interface message live_tools.using_count"
+  },
+  "runtime_manifest_command_focus_chat": {
+    "message": "Hermes'i aç ve sohbet kutusuna odaklan",
+    "description": "Runtime interface message manifest.command_focus_chat"
+  },
+  "runtime_manifest_command_voice_ask": {
+    "message": "Bu sayfa hakkında Hermes'e sesle sor",
+    "description": "Runtime interface message manifest.command_voice_ask"
   },
   "runtime_manifest_extension_description": {
     "message": "Hermes Agent için tarayıcıya özgü yan panel. Web bağlamını yerel veya uzak Hermes çalışma zamanınıza bağlayın.",

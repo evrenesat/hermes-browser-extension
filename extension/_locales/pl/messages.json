@@ -19,6 +19,14 @@
     "message": "Otwórz panel boczny Hermes Browser Extension",
     "description": "Hermes Browser openSidebar"
   },
+  "commandFocusChat": {
+    "message": "Otwórz Hermes i przejdź do pola czatu",
+    "description": "Hermes Browser commandFocusChat"
+  },
+  "commandVoiceAsk": {
+    "message": "Zapytaj Hermes głosowo o tę stronę",
+    "description": "Hermes Browser commandVoiceAsk"
+  },
   "runtime_a11y_extension_controls": {
     "message": "Sterowanie Hermes Browser Extension",
     "description": "Runtime interface message a11y.extension_controls"
@@ -1611,6 +1619,18 @@
     "message": "Zamiast tego: {text}",
     "description": "Runtime interface message browser_limits.instead"
   },
+  "runtime_browser_limits_menus_sidebar_shortcut_instead": {
+    "message": "Kliknij raz w pole czatu albo zapytaj głosowo skrótem Alt+Shift+H.",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.instead"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_label": {
+    "message": "Skrót czatu: Ctrl+Shift+H",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.label"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_reason": {
+    "message": "Ctrl+Shift+H (Command+Shift+H w macOS) otwiera pasek boczny i ustawia kursor w polu czatu, ale Firefox zostawia fokus klawiatury na stronie lub pasku adresu. Nigdy nie zamyka otwartego paska.",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.reason"
+  },
   "runtime_browser_limits_side_panel_dictation_instead": {
     "message": "Wpisz tekst ręcznie albo włącz transkrypcję audio w swojej bramie Hermes.",
     "description": "Runtime interface message browser_limits.side_panel_dictation.instead"
@@ -2942,6 +2962,14 @@
   "runtime_live_tools_using_count": {
     "message": "Narzędzia w użyciu: {count}",
     "description": "Runtime interface message live_tools.using_count"
+  },
+  "runtime_manifest_command_focus_chat": {
+    "message": "Otwórz Hermes i przejdź do pola czatu",
+    "description": "Runtime interface message manifest.command_focus_chat"
+  },
+  "runtime_manifest_command_voice_ask": {
+    "message": "Zapytaj Hermes głosowo o tę stronę",
+    "description": "Runtime interface message manifest.command_voice_ask"
   },
   "runtime_manifest_extension_description": {
     "message": "Natywny dla przeglądarki panel boczny dla Hermes Agent. Połącz kontekst internetowy z lokalnym lub zdalnym środowiskiem wykonawczym Hermes.",

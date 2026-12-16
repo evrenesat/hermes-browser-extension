@@ -2304,4 +2304,9 @@ export default Object.freeze({
   "voice.monitor_unavailable.title": "Recording",
   "voice.monitor_unavailable.detail": "The level meter is unavailable in this sidebar. Click the mic again to stop and transcribe.",
   "voice.remember_hint": "In Firefox, tick “Remember this decision” when asked. The sidebar mic then works directly next time.",
+  "manifest.command_focus_chat": "Open Hermes and focus the chat box",
+  "manifest.command_voice_ask": "Ask Hermes about this page by voice",
+  "browser_limits.menus_sidebar_shortcut.label": "Chat shortcut: Ctrl+Shift+H",
+  "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (Command+Shift+H on macOS) opens the sidebar and puts the cursor in the chat box, but Firefox keeps keyboard focus on the page or address bar. It never closes an open sidebar.",
+  "browser_limits.menus_sidebar_shortcut.instead": "Click the chat box once, or use Alt+Shift+H to ask by voice.",
 });

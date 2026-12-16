@@ -2304,4 +2304,9 @@ export default Object.freeze({
   "voice.monitor_unavailable.title": "جارٍ التسجيل",
   "voice.monitor_unavailable.detail": "مقياس المستوى غير متاح في هذا الشريط الجانبي. انقر على الميكروفون مرة أخرى للإيقاف والتفريغ.",
   "voice.remember_hint": "في Firefox، فعّل خيار «تذكر هذا القرار» عند السؤال. بعدها يعمل ميكروفون الشريط الجانبي مباشرة في المرة القادمة.",
+  "manifest.command_focus_chat": "افتح Hermes وانتقل إلى مربع الدردشة",
+  "manifest.command_voice_ask": "اسأل Hermes عن هذه الصفحة بالصوت",
+  "browser_limits.menus_sidebar_shortcut.label": "اختصار الدردشة: Ctrl+Shift+H",
+  "browser_limits.menus_sidebar_shortcut.reason": "يفتح Ctrl+Shift+H (أو Command+Shift+H على macOS) الشريط الجانبي ويضع المؤشر في مربع الدردشة، لكن Firefox يبقي تركيز لوحة المفاتيح على الصفحة أو شريط العنوان. لا يغلق شريطًا جانبيًا مفتوحًا أبدًا.",
+  "browser_limits.menus_sidebar_shortcut.instead": "انقر مرة على مربع الدردشة، أو استخدم Alt+Shift+H للسؤال بالصوت.",
 });

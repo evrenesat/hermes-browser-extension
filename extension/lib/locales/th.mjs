@@ -2304,4 +2304,9 @@ export default Object.freeze({
   "voice.monitor_unavailable.title": "กำลังบันทึก",
   "voice.monitor_unavailable.detail": "แถบระดับเสียงใช้ไม่ได้ในแถบด้านข้างนี้ คลิกไมค์อีกครั้งเพื่อหยุดและถอดความ",
   "voice.remember_hint": "ใน Firefox ให้ติ๊ก “จดจำการตัดสินใจนี้” เมื่อถูกถาม ครั้งหน้าไมค์ในแถบด้านข้างจะใช้ได้ทันที",
+  "manifest.command_focus_chat": "เปิด Hermes และโฟกัสช่องแชท",
+  "manifest.command_voice_ask": "ถาม Hermes เกี่ยวกับหน้านี้ด้วยเสียง",
+  "browser_limits.menus_sidebar_shortcut.label": "ปุ่มลัดแชท: Ctrl+Shift+H",
+  "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (Command+Shift+H บน macOS) เปิดแถบด้านข้างและวางเคอร์เซอร์ในช่องแชท แต่ Firefox ยังคงโฟกัสคีย์บอร์ดไว้ที่หน้าเว็บหรือแถบที่อยู่ และจะไม่ปิดแถบด้านข้างที่เปิดอยู่",
+  "browser_limits.menus_sidebar_shortcut.instead": "คลิกช่องแชทหนึ่งครั้ง หรือใช้ Alt+Shift+H เพื่อถามด้วยเสียง",
 });

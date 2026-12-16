@@ -123,9 +123,13 @@ test('Assist, context menu and shortcut rows follow the manifest and are kept by
   assert.ok(manifest.permissions.includes('contextMenus'));
   assert.equal(firefoxProfile.removedPermissions.includes('contextMenus'), false);
   assert.equal(manifest.commands._execute_action.suggested_key.default, 'Alt+H');
-  assert.equal(manifest.commands._execute_sidebar_action.suggested_key.default, 'Ctrl+Shift+H');
-  assert.equal(rowById('menus.sidebar-shortcut').chromium.status, CAPABILITY_STATUSES.UNAVAILABLE);
-  assert.equal(rowById('menus.sidebar-shortcut').firefox.status, CAPABILITY_STATUSES.SUPPORTED);
+  assert.equal(manifest.commands['focus-chat'].suggested_key.default, 'Ctrl+Shift+H');
+  assert.equal(manifest.commands['focus-chat'].suggested_key.mac, 'Command+Shift+H');
+  assert.equal(manifest.commands['voice-ask'].suggested_key.default, 'Alt+Shift+H');
+  assert.equal(manifest.commands._execute_sidebar_action, undefined, 'the built-in toggle would close an open sidebar');
+  assert.equal(rowById('menus.sidebar-shortcut').chromium.status, CAPABILITY_STATUSES.SUPPORTED);
+  assert.equal(rowById('menus.sidebar-shortcut').firefox.status, CAPABILITY_STATUSES.LIMITED, 'Firefox keeps keyboard focus out of the sidebar');
+  assert.equal(rowById('menus.voice-shortcut').firefox.status, CAPABILITY_STATUSES.SUPPORTED);
 });
 
 test('the full tab row is retired in both browsers: the page and its script are gone from the extension', () => {
@@ -154,7 +158,8 @@ const ANCHORS = Object.freeze({
   'menus.context-menu': [['extension/lib/context-menu-controller.mjs', /contexts: \['page', 'selection', 'editable', 'link', 'image', 'video', 'audio'\]/]],
   'menus.toolbar-button': [['extension/background.js', /sidebar\.toggle\(\)/]],
   'menus.open-shortcut': [['extension/manifest.json', /_execute_action/]],
-  'menus.sidebar-shortcut': [['extension/manifest.json', /_execute_sidebar_action/]],
+  'menus.sidebar-shortcut': [['extension/manifest.json', /"focus-chat"/], ['extension/background.js', /onCommand\?\.addListener\?\.\(handlePanelCommand\)/]],
+  'menus.voice-shortcut': [['extension/manifest.json', /"voice-ask"/]],
 });
 
 test('every anchored row still finds the code that decides it', () => {
@@ -199,6 +204,7 @@ test('capabilityLimitsFor lists only where a browser does less than Chromium, wo
     'control.read-page',
     'control.navigate',
     'control.screenshot',
+    'menus.sidebar-shortcut',
   ]);
   assert.ok(limits.every((entry) => entry.status !== CAPABILITY_STATUSES.SUPPORTED));
   assert.equal(limits.some((entry) => entry.id === 'web.full-tab'), false, 'retired on both browsers, so not a Firefox limit');

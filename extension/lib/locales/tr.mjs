@@ -2304,4 +2304,9 @@ export default Object.freeze({
   "voice.monitor_unavailable.title": "Kaydediliyor",
   "voice.monitor_unavailable.detail": "Seviye göstergesi bu kenar çubuğunda kullanılamıyor. Durdurup yazıya dökmek için mikrofona tekrar tıklayın.",
   "voice.remember_hint": "Firefox sorduğunda “Bu kararı hatırla” seçeneğini işaretleyin. Kenar çubuğu mikrofonu bir dahaki sefere doğrudan çalışır.",
+  "manifest.command_focus_chat": "Hermes'i aç ve sohbet kutusuna odaklan",
+  "manifest.command_voice_ask": "Bu sayfa hakkında Hermes'e sesle sor",
+  "browser_limits.menus_sidebar_shortcut.label": "Sohbet kısayolu: Ctrl+Shift+H",
+  "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (macOS'ta Command+Shift+H) kenar çubuğunu açar ve imleci sohbet kutusuna koyar, ancak Firefox klavye odağını sayfada veya adres çubuğunda tutar. Açık kenar çubuğunu asla kapatmaz.",
+  "browser_limits.menus_sidebar_shortcut.instead": "Sohbet kutusuna bir kez tıklayın veya sesle sormak için Alt+Shift+H kullanın.",
 });

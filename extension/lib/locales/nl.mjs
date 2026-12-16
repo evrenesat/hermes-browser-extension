@@ -2304,4 +2304,9 @@ export default Object.freeze({
   "voice.monitor_unavailable.title": "Opnemen",
   "voice.monitor_unavailable.detail": "De niveaumeter is niet beschikbaar in deze zijbalk. Klik opnieuw op de microfoon om te stoppen en te transcriberen.",
   "voice.remember_hint": "Vink in Firefox „Deze beslissing onthouden” aan wanneer erom gevraagd wordt. De microfoon in de zijbalk werkt dan de volgende keer direct.",
+  "manifest.command_focus_chat": "Hermes openen en het chatvak focussen",
+  "manifest.command_voice_ask": "Hermes met je stem vragen over deze pagina",
+  "browser_limits.menus_sidebar_shortcut.label": "Chatsneltoets: Ctrl+Shift+H",
+  "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (Command+Shift+H op macOS) opent de zijbalk en zet de cursor in het chatvak, maar Firefox houdt de toetsenbordfocus op de pagina of adresbalk. Een open zijbalk wordt nooit gesloten.",
+  "browser_limits.menus_sidebar_shortcut.instead": "Klik één keer in het chatvak, of gebruik Alt+Shift+H om met je stem te vragen.",
 });

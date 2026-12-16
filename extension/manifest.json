@@ -70,12 +70,19 @@
       },
       "description": "__MSG_openExtension__"
     },
-    "_execute_sidebar_action": {
+    "focus-chat": {
       "suggested_key": {
         "default": "Ctrl+Shift+H",
         "mac": "Command+Shift+H"
       },
-      "description": "__MSG_openSidebar__"
+      "description": "__MSG_commandFocusChat__"
+    },
+    "voice-ask": {
+      "suggested_key": {
+        "default": "Alt+Shift+H",
+        "mac": "Alt+Shift+H"
+      },
+      "description": "__MSG_commandVoiceAsk__"
     }
   },
   "content_scripts": [

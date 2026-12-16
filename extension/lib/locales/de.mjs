@@ -2304,4 +2304,9 @@ export default Object.freeze({
   "voice.monitor_unavailable.title": "Aufnahme läuft",
   "voice.monitor_unavailable.detail": "Die Pegelanzeige ist in dieser Seitenleiste nicht verfügbar. Klicke erneut auf das Mikrofon, um zu stoppen und zu transkribieren.",
   "voice.remember_hint": "Aktiviere in Firefox bei der Abfrage „Diese Entscheidung merken“. Dann funktioniert das Mikrofon in der Seitenleiste beim nächsten Mal direkt.",
+  "manifest.command_focus_chat": "Hermes öffnen und das Chatfeld fokussieren",
+  "manifest.command_voice_ask": "Hermes per Sprache zu dieser Seite fragen",
+  "browser_limits.menus_sidebar_shortcut.label": "Chat-Tastenkürzel: Ctrl+Shift+H",
+  "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (Command+Shift+H unter macOS) öffnet die Seitenleiste und setzt den Cursor ins Chatfeld, aber Firefox behält den Tastaturfokus auf der Seite oder der Adressleiste. Eine offene Seitenleiste wird nie geschlossen.",
+  "browser_limits.menus_sidebar_shortcut.instead": "Klicke einmal ins Chatfeld oder frage mit Alt+Shift+H per Sprache.",
 });

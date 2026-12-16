@@ -2304,4 +2304,9 @@ export default Object.freeze({
   "voice.monitor_unavailable.title": "Grabando",
   "voice.monitor_unavailable.detail": "El medidor de nivel no está disponible en esta barra lateral. Pulsa de nuevo el micrófono para detener y transcribir.",
   "voice.remember_hint": "En Firefox, marca «Recordar esta decisión» cuando se pregunte. Así el micrófono de la barra lateral funcionará directamente la próxima vez.",
+  "manifest.command_focus_chat": "Abrir Hermes y enfocar el cuadro de chat",
+  "manifest.command_voice_ask": "Preguntar a Hermes por voz sobre esta página",
+  "browser_limits.menus_sidebar_shortcut.label": "Atajo de chat: Ctrl+Shift+H",
+  "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (Command+Shift+H en macOS) abre la barra lateral y pone el cursor en el cuadro de chat, pero Firefox mantiene el foco del teclado en la página o la barra de direcciones. Nunca cierra una barra lateral abierta.",
+  "browser_limits.menus_sidebar_shortcut.instead": "Haz clic una vez en el cuadro de chat o usa Alt+Shift+H para preguntar por voz.",
 });

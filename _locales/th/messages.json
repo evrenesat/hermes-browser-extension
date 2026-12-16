@@ -19,6 +19,14 @@
     "message": "เปิดแถบด้านข้างของ Hermes Browser Extension",
     "description": "Hermes Browser openSidebar"
   },
+  "commandFocusChat": {
+    "message": "เปิด Hermes และโฟกัสช่องแชท",
+    "description": "Hermes Browser commandFocusChat"
+  },
+  "commandVoiceAsk": {
+    "message": "ถาม Hermes เกี่ยวกับหน้านี้ด้วยเสียง",
+    "description": "Hermes Browser commandVoiceAsk"
+  },
   "runtime_a11y_extension_controls": {
     "message": "ตัวควบคุม Hermes Browser Extension",
     "description": "Runtime interface message a11y.extension_controls"
@@ -1611,6 +1619,18 @@
     "message": "ทางเลือกแทน: {text}",
     "description": "Runtime interface message browser_limits.instead"
   },
+  "runtime_browser_limits_menus_sidebar_shortcut_instead": {
+    "message": "คลิกช่องแชทหนึ่งครั้ง หรือใช้ Alt+Shift+H เพื่อถามด้วยเสียง",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.instead"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_label": {
+    "message": "ปุ่มลัดแชท: Ctrl+Shift+H",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.label"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_reason": {
+    "message": "Ctrl+Shift+H (Command+Shift+H บน macOS) เปิดแถบด้านข้างและวางเคอร์เซอร์ในช่องแชท แต่ Firefox ยังคงโฟกัสคีย์บอร์ดไว้ที่หน้าเว็บหรือแถบที่อยู่ และจะไม่ปิดแถบด้านข้างที่เปิดอยู่",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.reason"
+  },
   "runtime_browser_limits_side_panel_dictation_instead": {
     "message": "พิมพ์แทน หรือเปิดการถอดเสียงในเกตเวย์ Hermes ของคุณ",
     "description": "Runtime interface message browser_limits.side_panel_dictation.instead"
@@ -2942,6 +2962,14 @@
   "runtime_live_tools_using_count": {
     "message": "กำลังใช้เครื่องมือ {count} รายการ",
     "description": "Runtime interface message live_tools.using_count"
+  },
+  "runtime_manifest_command_focus_chat": {
+    "message": "เปิด Hermes และโฟกัสช่องแชท",
+    "description": "Runtime interface message manifest.command_focus_chat"
+  },
+  "runtime_manifest_command_voice_ask": {
+    "message": "ถาม Hermes เกี่ยวกับหน้านี้ด้วยเสียง",
+    "description": "Runtime interface message manifest.command_voice_ask"
   },
   "runtime_manifest_extension_description": {
     "message": "แผงด้านข้างในตัวของเบราว์เซอร์สำหรับ Hermes Agent เชื่อมต่อบริบทเว็บกับรันไทม์ Hermes ในเครื่องหรือระยะไกลของคุณ",

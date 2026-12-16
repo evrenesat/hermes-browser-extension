@@ -19,6 +19,14 @@
     "message": "Hermes Browser Extension साइडबार खोलें",
     "description": "Hermes Browser openSidebar"
   },
+  "commandFocusChat": {
+    "message": "Hermes खोलें और चैट बॉक्स पर फ़ोकस करें",
+    "description": "Hermes Browser commandFocusChat"
+  },
+  "commandVoiceAsk": {
+    "message": "इस पेज के बारे में Hermes से आवाज़ में पूछें",
+    "description": "Hermes Browser commandVoiceAsk"
+  },
   "runtime_a11y_extension_controls": {
     "message": "Hermes Browser Extension नियंत्रण",
     "description": "Runtime interface message a11y.extension_controls"
@@ -1611,6 +1619,18 @@
     "message": "इसके बजाय: {text}",
     "description": "Runtime interface message browser_limits.instead"
   },
+  "runtime_browser_limits_menus_sidebar_shortcut_instead": {
+    "message": "चैट बॉक्स पर एक बार क्लिक करें, या आवाज़ से पूछने के लिए Alt+Shift+H इस्तेमाल करें।",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.instead"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_label": {
+    "message": "चैट शॉर्टकट: Ctrl+Shift+H",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.label"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_reason": {
+    "message": "Ctrl+Shift+H (macOS पर Command+Shift+H) साइडबार खोलता है और कर्सर चैट बॉक्स में रखता है, लेकिन Firefox कीबोर्ड फ़ोकस पेज या एड्रेस बार पर ही रखता है। यह खुला साइडबार कभी बंद नहीं करता।",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.reason"
+  },
   "runtime_browser_limits_side_panel_dictation_instead": {
     "message": "इसके बजाय टाइप करें, या अपने Hermes गेटवे पर ऑडियो ट्रांसक्रिप्शन चालू करें।",
     "description": "Runtime interface message browser_limits.side_panel_dictation.instead"
@@ -2942,6 +2962,14 @@
   "runtime_live_tools_using_count": {
     "message": "{count} टूल इस्तेमाल हो रहे हैं",
     "description": "Runtime interface message live_tools.using_count"
+  },
+  "runtime_manifest_command_focus_chat": {
+    "message": "Hermes खोलें और चैट बॉक्स पर फ़ोकस करें",
+    "description": "Runtime interface message manifest.command_focus_chat"
+  },
+  "runtime_manifest_command_voice_ask": {
+    "message": "इस पेज के बारे में Hermes से आवाज़ में पूछें",
+    "description": "Runtime interface message manifest.command_voice_ask"
   },
   "runtime_manifest_extension_description": {
     "message": "Hermes Agent के लिए ब्राउज़र-नेटिव साइड पैनल। वेब संदर्भ को अपने स्थानीय या रिमोट Hermes रनटाइम से कनेक्ट करें।",

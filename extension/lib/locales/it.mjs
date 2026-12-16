@@ -2304,4 +2304,9 @@ export default Object.freeze({
   "voice.monitor_unavailable.title": "Registrazione",
   "voice.monitor_unavailable.detail": "L’indicatore di livello non è disponibile in questa barra laterale. Fai di nuovo clic sul microfono per fermare e trascrivere.",
   "voice.remember_hint": "In Firefox, spunta “Ricorda questa decisione” quando richiesto. La prossima volta il microfono della barra laterale funzionerà direttamente.",
+  "manifest.command_focus_chat": "Apri Hermes e porta il cursore nella chat",
+  "manifest.command_voice_ask": "Chiedi a Hermes a voce su questa pagina",
+  "browser_limits.menus_sidebar_shortcut.label": "Scorciatoia chat: Ctrl+Shift+H",
+  "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (Command+Shift+H su macOS) apre la barra laterale e mette il cursore nella chat, ma Firefox lascia il focus della tastiera sulla pagina o sulla barra degli indirizzi. Non chiude mai una barra laterale aperta.",
+  "browser_limits.menus_sidebar_shortcut.instead": "Fai clic una volta nella chat, oppure usa Alt+Shift+H per chiedere a voce.",
 });

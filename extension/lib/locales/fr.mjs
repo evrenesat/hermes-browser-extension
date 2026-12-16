@@ -2304,4 +2304,9 @@ export default Object.freeze({
   "voice.monitor_unavailable.title": "Enregistrement",
   "voice.monitor_unavailable.detail": "L’indicateur de niveau n’est pas disponible dans ce panneau latéral. Cliquez à nouveau sur le micro pour arrêter et transcrire.",
   "voice.remember_hint": "Dans Firefox, cochez « Se souvenir de cette décision » quand c’est demandé. Le micro du panneau latéral fonctionnera directement la prochaine fois.",
+  "manifest.command_focus_chat": "Ouvrir Hermes et placer le curseur dans le chat",
+  "manifest.command_voice_ask": "Interroger Hermes à la voix sur cette page",
+  "browser_limits.menus_sidebar_shortcut.label": "Raccourci du chat : Ctrl+Shift+H",
+  "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (Command+Shift+H sur macOS) ouvre le panneau latéral et place le curseur dans le chat, mais Firefox garde le focus clavier sur la page ou la barre d’adresse. Il ne ferme jamais un panneau ouvert.",
+  "browser_limits.menus_sidebar_shortcut.instead": "Cliquez une fois dans le chat, ou utilisez Alt+Shift+H pour poser la question à la voix.",
 });

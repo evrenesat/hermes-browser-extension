@@ -2304,4 +2304,9 @@ export default Object.freeze({
   "voice.monitor_unavailable.title": "Merekam",
   "voice.monitor_unavailable.detail": "Pengukur level tidak tersedia di bilah sisi ini. Klik mikrofon lagi untuk berhenti dan mentranskripsi.",
   "voice.remember_hint": "Di Firefox, centang “Ingat keputusan ini” saat ditanya. Mikrofon bilah sisi lalu langsung berfungsi lain kali.",
+  "manifest.command_focus_chat": "Buka Hermes dan fokus ke kotak obrolan",
+  "manifest.command_voice_ask": "Tanya Hermes tentang halaman ini dengan suara",
+  "browser_limits.menus_sidebar_shortcut.label": "Pintasan obrolan: Ctrl+Shift+H",
+  "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (Command+Shift+H di macOS) membuka bilah sisi dan menaruh kursor di kotak obrolan, tetapi Firefox tetap menaruh fokus keyboard di halaman atau bilah alamat. Pintasan ini tidak pernah menutup bilah sisi yang terbuka.",
+  "browser_limits.menus_sidebar_shortcut.instead": "Klik kotak obrolan sekali, atau gunakan Alt+Shift+H untuk bertanya dengan suara.",
 });

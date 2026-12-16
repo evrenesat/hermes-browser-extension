@@ -2304,4 +2304,9 @@ export default Object.freeze({
   "voice.monitor_unavailable.title": "録音中",
   "voice.monitor_unavailable.detail": "このサイドバーではレベルメーターを使えません。もう一度マイクをクリックすると停止して文字起こしします。",
   "voice.remember_hint": "Firefox で確認されたら「この設定を記憶する」にチェックしてください。次回からサイドバーのマイクが直接使えます。",
+  "manifest.command_focus_chat": "Hermes を開いてチャット欄にフォーカス",
+  "manifest.command_voice_ask": "このページについて Hermes に音声で質問",
+  "browser_limits.menus_sidebar_shortcut.label": "チャットのショートカット: Ctrl+Shift+H",
+  "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H（macOS では Command+Shift+H）でサイドバーを開きカーソルをチャット欄に置きますが、Firefox はキーボードのフォーカスをページまたはアドレスバーに残します。開いているサイドバーは閉じません。",
+  "browser_limits.menus_sidebar_shortcut.instead": "チャット欄を一度クリックするか、Alt+Shift+H で音声で質問してください。",
 });

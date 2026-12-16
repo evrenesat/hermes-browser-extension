@@ -2304,4 +2304,9 @@ export default Object.freeze({
   "voice.monitor_unavailable.title": "रिकॉर्ड हो रहा है",
   "voice.monitor_unavailable.detail": "इस साइडबार में लेवल मीटर उपलब्ध नहीं है। रोकने और लिखने के लिए माइक फिर से क्लिक करें।",
   "voice.remember_hint": "Firefox में पूछे जाने पर “इस निर्णय को याद रखें” चुनें। अगली बार साइडबार माइक सीधे काम करेगा।",
+  "manifest.command_focus_chat": "Hermes खोलें और चैट बॉक्स पर फ़ोकस करें",
+  "manifest.command_voice_ask": "इस पेज के बारे में Hermes से आवाज़ में पूछें",
+  "browser_limits.menus_sidebar_shortcut.label": "चैट शॉर्टकट: Ctrl+Shift+H",
+  "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (macOS पर Command+Shift+H) साइडबार खोलता है और कर्सर चैट बॉक्स में रखता है, लेकिन Firefox कीबोर्ड फ़ोकस पेज या एड्रेस बार पर ही रखता है। यह खुला साइडबार कभी बंद नहीं करता।",
+  "browser_limits.menus_sidebar_shortcut.instead": "चैट बॉक्स पर एक बार क्लिक करें, या आवाज़ से पूछने के लिए Alt+Shift+H इस्तेमाल करें।",
 });

@@ -2304,4 +2304,9 @@ export default Object.freeze({
   "voice.monitor_unavailable.title": "녹음 중",
   "voice.monitor_unavailable.detail": "이 사이드바에서는 레벨 표시를 쓸 수 없습니다. 마이크를 다시 누르면 멈추고 받아쓰기합니다.",
   "voice.remember_hint": "Firefox에서 물어보면 “이 결정 기억하기”를 선택하세요. 다음부터 사이드바 마이크가 바로 작동합니다.",
+  "manifest.command_focus_chat": "Hermes를 열고 채팅 입력란에 포커스",
+  "manifest.command_voice_ask": "이 페이지에 대해 Hermes에게 음성으로 질문",
+  "browser_limits.menus_sidebar_shortcut.label": "채팅 단축키: Ctrl+Shift+H",
+  "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H(macOS에서는 Command+Shift+H)는 사이드바를 열고 커서를 채팅 입력란에 두지만, Firefox는 키보드 포커스를 페이지나 주소 표시줄에 그대로 둡니다. 열린 사이드바를 닫지 않습니다.",
+  "browser_limits.menus_sidebar_shortcut.instead": "채팅 입력란을 한 번 클릭하거나 Alt+Shift+H로 음성 질문하세요.",
 });
