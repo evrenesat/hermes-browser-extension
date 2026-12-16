@@ -221,3 +221,12 @@ test('an Assist model picked on a page shows in Settings and holds through an un
   assert.equal(changedPanes(h.scope.settingsBaseline, h.fn('settingsControlEntries')()).size, 0, 'not an unsaved edit');
   assert.equal(h.scope.settings.inlineAssistProvider, 'openai-codex');
 });
+
+test("calm settings lay each icon row out as preview, label, mark so the label is never squeezed", () => {
+  const css = loadExtensionFile("calm-settings.css");
+  const start = css.indexOf("html .settings-dialog .settings-choice-card.assist-icon-card {");
+  assert.ok(start >= 0, "calm layer has an icon-card rule");
+  const rule = css.slice(start, css.indexOf("}", start));
+  assert.match(rule, /grid-template-columns: auto minmax\(0, 1fr\) 16px/);
+  assert.match(rule, /text-align: start/);
+});
