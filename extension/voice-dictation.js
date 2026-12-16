@@ -28,6 +28,7 @@ import {
 } from './lib/model-discovery.mjs';
 import { discoverLocalDashboardBaseUrl, readCachedRosterUrl } from './lib/desktop-roster.mjs';
 import { getBrowserApi } from './lib/browser-api.mjs';
+import { hydrateHermesBrowserSettingsFromStorage } from './lib/saved-connections.mjs';
 import { createWebappCredentialStore, keepSignedInEnabled } from './lib/webapp-credential.mjs';
 import { browserMicrophoneSettingsUrl, browserSpeechCloudFallbackAllowed, detectBrowserProduct } from './lib/browser-runtime.mjs';
 
@@ -56,6 +57,12 @@ const voiceWingbeat = createVoiceWingbeat(document.getElementById('voiceGlow'), 
 });
 
 const VOICE_DRAFT_STORAGE_KEY = 'hermesVoiceDraft';
+// The side panel opens this page with ?autostart=1 when its own microphone is
+// blocked, and adds &send=1 when the user asked by voice: the panel then sends
+// the returned transcript instead of only inserting it.
+const pageParams = new URLSearchParams(globalThis.location?.search || '');
+const autostartRequested = pageParams.get('autostart') === '1';
+const sendRequested = pageParams.get('send') === '1';
 const VOICE_AUDIO_MIME_TYPES = Object.freeze([
   'audio/webm;codecs=opus',
   'audio/webm',
@@ -249,8 +256,10 @@ function blobToDataUrl(blob) {
 async function loadSettings() {
   const storage = browserApi?.storage?.local;
   if (!storage?.get) return false;
-  const stored = await storage.get(['hermesBrowserSettings']);
-  settings = { ...DEFAULT_SETTINGS, ...(stored.hermesBrowserSettings || {}) };
+  // The API token lives in the saved-connection secrets, not in the plain
+  // settings record; hydrate the same way the side panel does.
+  const hydrated = await hydrateHermesBrowserSettingsFromStorage({}, storage);
+  settings = { ...DEFAULT_SETTINGS, ...(hydrated || {}) };
   return true;
 }
 
@@ -360,6 +369,7 @@ async function publishTranscript(transcript, source = 'voice-dictation-page') {
     type: 'HERMES_VOICE_TRANSCRIPT',
     transcript,
     source,
+    send: sendRequested,
     ts: Date.now(),
   };
   try {
@@ -621,6 +631,13 @@ try {
     setStatus('This browser does not expose MediaRecorder/getUserMedia to extension pages, and Web Speech fallback is unavailable.');
   } else if (!settings.apiKey) {
     setStatus('Hermes is not connected yet. Browser speech fallback is unavailable here; connect the side panel to Hermes, then use voice dictation.');
+  }
+  if (browserProduct?.engine === 'gecko' || /firefox/i.test(navigator.userAgent)) {
+    const hint = document.getElementById('voiceRememberHint');
+    if (hint) hint.hidden = false;
+  }
+  if (autostartRequested && loadedFromExtensionStorage && !startButton?.disabled) {
+    startBestVoiceMode().catch((error) => setStatus(t('voice.start_failed', { error: error?.message || String(error) })));
   }
 } catch (error) {
   setStatus(t('voice.settings_load_failed', { error: error?.message || String(error) }));

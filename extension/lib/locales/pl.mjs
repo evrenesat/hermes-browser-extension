@@ -2298,4 +2298,10 @@ export default Object.freeze({
   "settings.search_none": "No matching settings",
   "settings.search_results": "Search results",
   "settings.test_connection": "Test connection",
+  "voice.trace.title": "Dziennik nagrywania głosu",
+  "voice.trace.hint": "Kroki ostatniej próby mikrofonu w tym panelu. Dźwięk i tekst nie są zapisywane.",
+  "voice.trace.empty": "Brak prób głosowych.",
+  "voice.monitor_unavailable.title": "Nagrywanie",
+  "voice.monitor_unavailable.detail": "Wskaźnik poziomu jest niedostępny na tym pasku bocznym. Kliknij mikrofon ponownie, aby zatrzymać i przepisać.",
+  "voice.remember_hint": "W przeglądarce Firefox zaznacz „Zapamiętaj tę decyzję”, gdy pojawi się pytanie. Następnym razem mikrofon na pasku bocznym zadziała od razu.",
 });

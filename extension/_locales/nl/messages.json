@@ -9039,9 +9039,21 @@
     "message": "Kon geen microfoonaudio vastleggen.",
     "description": "Runtime interface message voice.capture_error"
   },
+  "runtime_voice_monitor_unavailable_detail": {
+    "message": "De niveaumeter is niet beschikbaar in deze zijbalk. Klik opnieuw op de microfoon om te stoppen en te transcriberen.",
+    "description": "Runtime interface message voice.monitor_unavailable.detail"
+  },
+  "runtime_voice_monitor_unavailable_title": {
+    "message": "Opnemen",
+    "description": "Runtime interface message voice.monitor_unavailable.title"
+  },
   "runtime_voice_permission_blocked": {
     "message": "Microfoontoestemming is geblokkeerd voor Hermes Browser Extension.\n\nKlik op Microfooninstellingen openen, stel Microfoon in op Toestaan ​​voor deze extensie, keer hier terug en klik vervolgens opnieuw op Dicteren starten.\n\n{error}",
     "description": "Runtime interface message voice.permission_blocked"
+  },
+  "runtime_voice_remember_hint": {
+    "message": "Vink in Firefox „Deze beslissing onthouden” aan wanneer erom gevraagd wordt. De microfoon in de zijbalk werkt dan de volgende keer direct.",
+    "description": "Runtime interface message voice.remember_hint"
   },
   "runtime_voice_settings_load_failed": {
     "message": "Kan de instellingen van de extensie niet laden.\n\n{error}",
@@ -9054,6 +9066,18 @@
   "runtime_voice_start_failed": {
     "message": "Kan spraakdictatie niet starten.\n\n{error}",
     "description": "Runtime interface message voice.start_failed"
+  },
+  "runtime_voice_trace_empty": {
+    "message": "Nog geen spraakpoging.",
+    "description": "Runtime interface message voice.trace.empty"
+  },
+  "runtime_voice_trace_hint": {
+    "message": "Stappen van de laatste micpoging in dit paneel. Er wordt geen audio of tekst bewaard.",
+    "description": "Runtime interface message voice.trace.hint"
+  },
+  "runtime_voice_trace_title": {
+    "message": "Logboek spraakopname",
+    "description": "Runtime interface message voice.trace.title"
   },
   "runtime_voice_transcript_sent": {
     "message": "Afschrift verzonden naar het Hermes zijpaneel:\n\n{transcript}",

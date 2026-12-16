@@ -2298,4 +2298,10 @@ export default Object.freeze({
   "settings.search_none": "No matching settings",
   "settings.search_results": "Search results",
   "settings.test_connection": "Test connection",
+  "voice.trace.title": "आवाज़ कैप्चर लॉग",
+  "voice.trace.hint": "इस पैनल में पिछले माइक प्रयास के चरण। कोई ऑडियो या टेक्स्ट नहीं रखा जाता।",
+  "voice.trace.empty": "अभी तक कोई आवाज़ प्रयास नहीं।",
+  "voice.monitor_unavailable.title": "रिकॉर्ड हो रहा है",
+  "voice.monitor_unavailable.detail": "इस साइडबार में लेवल मीटर उपलब्ध नहीं है। रोकने और लिखने के लिए माइक फिर से क्लिक करें।",
+  "voice.remember_hint": "Firefox में पूछे जाने पर “इस निर्णय को याद रखें” चुनें। अगली बार साइडबार माइक सीधे काम करेगा।",
 });

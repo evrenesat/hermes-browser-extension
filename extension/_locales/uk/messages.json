@@ -9039,9 +9039,21 @@
     "message": "Не вдалося захопити звук із мікрофона.",
     "description": "Runtime interface message voice.capture_error"
   },
+  "runtime_voice_monitor_unavailable_detail": {
+    "message": "Індикатор рівня недоступний у цій бічній панелі. Натисніть мікрофон ще раз, щоб зупинити й розпізнати.",
+    "description": "Runtime interface message voice.monitor_unavailable.detail"
+  },
+  "runtime_voice_monitor_unavailable_title": {
+    "message": "Триває запис",
+    "description": "Runtime interface message voice.monitor_unavailable.title"
+  },
   "runtime_voice_permission_blocked": {
     "message": "Дозвіл на мікрофон заблоковано для Hermes Browser Extension.\n\nНатисніть «Відкрити налаштування мікрофона», установіть «Дозволити мікрофон» для цього розширення, поверніться сюди та знову натисніть «Почати диктування».\n\n{error}",
     "description": "Runtime interface message voice.permission_blocked"
+  },
+  "runtime_voice_remember_hint": {
+    "message": "У Firefox позначте «Запам’ятати це рішення», коли з’явиться запит. Тоді мікрофон у бічній панелі наступного разу працюватиме одразу.",
+    "description": "Runtime interface message voice.remember_hint"
   },
   "runtime_voice_settings_load_failed": {
     "message": "Не вдалося завантажити налаштування розширення.\n\n{error}",
@@ -9054,6 +9066,18 @@
   "runtime_voice_start_failed": {
     "message": "Не вдалося запустити голосовий диктант.\n\n{error}",
     "description": "Runtime interface message voice.start_failed"
+  },
+  "runtime_voice_trace_empty": {
+    "message": "Спроб запису голосу ще не було.",
+    "description": "Runtime interface message voice.trace.empty"
+  },
+  "runtime_voice_trace_hint": {
+    "message": "Кроки останньої спроби запису в цій панелі. Звук і текст не зберігаються.",
+    "description": "Runtime interface message voice.trace.hint"
+  },
+  "runtime_voice_trace_title": {
+    "message": "Журнал запису голосу",
+    "description": "Runtime interface message voice.trace.title"
   },
   "runtime_voice_transcript_sent": {
     "message": "Розшифровку надіслано на бічну панель Hermes:\n\n{transcript}",

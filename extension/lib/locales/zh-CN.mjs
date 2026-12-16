@@ -2297,4 +2297,10 @@ export default Object.freeze({
   "settings.search_none": "No matching settings",
   "settings.search_results": "Search results",
   "settings.test_connection": "Test connection",
+  "voice.trace.title": "语音采集日志",
+  "voice.trace.hint": "此面板上次使用麦克风的步骤。不保存音频或文字。",
+  "voice.trace.empty": "还没有语音尝试。",
+  "voice.monitor_unavailable.title": "正在录音",
+  "voice.monitor_unavailable.detail": "此侧边栏无法显示音量。再次点击麦克风即可停止并转写。",
+  "voice.remember_hint": "在 Firefox 中询问时勾选“记住此决定”。下次侧边栏麦克风即可直接使用。",
 });

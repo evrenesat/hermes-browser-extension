@@ -2298,4 +2298,10 @@ export default Object.freeze({
   "settings.search_none": "No matching settings",
   "settings.search_results": "Search results",
   "settings.test_connection": "Test connection",
+  "voice.trace.title": "Voice capture log",
+  "voice.trace.hint": "Steps of the last mic attempt in this panel. No audio or text is kept.",
+  "voice.trace.empty": "No voice attempt yet.",
+  "voice.monitor_unavailable.title": "Recording",
+  "voice.monitor_unavailable.detail": "The level meter is unavailable in this sidebar. Click the mic again to stop and transcribe.",
+  "voice.remember_hint": "In Firefox, tick “Remember this decision” when asked. The sidebar mic then works directly next time.",
 });

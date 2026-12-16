@@ -9039,9 +9039,21 @@
     "message": "Tidak dapat menangkap audio mikrofon.",
     "description": "Runtime interface message voice.capture_error"
   },
+  "runtime_voice_monitor_unavailable_detail": {
+    "message": "Pengukur level tidak tersedia di bilah sisi ini. Klik mikrofon lagi untuk berhenti dan mentranskripsi.",
+    "description": "Runtime interface message voice.monitor_unavailable.detail"
+  },
+  "runtime_voice_monitor_unavailable_title": {
+    "message": "Merekam",
+    "description": "Runtime interface message voice.monitor_unavailable.title"
+  },
   "runtime_voice_permission_blocked": {
     "message": "Izin mikrofon diblokir untuk Hermes Browser Extension.\n\nKlik Buka pengaturan mikrofon, atur Mikrofon ke Izinkan ekstensi ini, kembali ke sini, lalu klik Mulai dikte lagi.\n\n{error}",
     "description": "Runtime interface message voice.permission_blocked"
+  },
+  "runtime_voice_remember_hint": {
+    "message": "Di Firefox, centang “Ingat keputusan ini” saat ditanya. Mikrofon bilah sisi lalu langsung berfungsi lain kali.",
+    "description": "Runtime interface message voice.remember_hint"
   },
   "runtime_voice_settings_load_failed": {
     "message": "Tidak dapat memuat pengaturan ekstensi.\n\n{error}",
@@ -9054,6 +9066,18 @@
   "runtime_voice_start_failed": {
     "message": "Tidak dapat memulai dikte suara.\n\n{error}",
     "description": "Runtime interface message voice.start_failed"
+  },
+  "runtime_voice_trace_empty": {
+    "message": "Belum ada percobaan suara.",
+    "description": "Runtime interface message voice.trace.empty"
+  },
+  "runtime_voice_trace_hint": {
+    "message": "Langkah percobaan mikrofon terakhir di panel ini. Audio dan teks tidak disimpan.",
+    "description": "Runtime interface message voice.trace.hint"
+  },
+  "runtime_voice_trace_title": {
+    "message": "Log perekaman suara",
+    "description": "Runtime interface message voice.trace.title"
   },
   "runtime_voice_transcript_sent": {
     "message": "Transkrip dikirim ke panel samping Hermes:\n\n{transcript}",

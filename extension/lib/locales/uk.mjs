@@ -2298,4 +2298,10 @@ export default Object.freeze({
   "settings.search_none": "No matching settings",
   "settings.search_results": "Search results",
   "settings.test_connection": "Test connection",
+  "voice.trace.title": "Журнал запису голосу",
+  "voice.trace.hint": "Кроки останньої спроби запису в цій панелі. Звук і текст не зберігаються.",
+  "voice.trace.empty": "Спроб запису голосу ще не було.",
+  "voice.monitor_unavailable.title": "Триває запис",
+  "voice.monitor_unavailable.detail": "Індикатор рівня недоступний у цій бічній панелі. Натисніть мікрофон ще раз, щоб зупинити й розпізнати.",
+  "voice.remember_hint": "У Firefox позначте «Запам’ятати це рішення», коли з’явиться запит. Тоді мікрофон у бічній панелі наступного разу працюватиме одразу.",
 });

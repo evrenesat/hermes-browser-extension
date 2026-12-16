@@ -2298,4 +2298,10 @@ export default Object.freeze({
   "settings.search_none": "No matching settings",
   "settings.search_results": "Search results",
   "settings.test_connection": "Test connection",
+  "voice.trace.title": "บันทึกการจับเสียง",
+  "voice.trace.hint": "ขั้นตอนของการใช้ไมค์ครั้งล่าสุดในแผงนี้ ไม่เก็บเสียงหรือข้อความ",
+  "voice.trace.empty": "ยังไม่มีการใช้เสียง",
+  "voice.monitor_unavailable.title": "กำลังบันทึก",
+  "voice.monitor_unavailable.detail": "แถบระดับเสียงใช้ไม่ได้ในแถบด้านข้างนี้ คลิกไมค์อีกครั้งเพื่อหยุดและถอดความ",
+  "voice.remember_hint": "ใน Firefox ให้ติ๊ก “จดจำการตัดสินใจนี้” เมื่อถูกถาม ครั้งหน้าไมค์ในแถบด้านข้างจะใช้ได้ทันที",
 });

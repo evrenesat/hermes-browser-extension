@@ -1677,6 +1677,17 @@
           <ul id="compatibilityList" class="compatibility-list"></ul>
         </details>
 
+        <details id="voiceTracePanel" class="compatibility-panel" aria-labelledby="voiceTraceTitle">
+          <summary class="compatibility-summary" aria-controls="voiceTraceText">
+            <span class="compatibility-summary-copy">
+              <span id="voiceTraceTitle" class="compatibility-title" data-i18n="voice.trace.title">Voice capture log</span>
+              <span class="hint compatibility-status" data-i18n="voice.trace.hint">Steps of the last mic attempt in this panel. No audio or text is kept.</span>
+            </span>
+            <span class="compatibility-toggle" aria-hidden="true"></span>
+          </summary>
+          <pre id="voiceTraceText" class="voice-trace-text" data-i18n="voice.trace.empty">No voice attempt yet.</pre>
+        </details>
+
         <details id="browserLimitsPanel" class="compatibility-panel" aria-labelledby="browserLimitsTitle" hidden>
           <summary class="compatibility-summary" aria-controls="browserLimitsList">
             <span class="compatibility-summary-copy">

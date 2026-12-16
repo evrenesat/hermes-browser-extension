@@ -2298,4 +2298,10 @@ export default Object.freeze({
   "settings.search_none": "No matching settings",
   "settings.search_results": "Search results",
   "settings.test_connection": "Test connection",
+  "voice.trace.title": "語音擷取紀錄",
+  "voice.trace.hint": "此面板上次使用麥克風的步驟。不保存音訊或文字。",
+  "voice.trace.empty": "尚未有語音嘗試。",
+  "voice.monitor_unavailable.title": "正在錄音",
+  "voice.monitor_unavailable.detail": "此側邊欄無法顯示音量。再次點擊麥克風即可停止並轉寫。",
+  "voice.remember_hint": "在 Firefox 詢問時勾選「記住此決定」。下次側邊欄麥克風即可直接使用。",
 });

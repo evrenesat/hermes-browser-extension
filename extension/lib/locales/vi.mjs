@@ -2298,4 +2298,10 @@ export default Object.freeze({
   "settings.search_none": "No matching settings",
   "settings.search_results": "Search results",
   "settings.test_connection": "Test connection",
+  "voice.trace.title": "Nhật ký ghi âm giọng nói",
+  "voice.trace.hint": "Các bước của lần dùng micro gần nhất trong bảng này. Không lưu âm thanh hay văn bản.",
+  "voice.trace.empty": "Chưa có lần thử giọng nói nào.",
+  "voice.monitor_unavailable.title": "Đang ghi âm",
+  "voice.monitor_unavailable.detail": "Thanh mức âm không khả dụng trong thanh bên này. Nhấn micro lần nữa để dừng và chép lời.",
+  "voice.remember_hint": "Trong Firefox, hãy chọn “Ghi nhớ quyết định này” khi được hỏi. Lần sau micro ở thanh bên sẽ dùng được ngay.",
 });

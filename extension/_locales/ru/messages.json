@@ -9039,9 +9039,21 @@
     "message": "Не удалось захватить звук с микрофона.",
     "description": "Runtime interface message voice.capture_error"
   },
+  "runtime_voice_monitor_unavailable_detail": {
+    "message": "Индикатор уровня недоступен в этой боковой панели. Нажмите на микрофон ещё раз, чтобы остановить и распознать.",
+    "description": "Runtime interface message voice.monitor_unavailable.detail"
+  },
+  "runtime_voice_monitor_unavailable_title": {
+    "message": "Идёт запись",
+    "description": "Runtime interface message voice.monitor_unavailable.title"
+  },
   "runtime_voice_permission_blocked": {
     "message": "Разрешение на использование микрофона заблокировано для Hermes Browser Extension.\n\nНажмите «Открыть настройки микрофона», установите для параметра «Микрофон» значение «Разрешить для этого расширения», вернитесь сюда и снова нажмите «Начать диктовку».\n\n{error}",
     "description": "Runtime interface message voice.permission_blocked"
+  },
+  "runtime_voice_remember_hint": {
+    "message": "В Firefox отметьте «Запомнить это решение», когда появится запрос. Тогда микрофон в боковой панели в следующий раз заработает сразу.",
+    "description": "Runtime interface message voice.remember_hint"
   },
   "runtime_voice_settings_load_failed": {
     "message": "Не удалось загрузить настройки расширения.\n\n{error}",
@@ -9054,6 +9066,18 @@
   "runtime_voice_start_failed": {
     "message": "Не удалось запустить голосовой диктовку.\n\n{error}",
     "description": "Runtime interface message voice.start_failed"
+  },
+  "runtime_voice_trace_empty": {
+    "message": "Попыток записи голоса ещё не было.",
+    "description": "Runtime interface message voice.trace.empty"
+  },
+  "runtime_voice_trace_hint": {
+    "message": "Шаги последней попытки записи в этой панели. Звук и текст не сохраняются.",
+    "description": "Runtime interface message voice.trace.hint"
+  },
+  "runtime_voice_trace_title": {
+    "message": "Журнал записи голоса",
+    "description": "Runtime interface message voice.trace.title"
   },
   "runtime_voice_transcript_sent": {
     "message": "Расшифровка отправлена на боковую панель Hermes:\n\n{transcript}",

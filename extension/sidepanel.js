@@ -548,8 +548,12 @@ import {
   unionCachedModelCatalogs,
   } from './lib/model-discovery.mjs';
 import {
+  VOICE_CAPTURE_GUM_TIMEOUT_MS,
+  VOICE_CAPTURE_RESUME_INTERVAL_MS,
   VOICE_CAPTURE_SAMPLE_INTERVAL_MS,
+  VOICE_CAPTURE_SILENT_ESCALATE_MS,
   VOICE_CAPTURE_TIMESLICE_MS,
+  withVoiceTimeout,
   joinDictationTranscript,
   voiceCaptureDecision,
   voiceCaptureIsSignal,
@@ -559,6 +563,7 @@ import {
   formatVoiceElapsed,
   voiceLevelBarHeights,
 } from './lib/voice-capture.mjs';
+import { createVoiceTrace } from './lib/voice-trace.mjs';
 import {
   WAKE_MESSAGES,
   WAKE_STORAGE_KEYS,
@@ -1324,6 +1329,7 @@ const els = {
   refreshProfilesButton: $('#refreshProfilesButton'),
   profileStatus: $('#profileStatus'),
   compatibilityList: $('#compatibilityList'),
+  voiceTraceText: $('#voiceTraceText'),
   compatibilityStatus: $('#compatibilityStatus'),
   browserLimitsPanel: $('#browserLimitsPanel'),
   browserLimitsList: $('#browserLimitsList'),
@@ -4521,6 +4527,7 @@ async function copySupportDiagnostics() {
       },
       capabilities: gatewayCapabilities,
       voiceOutput: voiceRouteSummary(readAloudAvailability()),
+      voiceTrace: voiceTrace.summary(),
       capabilityRows: (syncCapabilityRuntime(), capabilityRuntime.rows(gatewayCapabilities, { browserSpeechAvailable: Boolean(speechRecognitionConstructor()) })),
       selectedModel: currentSelectedModel() || {},
       contextScope,
@@ -8156,6 +8163,22 @@ const VOICE_AUDIO_MIME_TYPES = Object.freeze([
 const MICROPHONE_PERMISSION_PAGE = 'request-permissions.html';
 const VOICE_DICTATION_PAGE = 'voice-dictation.html';
 const VOICE_DRAFT_STORAGE_KEY = 'hermesVoiceDraft';
+const voiceTrace = createVoiceTrace({ onChange: () => renderVoiceTracePanel() });
+let lastConsumedVoiceDraftTs = 0;
+
+function traceVoice(step, detail = {}) {
+  voiceTrace.record(step, detail);
+  console.info('[Hermes voice]', step, detail);
+}
+
+function renderVoiceTracePanel() {
+  if (!els.voiceTraceText) return;
+  els.voiceTraceText.textContent = voiceTrace.summary() || t('voice.trace.empty');
+}
+
+function voiceTraceError(error) {
+  return { name: error?.name || 'Error', status: error?.status || undefined, message: String(error?.message || error || '').slice(0, 160) };
+}
 const VOICE_DRAFT_MAX_AGE_MS = 10 * 60 * 1000;
 
 function speechRecognitionConstructor() {
@@ -8219,11 +8242,39 @@ async function openMicrophonePermissionPage() {
   window.open(url, '_blank', 'noopener,noreferrer');
 }
 
-async function openVoiceDictationPage(detail = 'Opening a Hermes Voice Dictation tab. Record there; the transcript will return to this composer automatically.') {
+async function findVoiceDictationTab() {
+  const base = browserApi?.runtime?.getURL?.(VOICE_DICTATION_PAGE);
+  if (!base || !browserApi?.tabs?.query) return null;
+  try {
+    const tabs = await browserApi.tabs.query({});
+    return tabs.find((tab) => String(tab?.url || '').startsWith(base)) || null;
+  } catch (error) {
+    console.warn('[Hermes Browser] Could not look for an open voice dictation tab:', error);
+    return null;
+  }
+}
+
+function voiceDictationPageUrl({ autostart = true, send = false } = {}) {
+  const base = browserApi?.runtime?.getURL?.(VOICE_DICTATION_PAGE) || VOICE_DICTATION_PAGE;
+  const params = new URLSearchParams();
+  if (autostart) params.set('autostart', '1');
+  if (send) params.set('send', '1');
+  const query = params.toString();
+  return query ? `${base}?${query}` : base;
+}
+
+async function openVoiceDictationPage(detail = 'Opening a Hermes Voice Dictation tab. Record there; the transcript will return to this composer automatically.', { autostart = true, send = false } = {}) {
   if (voiceDictationPageOpenPromise) return voiceDictationPageOpenPromise;
   const openPromise = (async () => {
     setStatus('warn', 'Opening voice dictation tab', detail);
-    const url = browserApi?.runtime?.getURL?.(VOICE_DICTATION_PAGE) || VOICE_DICTATION_PAGE;
+    const url = voiceDictationPageUrl({ autostart, send });
+    const existing = await findVoiceDictationTab();
+    traceVoice('fallback-tab', { autostart, send, reused: Boolean(existing) });
+    if (existing && browserApi?.tabs?.update) {
+      await browserApi.tabs.update(existing.id, { url, active: true });
+      await browserApi.windows?.update?.(existing.windowId, { focused: true })?.catch?.(() => {});
+      return true;
+    }
     if (browserApi?.tabs?.create) {
       try {
         await browserApi.tabs.create({ url, active: true });
@@ -8265,13 +8316,18 @@ function insertExternalVoiceTranscript(transcript = '', source = 'voice dictatio
 
 async function consumeVoiceDraft(draft = null) {
   if (!draft?.transcript) return false;
+  if (draft.ts && Number(draft.ts) === lastConsumedVoiceDraftTs) return false;
   const age = Math.abs(Date.now() - Number(draft.ts || 0));
   if (!Number.isFinite(age) || age > VOICE_DRAFT_MAX_AGE_MS) {
     await browserApi?.storage?.local?.remove?.(VOICE_DRAFT_STORAGE_KEY);
     return false;
   }
   const inserted = insertExternalVoiceTranscript(draft.transcript, draft.source || 'voice dictation tab');
-  if (inserted) await browserApi?.storage?.local?.remove?.(VOICE_DRAFT_STORAGE_KEY);
+  if (inserted) {
+    lastConsumedVoiceDraftTs = Number(draft.ts) || 0;
+    traceVoice('tab-transcript', { chars: String(draft.transcript).length, source: String(draft.source || '') });
+    await browserApi?.storage?.local?.remove?.(VOICE_DRAFT_STORAGE_KEY);
+  }
   return inserted;
 }
 
@@ -8305,16 +8361,41 @@ async function requestMicrophoneOriginPermissionViaPage(detail = 'Opening a temp
 
 async function ensureMicrophoneOriginPermission() {
   const state = await microphonePermissionState();
+  traceVoice('permission', { state });
   if (state === 'granted' || state === 'unknown') return true;
   const error = microphonePermissionError('Microphone access is blocked or pending for this extension origin. Use the Hermes Voice Dictation tab to grant/record from a visible extension page.');
   error.voiceDictationPageFallback = true;
   throw error;
 }
 
+function releaseLateMicrophoneStream(stream) {
+  stream?.getTracks?.().forEach((track) => track.stop());
+  traceVoice('gum-late', { released: true });
+}
+
 async function getMicrophoneStreamWithPermissionRetry() {
+  traceVoice('gum-start', { timeoutMs: VOICE_CAPTURE_GUM_TIMEOUT_MS });
   try {
-    return await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+    const stream = await withVoiceTimeout(
+      navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }),
+      VOICE_CAPTURE_GUM_TIMEOUT_MS,
+      { onLateValue: releaseLateMicrophoneStream },
+    );
+    const tracks = stream?.getAudioTracks?.() || [];
+    traceVoice('gum-ok', {
+      tracks: tracks.length,
+      muted: Boolean(tracks[0]?.muted),
+      readyState: tracks[0]?.readyState || '',
+      label: tracks[0]?.label ? 'yes' : 'no',
+    });
+    return stream;
   } catch (error) {
+    if (error?.name === 'TimeoutError') {
+      traceVoice('gum-timeout', { ms: VOICE_CAPTURE_GUM_TIMEOUT_MS });
+      error.voiceDictationPageFallback = true;
+    } else {
+      traceVoice('gum-error', voiceTraceError(error));
+    }
     if (isMicrophonePermissionError(error)) error.voiceDictationPageFallback = true;
     throw error;
   }
@@ -8886,6 +8967,7 @@ async function transcribeVoiceRecording(blob) {
     throw error;
   }
   const dataUrl = await blobToDataUrl(blob);
+  traceVoice('stt-request', { route: canUseApiTranscription ? 'api' : 'dashboard', bytes: Number(blob?.size) || 0 });
   if (canUseDashboardTranscription && !canUseApiTranscription) {
     // The Desktop dashboard lives on a discovered random loopback port; the
     // fixed 9119 constant is only the last-resort fallback.
@@ -9011,6 +9093,7 @@ async function startWebSpeechDictation(detail = 'Speak to dictate into the Herme
       throw error;
     }
     recognition.start();
+    traceVoice('web-speech-start', { mode: preparation.mode });
     dictating = true;
     updateVoiceButtonState();
     armSpeechWatchdog();
@@ -9027,6 +9110,8 @@ async function startWebSpeechDictation(detail = 'Speak to dictate into the Herme
     return false;
   }
 }
+
+const VOICE_CAPTURE_AUDIO_CONTEXT_RECHECK_MS = 1000;
 
 async function startRecorderDictation() {
   // Tear down any previous capture session (stream, monitor interval, audio
@@ -9075,9 +9160,16 @@ async function startRecorderDictation() {
       analyser.connect(gain);
       gain.connect(audioContext.destination);
       session.analyser = analyser;
+      traceVoice('audio-context', { state: audioContext.state });
+      setTimeout(() => {
+        if (voiceCaptureSession === session) traceVoice('audio-context', { state: audioContext.state, afterMs: VOICE_CAPTURE_AUDIO_CONTEXT_RECHECK_MS });
+      }, VOICE_CAPTURE_AUDIO_CONTEXT_RECHECK_MS);
+    } else {
+      traceVoice('audio-context', { state: 'unavailable' });
     }
   } catch (error) {
     console.warn('Hermes voice capture monitor unavailable', error);
+    traceVoice('audio-context', { state: 'error', ...voiceTraceError(error) });
     session.analyser = null;
   }
 
@@ -9114,14 +9206,40 @@ function startVoiceCaptureSegment() {
   recorder.start(VOICE_CAPTURE_TIMESLICE_MS);
 }
 
+function resumeSuspendedVoiceContext(session, now) {
+  const context = session.audioContext;
+  if (!context || context.state !== 'suspended' || typeof context.resume !== 'function') return;
+  if (now - Number(session.lastResumeAttemptAt || 0) < VOICE_CAPTURE_RESUME_INTERVAL_MS) return;
+  session.lastResumeAttemptAt = now;
+  try {
+    const resuming = context.resume();
+    if (resuming?.catch) resuming.catch(() => {});
+  } catch {
+    /* recorded below once the meter is declared unavailable */
+  }
+}
+
+function noteVoiceMonitorUnavailable(session, now) {
+  if (session.monitorUnavailable || now - session.startedAt < VOICE_CAPTURE_SILENT_ESCALATE_MS) return;
+  session.monitorUnavailable = true;
+  traceVoice('monitor-unavailable', { analyser: Boolean(session.analyser), state: session.audioContext?.state || 'none' });
+  setStatus('ok', t('voice.monitor_unavailable.title'), t('voice.monitor_unavailable.detail'), { translateDetail: false });
+}
+
 function voiceCaptureTick() {
   const session = voiceCaptureSession;
   if (!session || session.stopRequested) return;
   const analyser = session.analyser;
+  const now = Date.now();
+  resumeSuspendedVoiceContext(session, now);
   const contextRunning = !session.audioContext || session.audioContext.state === 'running';
   // Without a usable monitor the stream cannot be judged; never invent an
-  // escalation (or a rotation) from missing measurements.
-  if (!analyser || !contextRunning) return;
+  // escalation (or a rotation) from missing measurements. Keep recording and
+  // let the second mic click transcribe.
+  if (!analyser || !contextRunning) {
+    noteVoiceMonitorUnavailable(session, now);
+    return;
+  }
   let peak = 0;
   try {
     if (typeof analyser.getFloatTimeDomainData === 'function') {
@@ -9145,6 +9263,7 @@ function voiceCaptureTick() {
   const tickedAt = Date.now();
   session.level = peak;
   if (voiceCaptureIsSignal({ peak })) {
+    if (!session.everSawSignal) traceVoice('first-signal', { peak: Number(peak.toFixed(3)) });
     session.everSawSignal = true;
     session.segmentSawSpeech = true;
     session.lastSignalAt = tickedAt;
@@ -9162,6 +9281,7 @@ function voiceCaptureTick() {
 function escalateSilentVoiceCapture() {
   const session = voiceCaptureSession;
   if (!session) return;
+  traceVoice('escalate', { reason: 'no-signal', afterMs: VOICE_CAPTURE_SILENT_ESCALATE_MS });
   session.stopRequested = true;
   session.escalated = true;
   dictating = false;
@@ -9193,6 +9313,11 @@ async function handleVoiceCaptureSegmentStop(recorder) {
   voiceRecorderChunks = [];
   const stopRequested = Boolean(session?.stopRequested);
   const isCurrent = () => Boolean(session) && voiceCaptureSession === session;
+  traceVoice('segment-stop', {
+    chunks: chunks.length,
+    bytes: chunks.reduce((total, chunk) => total + (Number(chunk?.size) || 0), 0),
+    mime: recordingType,
+  });
 
   const processSegment = async () => {
     if (!isCurrent()) return; // stale handler from a previous capture session
@@ -9210,6 +9335,7 @@ async function handleVoiceCaptureSegmentStop(recorder) {
       updateVoiceButtonState();
       setStatus('ok', 'Transcribing', 'Analyzing what you said with Hermes speech-to-text.');
       const transcript = await transcribeVoiceRecording(new Blob(chunks, { type: recordingType }));
+      traceVoice('stt-response', { chars: String(transcript || '').length });
       if (!isCurrent()) return;
       if (!transcript) {
         finishVoiceCaptureSession();
@@ -9221,6 +9347,7 @@ async function handleVoiceCaptureSegmentStop(recorder) {
       finishVoiceCaptureSession();
       setStatus('ok', 'Voice dictation ready', 'Transcript inserted into the composer.');
     } catch (error) {
+      traceVoice('stt-error', voiceTraceError(error));
       const current = isCurrent();
       if (current) finishVoiceCaptureSession();
       if (current && error?.fallbackToWebSpeech && await startWebSpeechDictation('Hermes transcription route is unavailable. Using browser speech fallback; speak again.')) return;
@@ -9297,6 +9424,8 @@ async function toggleVoiceDictation() {
 
   voiceTransitionInFlight = true;
   updateVoiceButtonState();
+  voiceTrace.clear();
+  traceVoice('start', { surface: 'dictation', browser: browserProduct?.id || browserProduct?.label || '' });
   try {
     dictationBaseText = els.input.value.trim();
     dictationFinalText = '';
@@ -9305,6 +9434,7 @@ async function toggleVoiceDictation() {
     // all. Try safe on-device/Chrome speech once, then open the visible page;
     // this is the important path for Comet side panels.
     if (!canRecordVoiceAudio()) {
+      traceVoice('route', { canRecord: false, browserSpeech: browserSpeechAvailable() });
       if (browserSpeechAvailable() && await startWebSpeechDictation('Hermes microphone capture is unavailable in this side panel.')) return;
       await openVoiceDictationPage('This side panel cannot capture microphone audio. Use the visible Hermes Voice Dictation tab to record and return the transcript here.');
       return;
@@ -9317,6 +9447,13 @@ async function toggleVoiceDictation() {
       canUseDashboardTranscription: await dashboardVoiceTranscriptionReachable(),
       browserSpeech: browserSpeechAvailable(),
     });
+    traceVoice('route', {
+      canRecord: true,
+      api: canUseHermesVoiceTranscription(),
+      dashboard: canUseLocalDashboardVoiceTranscription(),
+      browserSpeech: browserSpeechAvailable(),
+      chosen: captureRoute,
+    });
     if (captureRoute !== 'recorder') {
       if (captureRoute === 'web-speech'
         && await startWebSpeechDictation('Hermes transcription route is unavailable. Using browser speech fallback.')) return;
@@ -9328,6 +9465,7 @@ async function toggleVoiceDictation() {
       await startRecorderDictation();
     } catch (error) {
       console.warn('Hermes voice recorder unavailable', error);
+      traceVoice('recorder-failed', voiceTraceError(error));
       cleanupVoiceRecorder();
       dictating = false;
       updateVoiceButtonState();

@@ -2298,4 +2298,10 @@ export default Object.freeze({
   "settings.search_none": "No matching settings",
   "settings.search_results": "Search results",
   "settings.test_connection": "Test connection",
+  "voice.trace.title": "Log for stemmeoptagelse",
+  "voice.trace.hint": "Trin fra sidste mikrofonforsøg i dette panel. Lyd og tekst gemmes ikke.",
+  "voice.trace.empty": "Intet stemmeforsøg endnu.",
+  "voice.monitor_unavailable.title": "Optager",
+  "voice.monitor_unavailable.detail": "Niveaumåleren er ikke tilgængelig i denne sidebjælke. Klik på mikrofonen igen for at stoppe og transskribere.",
+  "voice.remember_hint": "Sæt i Firefox flueben ved “Husk denne beslutning”, når du bliver spurgt. Så virker mikrofonen i sidebjælken direkte næste gang.",
 });

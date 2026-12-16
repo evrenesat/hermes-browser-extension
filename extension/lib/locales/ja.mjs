@@ -2298,4 +2298,10 @@ export default Object.freeze({
   "settings.search_none": "No matching settings",
   "settings.search_results": "Search results",
   "settings.test_connection": "Test connection",
+  "voice.trace.title": "音声入力ログ",
+  "voice.trace.hint": "このパネルでの直近のマイク操作の手順です。音声やテキストは保存しません。",
+  "voice.trace.empty": "まだ音声操作はありません。",
+  "voice.monitor_unavailable.title": "録音中",
+  "voice.monitor_unavailable.detail": "このサイドバーではレベルメーターを使えません。もう一度マイクをクリックすると停止して文字起こしします。",
+  "voice.remember_hint": "Firefox で確認されたら「この設定を記憶する」にチェックしてください。次回からサイドバーのマイクが直接使えます。",
 });

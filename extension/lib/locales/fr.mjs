@@ -2298,4 +2298,10 @@ export default Object.freeze({
   "settings.search_none": "No matching settings",
   "settings.search_results": "Search results",
   "settings.test_connection": "Test connection",
+  "voice.trace.title": "Journal de capture vocale",
+  "voice.trace.hint": "Étapes de la dernière tentative de micro dans ce panneau. Aucun audio ni texte n’est conservé.",
+  "voice.trace.empty": "Aucune tentative vocale pour l’instant.",
+  "voice.monitor_unavailable.title": "Enregistrement",
+  "voice.monitor_unavailable.detail": "L’indicateur de niveau n’est pas disponible dans ce panneau latéral. Cliquez à nouveau sur le micro pour arrêter et transcrire.",
+  "voice.remember_hint": "Dans Firefox, cochez « Se souvenir de cette décision » quand c’est demandé. Le micro du panneau latéral fonctionnera directement la prochaine fois.",
 });

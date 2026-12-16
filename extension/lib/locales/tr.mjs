@@ -2298,4 +2298,10 @@ export default Object.freeze({
   "settings.search_none": "No matching settings",
   "settings.search_results": "Search results",
   "settings.test_connection": "Test connection",
+  "voice.trace.title": "Ses kaydı günlüğü",
+  "voice.trace.hint": "Bu paneldeki son mikrofon denemesinin adımları. Ses veya metin saklanmaz.",
+  "voice.trace.empty": "Henüz ses denemesi yok.",
+  "voice.monitor_unavailable.title": "Kaydediliyor",
+  "voice.monitor_unavailable.detail": "Seviye göstergesi bu kenar çubuğunda kullanılamıyor. Durdurup yazıya dökmek için mikrofona tekrar tıklayın.",
+  "voice.remember_hint": "Firefox sorduğunda “Bu kararı hatırla” seçeneğini işaretleyin. Kenar çubuğu mikrofonu bir dahaki sefere doğrudan çalışır.",
 });

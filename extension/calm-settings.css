@@ -1040,3 +1040,17 @@ html .settings-dialog .bot-mode-density-row select { border: 0; background: var(
 html .settings-dialog details.bot-mode-cron-card { padding: 8px 0; border: 0; border-top: 1px solid var(--calm-border); border-radius: 0; background: none; }
 html .settings-dialog .inline-assist-site-new { display: flex; gap: 6px; padding: 0; border: 0; background: none; }
 html .settings-dialog .inline-assist-site-add-typed { min-height: var(--calm-input-h); padding: 0 12px; border: 0; border-radius: var(--calm-radius-control); background: var(--calm-accent); color: var(--calm-accent-fg); font: 500 13px/1 var(--calm-font-ui); text-transform: none; }
+
+html .settings-dialog .voice-trace-text {
+  margin: 4px 0 0;
+  padding: 8px 10px;
+  max-block-size: 220px;
+  overflow: auto;
+  border: 1px solid var(--calm-border);
+  border-radius: var(--calm-radius-card);
+  background: var(--calm-surface);
+  color: var(--calm-muted);
+  font: 11px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

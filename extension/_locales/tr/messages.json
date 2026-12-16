@@ -9039,9 +9039,21 @@
     "message": "Mikrofon sesi yakalanamadı.",
     "description": "Runtime interface message voice.capture_error"
   },
+  "runtime_voice_monitor_unavailable_detail": {
+    "message": "Seviye göstergesi bu kenar çubuğunda kullanılamıyor. Durdurup yazıya dökmek için mikrofona tekrar tıklayın.",
+    "description": "Runtime interface message voice.monitor_unavailable.detail"
+  },
+  "runtime_voice_monitor_unavailable_title": {
+    "message": "Kaydediliyor",
+    "description": "Runtime interface message voice.monitor_unavailable.title"
+  },
   "runtime_voice_permission_blocked": {
     "message": "Hermes Browser Extension için mikrofon izni engellendi.\n\nMikrofon ayarlarını aç'a tıklayın, Mikrofonu Bu uzantı için İzin Ver olarak ayarlayın, buraya dönün ve ardından Dikteyi başlat'a tekrar tıklayın.\n\n{error}",
     "description": "Runtime interface message voice.permission_blocked"
+  },
+  "runtime_voice_remember_hint": {
+    "message": "Firefox sorduğunda “Bu kararı hatırla” seçeneğini işaretleyin. Kenar çubuğu mikrofonu bir dahaki sefere doğrudan çalışır.",
+    "description": "Runtime interface message voice.remember_hint"
   },
   "runtime_voice_settings_load_failed": {
     "message": "Uzantının ayarları yüklenemedi.\n\n{error}",
@@ -9054,6 +9066,18 @@
   "runtime_voice_start_failed": {
     "message": "Sesli dikte başlatılamadı.\n\n{error}",
     "description": "Runtime interface message voice.start_failed"
+  },
+  "runtime_voice_trace_empty": {
+    "message": "Henüz ses denemesi yok.",
+    "description": "Runtime interface message voice.trace.empty"
+  },
+  "runtime_voice_trace_hint": {
+    "message": "Bu paneldeki son mikrofon denemesinin adımları. Ses veya metin saklanmaz.",
+    "description": "Runtime interface message voice.trace.hint"
+  },
+  "runtime_voice_trace_title": {
+    "message": "Ses kaydı günlüğü",
+    "description": "Runtime interface message voice.trace.title"
   },
   "runtime_voice_transcript_sent": {
     "message": "Hermes yan paneline gönderilen metin:\n\n{transcript}",

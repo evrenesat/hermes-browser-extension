@@ -2298,4 +2298,10 @@ export default Object.freeze({
   "settings.search_none": "No matching settings",
   "settings.search_results": "Search results",
   "settings.test_connection": "Test connection",
+  "voice.trace.title": "Protokoll der Spracheingabe",
+  "voice.trace.hint": "Schritte des letzten Mikrofonversuchs in diesem Panel. Audio und Text werden nicht gespeichert.",
+  "voice.trace.empty": "Noch kein Sprachversuch.",
+  "voice.monitor_unavailable.title": "Aufnahme läuft",
+  "voice.monitor_unavailable.detail": "Die Pegelanzeige ist in dieser Seitenleiste nicht verfügbar. Klicke erneut auf das Mikrofon, um zu stoppen und zu transkribieren.",
+  "voice.remember_hint": "Aktiviere in Firefox bei der Abfrage „Diese Entscheidung merken“. Dann funktioniert das Mikrofon in der Seitenleiste beim nächsten Mal direkt.",
 });

@@ -9039,9 +9039,21 @@
     "message": "Impossibile acquisire l'audio del microfono.",
     "description": "Runtime interface message voice.capture_error"
   },
+  "runtime_voice_monitor_unavailable_detail": {
+    "message": "L’indicatore di livello non è disponibile in questa barra laterale. Fai di nuovo clic sul microfono per fermare e trascrivere.",
+    "description": "Runtime interface message voice.monitor_unavailable.detail"
+  },
+  "runtime_voice_monitor_unavailable_title": {
+    "message": "Registrazione",
+    "description": "Runtime interface message voice.monitor_unavailable.title"
+  },
   "runtime_voice_permission_blocked": {
     "message": "L'autorizzazione del microfono è bloccata per Hermes Browser Extension.\n\nFai clic su Apri impostazioni microfono, imposta Microfono su Consenti per questa estensione, torna qui, quindi fai nuovamente clic su Avvia dettatura.\n\n{error}",
     "description": "Runtime interface message voice.permission_blocked"
+  },
+  "runtime_voice_remember_hint": {
+    "message": "In Firefox, spunta “Ricorda questa decisione” quando richiesto. La prossima volta il microfono della barra laterale funzionerà direttamente.",
+    "description": "Runtime interface message voice.remember_hint"
   },
   "runtime_voice_settings_load_failed": {
     "message": "Impossibile caricare le impostazioni dell'estensione.\n\n{error}",
@@ -9054,6 +9066,18 @@
   "runtime_voice_start_failed": {
     "message": "Impossibile avviare la dettatura vocale.\n\n{error}",
     "description": "Runtime interface message voice.start_failed"
+  },
+  "runtime_voice_trace_empty": {
+    "message": "Nessun tentativo vocale finora.",
+    "description": "Runtime interface message voice.trace.empty"
+  },
+  "runtime_voice_trace_hint": {
+    "message": "Passaggi dell’ultimo tentativo del microfono in questo pannello. Audio e testo non vengono conservati.",
+    "description": "Runtime interface message voice.trace.hint"
+  },
+  "runtime_voice_trace_title": {
+    "message": "Registro acquisizione vocale",
+    "description": "Runtime interface message voice.trace.title"
   },
   "runtime_voice_transcript_sent": {
     "message": "Trascrizione inviata al pannello laterale Hermes:\n\n{transcript}",

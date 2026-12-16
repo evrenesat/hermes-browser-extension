@@ -9039,9 +9039,21 @@
     "message": "Kunne ikke optage lyd fra mikrofonen.",
     "description": "Runtime interface message voice.capture_error"
   },
+  "runtime_voice_monitor_unavailable_detail": {
+    "message": "Niveaumåleren er ikke tilgængelig i denne sidebjælke. Klik på mikrofonen igen for at stoppe og transskribere.",
+    "description": "Runtime interface message voice.monitor_unavailable.detail"
+  },
+  "runtime_voice_monitor_unavailable_title": {
+    "message": "Optager",
+    "description": "Runtime interface message voice.monitor_unavailable.title"
+  },
   "runtime_voice_permission_blocked": {
     "message": "Mikrofontilladelse er blokeret for Hermes Browser Extension.\n\nKlik på Åbn mikrofonindstillinger, indstil Mikrofon til Tillad denne udvidelse, vend tilbage hertil, og klik derefter på Start diktering igen.\n\n{error}",
     "description": "Runtime interface message voice.permission_blocked"
+  },
+  "runtime_voice_remember_hint": {
+    "message": "Sæt i Firefox flueben ved “Husk denne beslutning”, når du bliver spurgt. Så virker mikrofonen i sidebjælken direkte næste gang.",
+    "description": "Runtime interface message voice.remember_hint"
   },
   "runtime_voice_settings_load_failed": {
     "message": "Kunne ikke indlæse udvidelsens indstillinger.\n\n{error}",
@@ -9054,6 +9066,18 @@
   "runtime_voice_start_failed": {
     "message": "Kunne ikke starte stemmediktering.\n\n{error}",
     "description": "Runtime interface message voice.start_failed"
+  },
+  "runtime_voice_trace_empty": {
+    "message": "Intet stemmeforsøg endnu.",
+    "description": "Runtime interface message voice.trace.empty"
+  },
+  "runtime_voice_trace_hint": {
+    "message": "Trin fra sidste mikrofonforsøg i dette panel. Lyd og tekst gemmes ikke.",
+    "description": "Runtime interface message voice.trace.hint"
+  },
+  "runtime_voice_trace_title": {
+    "message": "Log for stemmeoptagelse",
+    "description": "Runtime interface message voice.trace.title"
   },
   "runtime_voice_transcript_sent": {
     "message": "Transskription sendt til Hermes sidepanelet:\n\n{transcript}",

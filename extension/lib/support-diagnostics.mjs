@@ -78,6 +78,7 @@ export function buildSupportDiagnostics({
   capabilities = {},
   capabilityRows = null,
   voiceOutput = '',
+  voiceTrace = '',
   selectedModel = {},
   contextScope = {},
   lastError = null,
@@ -146,6 +147,9 @@ export function buildSupportDiagnostics({
     // Only when the companion plugin's own routes answered: counts and ages, never page data.
     ...(companionContext ? [bullet('Companion plugin context (this session)', companionContext)] : []),
     ...(companionActions ? [bullet('Companion plugin actions listed', companionActions)] : []),
+    '',
+    '## Voice capture (last attempt)',
+    ...(voiceTrace ? ['```text', ...String(voiceTrace).split('\n'), '```'] : [bullet('Voice capture', 'no attempt in this panel session')]),
     '',
     '## Request context',
     bullet('Selected model', selectedModel.label || selectedModel.id || settings.model || NOT_AVAILABLE),

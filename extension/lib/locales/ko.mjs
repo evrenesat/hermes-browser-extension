@@ -2298,4 +2298,10 @@ export default Object.freeze({
   "settings.search_none": "No matching settings",
   "settings.search_results": "Search results",
   "settings.test_connection": "Test connection",
+  "voice.trace.title": "음성 입력 기록",
+  "voice.trace.hint": "이 패널에서 마지막 마이크 시도의 단계입니다. 오디오와 텍스트는 저장하지 않습니다.",
+  "voice.trace.empty": "아직 음성 시도가 없습니다.",
+  "voice.monitor_unavailable.title": "녹음 중",
+  "voice.monitor_unavailable.detail": "이 사이드바에서는 레벨 표시를 쓸 수 없습니다. 마이크를 다시 누르면 멈추고 받아쓰기합니다.",
+  "voice.remember_hint": "Firefox에서 물어보면 “이 결정 기억하기”를 선택하세요. 다음부터 사이드바 마이크가 바로 작동합니다.",
 });

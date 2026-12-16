@@ -9039,9 +9039,21 @@
     "message": "Nie można było przechwycić dźwięku z mikrofonu.",
     "description": "Runtime interface message voice.capture_error"
   },
+  "runtime_voice_monitor_unavailable_detail": {
+    "message": "Wskaźnik poziomu jest niedostępny na tym pasku bocznym. Kliknij mikrofon ponownie, aby zatrzymać i przepisać.",
+    "description": "Runtime interface message voice.monitor_unavailable.detail"
+  },
+  "runtime_voice_monitor_unavailable_title": {
+    "message": "Nagrywanie",
+    "description": "Runtime interface message voice.monitor_unavailable.title"
+  },
   "runtime_voice_permission_blocked": {
     "message": "Uprawnienia do mikrofonu są zablokowane dla Hermes Browser Extension.\n\nKliknij Otwórz ustawienia mikrofonu, ustaw Mikrofon na Zezwalaj na to rozszerzenie, wróć tutaj, a następnie ponownie kliknij Rozpocznij dyktowanie.\n\n{error}",
     "description": "Runtime interface message voice.permission_blocked"
+  },
+  "runtime_voice_remember_hint": {
+    "message": "W przeglądarce Firefox zaznacz „Zapamiętaj tę decyzję”, gdy pojawi się pytanie. Następnym razem mikrofon na pasku bocznym zadziała od razu.",
+    "description": "Runtime interface message voice.remember_hint"
   },
   "runtime_voice_settings_load_failed": {
     "message": "Nie można załadować ustawień rozszerzenia.\n\n{error}",
@@ -9054,6 +9066,18 @@
   "runtime_voice_start_failed": {
     "message": "Nie można rozpocząć dyktowania głosowego.\n\n{error}",
     "description": "Runtime interface message voice.start_failed"
+  },
+  "runtime_voice_trace_empty": {
+    "message": "Brak prób głosowych.",
+    "description": "Runtime interface message voice.trace.empty"
+  },
+  "runtime_voice_trace_hint": {
+    "message": "Kroki ostatniej próby mikrofonu w tym panelu. Dźwięk i tekst nie są zapisywane.",
+    "description": "Runtime interface message voice.trace.hint"
+  },
+  "runtime_voice_trace_title": {
+    "message": "Dziennik nagrywania głosu",
+    "description": "Runtime interface message voice.trace.title"
   },
   "runtime_voice_transcript_sent": {
     "message": "Transkrypcja wysłana na panel boczny Hermes:\n\n{transcript}",

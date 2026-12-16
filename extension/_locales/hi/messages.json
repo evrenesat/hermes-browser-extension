@@ -9039,9 +9039,21 @@
     "message": "माइक्रोफ़ोन ऑडियो कैप्चर नहीं किया जा सका।",
     "description": "Runtime interface message voice.capture_error"
   },
+  "runtime_voice_monitor_unavailable_detail": {
+    "message": "इस साइडबार में लेवल मीटर उपलब्ध नहीं है। रोकने और लिखने के लिए माइक फिर से क्लिक करें।",
+    "description": "Runtime interface message voice.monitor_unavailable.detail"
+  },
+  "runtime_voice_monitor_unavailable_title": {
+    "message": "रिकॉर्ड हो रहा है",
+    "description": "Runtime interface message voice.monitor_unavailable.title"
+  },
   "runtime_voice_permission_blocked": {
     "message": "Hermes Browser Extension के लिए माइक्रोफ़ोन अनुमति अवरुद्ध है।\n\nमाइक्रोफ़ोन सेटिंग खोलें पर क्लिक करें, माइक्रोफ़ोन को इस एक्सटेंशन के लिए अनुमति दें पर सेट करें, यहां वापस लौटें, फिर दोबारा डिक्टेशन प्रारंभ करें पर क्लिक करें।\n\n{error}",
     "description": "Runtime interface message voice.permission_blocked"
+  },
+  "runtime_voice_remember_hint": {
+    "message": "Firefox में पूछे जाने पर “इस निर्णय को याद रखें” चुनें। अगली बार साइडबार माइक सीधे काम करेगा।",
+    "description": "Runtime interface message voice.remember_hint"
   },
   "runtime_voice_settings_load_failed": {
     "message": "एक्सटेंशन की सेटिंग लोड नहीं हो सकी.\n\n{error}",
@@ -9054,6 +9066,18 @@
   "runtime_voice_start_failed": {
     "message": "ध्वनि श्रुतलेखन प्रारंभ नहीं किया जा सका.\n\n{error}",
     "description": "Runtime interface message voice.start_failed"
+  },
+  "runtime_voice_trace_empty": {
+    "message": "अभी तक कोई आवाज़ प्रयास नहीं।",
+    "description": "Runtime interface message voice.trace.empty"
+  },
+  "runtime_voice_trace_hint": {
+    "message": "इस पैनल में पिछले माइक प्रयास के चरण। कोई ऑडियो या टेक्स्ट नहीं रखा जाता।",
+    "description": "Runtime interface message voice.trace.hint"
+  },
+  "runtime_voice_trace_title": {
+    "message": "आवाज़ कैप्चर लॉग",
+    "description": "Runtime interface message voice.trace.title"
   },
   "runtime_voice_transcript_sent": {
     "message": "प्रतिलेख Hermes साइड पैनल पर भेजा गया:\n\n{transcript}",

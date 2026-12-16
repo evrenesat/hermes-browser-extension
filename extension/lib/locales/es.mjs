@@ -2298,4 +2298,10 @@ export default Object.freeze({
   "settings.search_none": "No matching settings",
   "settings.search_results": "Search results",
   "settings.test_connection": "Test connection",
+  "voice.trace.title": "Registro de captura de voz",
+  "voice.trace.hint": "Pasos del último intento de micrófono en este panel. No se guarda audio ni texto.",
+  "voice.trace.empty": "Aún no hay intentos de voz.",
+  "voice.monitor_unavailable.title": "Grabando",
+  "voice.monitor_unavailable.detail": "El medidor de nivel no está disponible en esta barra lateral. Pulsa de nuevo el micrófono para detener y transcribir.",
+  "voice.remember_hint": "En Firefox, marca «Recordar esta decisión» cuando se pregunte. Así el micrófono de la barra lateral funcionará directamente la próxima vez.",
 });

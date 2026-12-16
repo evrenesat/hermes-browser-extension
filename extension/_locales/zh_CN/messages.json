@@ -9039,9 +9039,21 @@
     "message": "无法捕获麦克风音频。",
     "description": "Runtime interface message voice.capture_error"
   },
+  "runtime_voice_monitor_unavailable_detail": {
+    "message": "此侧边栏无法显示音量。再次点击麦克风即可停止并转写。",
+    "description": "Runtime interface message voice.monitor_unavailable.detail"
+  },
+  "runtime_voice_monitor_unavailable_title": {
+    "message": "正在录音",
+    "description": "Runtime interface message voice.monitor_unavailable.title"
+  },
   "runtime_voice_permission_blocked": {
     "message": "Hermes Browser Extension 的麦克风权限已被阻止。\n\n请点击“打开麦克风设置”，将此扩展程序的麦克风权限设为“允许”，返回此页面后再次点击“开始听写”。\n\n{error}",
     "description": "Runtime interface message voice.permission_blocked"
+  },
+  "runtime_voice_remember_hint": {
+    "message": "在 Firefox 中询问时勾选“记住此决定”。下次侧边栏麦克风即可直接使用。",
+    "description": "Runtime interface message voice.remember_hint"
   },
   "runtime_voice_settings_load_failed": {
     "message": "无法加载扩展设置。\n\n{error}",
@@ -9054,6 +9066,18 @@
   "runtime_voice_start_failed": {
     "message": "无法开始语音听写。\n\n{error}",
     "description": "Runtime interface message voice.start_failed"
+  },
+  "runtime_voice_trace_empty": {
+    "message": "还没有语音尝试。",
+    "description": "Runtime interface message voice.trace.empty"
+  },
+  "runtime_voice_trace_hint": {
+    "message": "此面板上次使用麦克风的步骤。不保存音频或文字。",
+    "description": "Runtime interface message voice.trace.hint"
+  },
+  "runtime_voice_trace_title": {
+    "message": "语音采集日志",
+    "description": "Runtime interface message voice.trace.title"
   },
   "runtime_voice_transcript_sent": {
     "message": "转写文本已发送到 Hermes 侧边栏：\n\n{transcript}",

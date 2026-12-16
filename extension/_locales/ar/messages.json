@@ -9039,9 +9039,21 @@
     "message": "تعذر التقاط صوت الميكروفون.",
     "description": "Runtime interface message voice.capture_error"
   },
+  "runtime_voice_monitor_unavailable_detail": {
+    "message": "مقياس المستوى غير متاح في هذا الشريط الجانبي. انقر على الميكروفون مرة أخرى للإيقاف والتفريغ.",
+    "description": "Runtime interface message voice.monitor_unavailable.detail"
+  },
+  "runtime_voice_monitor_unavailable_title": {
+    "message": "جارٍ التسجيل",
+    "description": "Runtime interface message voice.monitor_unavailable.title"
+  },
   "runtime_voice_permission_blocked": {
     "message": "تم حظر إذن الميكروفون لـ Hermes Browser Extension.\n\nانقر فوق فتح إعدادات الميكروفون، واضبط الميكروفون على السماح بهذا الامتداد، ثم ارجع هنا، ثم انقر فوق بدء الإملاء مرة أخرى.\n\n{error}",
     "description": "Runtime interface message voice.permission_blocked"
+  },
+  "runtime_voice_remember_hint": {
+    "message": "في Firefox، فعّل خيار «تذكر هذا القرار» عند السؤال. بعدها يعمل ميكروفون الشريط الجانبي مباشرة في المرة القادمة.",
+    "description": "Runtime interface message voice.remember_hint"
   },
   "runtime_voice_settings_load_failed": {
     "message": "تعذر تحميل إعدادات الإضافة.\n\n{error}",
@@ -9054,6 +9066,18 @@
   "runtime_voice_start_failed": {
     "message": "تعذر بدء الإملاء الصوتي.\n\n{error}",
     "description": "Runtime interface message voice.start_failed"
+  },
+  "runtime_voice_trace_empty": {
+    "message": "لا توجد محاولة صوتية بعد.",
+    "description": "Runtime interface message voice.trace.empty"
+  },
+  "runtime_voice_trace_hint": {
+    "message": "خطوات آخر محاولة للميكروفون في هذه اللوحة. لا يُحفظ أي صوت أو نص.",
+    "description": "Runtime interface message voice.trace.hint"
+  },
+  "runtime_voice_trace_title": {
+    "message": "سجل التقاط الصوت",
+    "description": "Runtime interface message voice.trace.title"
   },
   "runtime_voice_transcript_sent": {
     "message": "تم إرسال النص إلى اللوحة الجانبية Hermes:\n\n{transcript}",

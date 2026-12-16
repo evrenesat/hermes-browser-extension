@@ -2298,4 +2298,10 @@ export default Object.freeze({
   "settings.search_none": "No matching settings",
   "settings.search_results": "Search results",
   "settings.test_connection": "Test connection",
+  "voice.trace.title": "Logboek spraakopname",
+  "voice.trace.hint": "Stappen van de laatste micpoging in dit paneel. Er wordt geen audio of tekst bewaard.",
+  "voice.trace.empty": "Nog geen spraakpoging.",
+  "voice.monitor_unavailable.title": "Opnemen",
+  "voice.monitor_unavailable.detail": "De niveaumeter is niet beschikbaar in deze zijbalk. Klik opnieuw op de microfoon om te stoppen en te transcriberen.",
+  "voice.remember_hint": "Vink in Firefox „Deze beslissing onthouden” aan wanneer erom gevraagd wordt. De microfoon in de zijbalk werkt dan de volgende keer direct.",
 });

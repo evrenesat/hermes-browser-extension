@@ -9039,9 +9039,21 @@
     "message": "Không thể thu âm thanh từ micrô.",
     "description": "Runtime interface message voice.capture_error"
   },
+  "runtime_voice_monitor_unavailable_detail": {
+    "message": "Thanh mức âm không khả dụng trong thanh bên này. Nhấn micro lần nữa để dừng và chép lời.",
+    "description": "Runtime interface message voice.monitor_unavailable.detail"
+  },
+  "runtime_voice_monitor_unavailable_title": {
+    "message": "Đang ghi âm",
+    "description": "Runtime interface message voice.monitor_unavailable.title"
+  },
   "runtime_voice_permission_blocked": {
     "message": "Quyền sử dụng micrô bị chặn đối với Hermes Browser Extension.\n\nNhấp vào Mở cài đặt micrô, đặt Micrô thành Cho phép tiện ích này, quay lại đây, sau đó nhấp lại vào Bắt đầu đọc chính tả.\n\n{error}",
     "description": "Runtime interface message voice.permission_blocked"
+  },
+  "runtime_voice_remember_hint": {
+    "message": "Trong Firefox, hãy chọn “Ghi nhớ quyết định này” khi được hỏi. Lần sau micro ở thanh bên sẽ dùng được ngay.",
+    "description": "Runtime interface message voice.remember_hint"
   },
   "runtime_voice_settings_load_failed": {
     "message": "Không thể tải cài đặt của tiện ích mở rộng.\n\n{error}",
@@ -9054,6 +9066,18 @@
   "runtime_voice_start_failed": {
     "message": "Không thể bắt đầu đọc chính tả bằng giọng nói.\n\n{error}",
     "description": "Runtime interface message voice.start_failed"
+  },
+  "runtime_voice_trace_empty": {
+    "message": "Chưa có lần thử giọng nói nào.",
+    "description": "Runtime interface message voice.trace.empty"
+  },
+  "runtime_voice_trace_hint": {
+    "message": "Các bước của lần dùng micro gần nhất trong bảng này. Không lưu âm thanh hay văn bản.",
+    "description": "Runtime interface message voice.trace.hint"
+  },
+  "runtime_voice_trace_title": {
+    "message": "Nhật ký ghi âm giọng nói",
+    "description": "Runtime interface message voice.trace.title"
   },
   "runtime_voice_transcript_sent": {
     "message": "Bản ghi được gửi tới bảng điều khiển bên Hermes:\n\n{transcript}",

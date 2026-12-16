@@ -2298,4 +2298,10 @@ export default Object.freeze({
   "settings.search_none": "No matching settings",
   "settings.search_results": "Search results",
   "settings.test_connection": "Test connection",
+  "voice.trace.title": "Log perekaman suara",
+  "voice.trace.hint": "Langkah percobaan mikrofon terakhir di panel ini. Audio dan teks tidak disimpan.",
+  "voice.trace.empty": "Belum ada percobaan suara.",
+  "voice.monitor_unavailable.title": "Merekam",
+  "voice.monitor_unavailable.detail": "Pengukur level tidak tersedia di bilah sisi ini. Klik mikrofon lagi untuk berhenti dan mentranskripsi.",
+  "voice.remember_hint": "Di Firefox, centang “Ingat keputusan ini” saat ditanya. Mikrofon bilah sisi lalu langsung berfungsi lain kali.",
 });

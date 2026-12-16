@@ -2298,4 +2298,10 @@ export default Object.freeze({
   "settings.search_none": "No matching settings",
   "settings.search_results": "Search results",
   "settings.test_connection": "Test connection",
+  "voice.trace.title": "سجل التقاط الصوت",
+  "voice.trace.hint": "خطوات آخر محاولة للميكروفون في هذه اللوحة. لا يُحفظ أي صوت أو نص.",
+  "voice.trace.empty": "لا توجد محاولة صوتية بعد.",
+  "voice.monitor_unavailable.title": "جارٍ التسجيل",
+  "voice.monitor_unavailable.detail": "مقياس المستوى غير متاح في هذا الشريط الجانبي. انقر على الميكروفون مرة أخرى للإيقاف والتفريغ.",
+  "voice.remember_hint": "في Firefox، فعّل خيار «تذكر هذا القرار» عند السؤال. بعدها يعمل ميكروفون الشريط الجانبي مباشرة في المرة القادمة.",
 });

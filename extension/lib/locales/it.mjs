@@ -2298,4 +2298,10 @@ export default Object.freeze({
   "settings.search_none": "No matching settings",
   "settings.search_results": "Search results",
   "settings.test_connection": "Test connection",
+  "voice.trace.title": "Registro acquisizione vocale",
+  "voice.trace.hint": "Passaggi dell’ultimo tentativo del microfono in questo pannello. Audio e testo non vengono conservati.",
+  "voice.trace.empty": "Nessun tentativo vocale finora.",
+  "voice.monitor_unavailable.title": "Registrazione",
+  "voice.monitor_unavailable.detail": "L’indicatore di livello non è disponibile in questa barra laterale. Fai di nuovo clic sul microfono per fermare e trascrivere.",
+  "voice.remember_hint": "In Firefox, spunta “Ricorda questa decisione” quando richiesto. La prossima volta il microfono della barra laterale funzionerà direttamente.",
 });

@@ -9039,9 +9039,21 @@
     "message": "ไม่สามารถบันทึกเสียงจากไมโครโฟนได้",
     "description": "Runtime interface message voice.capture_error"
   },
+  "runtime_voice_monitor_unavailable_detail": {
+    "message": "แถบระดับเสียงใช้ไม่ได้ในแถบด้านข้างนี้ คลิกไมค์อีกครั้งเพื่อหยุดและถอดความ",
+    "description": "Runtime interface message voice.monitor_unavailable.detail"
+  },
+  "runtime_voice_monitor_unavailable_title": {
+    "message": "กำลังบันทึก",
+    "description": "Runtime interface message voice.monitor_unavailable.title"
+  },
   "runtime_voice_permission_blocked": {
     "message": "การอนุญาตไมโครโฟนถูกบล็อกสำหรับ Hermes Browser Extension\n\nคลิกเปิดการตั้งค่าไมโครโฟน ตั้งค่าไมโครโฟนเป็นอนุญาตสำหรับส่วนขยายนี้ กลับมาที่นี่ จากนั้นคลิกเริ่มป้อนตามคำบอกอีกครั้ง\n\n{error}",
     "description": "Runtime interface message voice.permission_blocked"
+  },
+  "runtime_voice_remember_hint": {
+    "message": "ใน Firefox ให้ติ๊ก “จดจำการตัดสินใจนี้” เมื่อถูกถาม ครั้งหน้าไมค์ในแถบด้านข้างจะใช้ได้ทันที",
+    "description": "Runtime interface message voice.remember_hint"
   },
   "runtime_voice_settings_load_failed": {
     "message": "ไม่สามารถโหลดการตั้งค่าของส่วนขยาย\n\n{error}",
@@ -9054,6 +9066,18 @@
   "runtime_voice_start_failed": {
     "message": "ไม่สามารถเริ่มเขียนตามคำบอกด้วยเสียงได้\n\n{error}",
     "description": "Runtime interface message voice.start_failed"
+  },
+  "runtime_voice_trace_empty": {
+    "message": "ยังไม่มีการใช้เสียง",
+    "description": "Runtime interface message voice.trace.empty"
+  },
+  "runtime_voice_trace_hint": {
+    "message": "ขั้นตอนของการใช้ไมค์ครั้งล่าสุดในแผงนี้ ไม่เก็บเสียงหรือข้อความ",
+    "description": "Runtime interface message voice.trace.hint"
+  },
+  "runtime_voice_trace_title": {
+    "message": "บันทึกการจับเสียง",
+    "description": "Runtime interface message voice.trace.title"
   },
   "runtime_voice_transcript_sent": {
     "message": "การถอดเสียงส่งไปที่แผงด้านข้าง Hermes:\n\n{transcript}",

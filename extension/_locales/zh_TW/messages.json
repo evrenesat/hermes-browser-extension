@@ -9039,9 +9039,21 @@
     "message": "無法擷取麥克風音訊。",
     "description": "Runtime interface message voice.capture_error"
   },
+  "runtime_voice_monitor_unavailable_detail": {
+    "message": "此側邊欄無法顯示音量。再次點擊麥克風即可停止並轉寫。",
+    "description": "Runtime interface message voice.monitor_unavailable.detail"
+  },
+  "runtime_voice_monitor_unavailable_title": {
+    "message": "正在錄音",
+    "description": "Runtime interface message voice.monitor_unavailable.title"
+  },
   "runtime_voice_permission_blocked": {
     "message": "Hermes Browser Extension 的麥克風權限已封鎖。\n\n按一下「開啟麥克風設定」，將此擴充功能的麥克風設為「允許」，返回此處後再按一下「開始語音輸入」。\n\n{error}",
     "description": "Runtime interface message voice.permission_blocked"
+  },
+  "runtime_voice_remember_hint": {
+    "message": "在 Firefox 詢問時勾選「記住此決定」。下次側邊欄麥克風即可直接使用。",
+    "description": "Runtime interface message voice.remember_hint"
   },
   "runtime_voice_settings_load_failed": {
     "message": "無法載入擴充功能設定。\n\n{error}",
@@ -9054,6 +9066,18 @@
   "runtime_voice_start_failed": {
     "message": "無法啟動語音輸入。\n\n{error}",
     "description": "Runtime interface message voice.start_failed"
+  },
+  "runtime_voice_trace_empty": {
+    "message": "尚未有語音嘗試。",
+    "description": "Runtime interface message voice.trace.empty"
+  },
+  "runtime_voice_trace_hint": {
+    "message": "此面板上次使用麥克風的步驟。不保存音訊或文字。",
+    "description": "Runtime interface message voice.trace.hint"
+  },
+  "runtime_voice_trace_title": {
+    "message": "語音擷取紀錄",
+    "description": "Runtime interface message voice.trace.title"
   },
   "runtime_voice_transcript_sent": {
     "message": "已將轉錄文字傳送至 Hermes 側邊面板：\n\n{transcript}",

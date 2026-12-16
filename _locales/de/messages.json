@@ -9039,9 +9039,21 @@
     "message": "Mikrofon-Audio konnte nicht aufgenommen werden.",
     "description": "Runtime interface message voice.capture_error"
   },
+  "runtime_voice_monitor_unavailable_detail": {
+    "message": "Die Pegelanzeige ist in dieser Seitenleiste nicht verfügbar. Klicke erneut auf das Mikrofon, um zu stoppen und zu transkribieren.",
+    "description": "Runtime interface message voice.monitor_unavailable.detail"
+  },
+  "runtime_voice_monitor_unavailable_title": {
+    "message": "Aufnahme läuft",
+    "description": "Runtime interface message voice.monitor_unavailable.title"
+  },
   "runtime_voice_permission_blocked": {
     "message": "Die Mikrofonberechtigung ist für Hermes Browser Extension blockiert.\n\nKlicken Sie auf „Mikrofoneinstellungen öffnen“, stellen Sie „Mikrofon“ für diese Erweiterung auf „Zulassen“ ein, kehren Sie hierher zurück und klicken Sie dann erneut auf „Diktieren starten“.\n\n{error}",
     "description": "Runtime interface message voice.permission_blocked"
+  },
+  "runtime_voice_remember_hint": {
+    "message": "Aktiviere in Firefox bei der Abfrage „Diese Entscheidung merken“. Dann funktioniert das Mikrofon in der Seitenleiste beim nächsten Mal direkt.",
+    "description": "Runtime interface message voice.remember_hint"
   },
   "runtime_voice_settings_load_failed": {
     "message": "Die Einstellungen der Erweiterung konnten nicht geladen werden.\n\n{error}",
@@ -9054,6 +9066,18 @@
   "runtime_voice_start_failed": {
     "message": "Das Sprachdiktieren konnte nicht gestartet werden.\n\n{error}",
     "description": "Runtime interface message voice.start_failed"
+  },
+  "runtime_voice_trace_empty": {
+    "message": "Noch kein Sprachversuch.",
+    "description": "Runtime interface message voice.trace.empty"
+  },
+  "runtime_voice_trace_hint": {
+    "message": "Schritte des letzten Mikrofonversuchs in diesem Panel. Audio und Text werden nicht gespeichert.",
+    "description": "Runtime interface message voice.trace.hint"
+  },
+  "runtime_voice_trace_title": {
+    "message": "Protokoll der Spracheingabe",
+    "description": "Runtime interface message voice.trace.title"
   },
   "runtime_voice_transcript_sent": {
     "message": "Transkript an das Hermes-Seitenpanel gesendet:\n\n{transcript}",

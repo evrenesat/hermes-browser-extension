@@ -9039,9 +9039,21 @@
     "message": "マイクの音声をキャプチャできませんでした。",
     "description": "Runtime interface message voice.capture_error"
   },
+  "runtime_voice_monitor_unavailable_detail": {
+    "message": "このサイドバーではレベルメーターを使えません。もう一度マイクをクリックすると停止して文字起こしします。",
+    "description": "Runtime interface message voice.monitor_unavailable.detail"
+  },
+  "runtime_voice_monitor_unavailable_title": {
+    "message": "録音中",
+    "description": "Runtime interface message voice.monitor_unavailable.title"
+  },
   "runtime_voice_permission_blocked": {
     "message": "Hermes Browser Extension に対するマイクの許可がブロックされています。\n\n[マイク設定を開く] をクリックし、[マイク] をこの拡張機能に対して [許可] に設定し、ここに戻ってから、もう一度 [ディクテーションを開始] をクリックします。\n\n{error}",
     "description": "Runtime interface message voice.permission_blocked"
+  },
+  "runtime_voice_remember_hint": {
+    "message": "Firefox で確認されたら「この設定を記憶する」にチェックしてください。次回からサイドバーのマイクが直接使えます。",
+    "description": "Runtime interface message voice.remember_hint"
   },
   "runtime_voice_settings_load_failed": {
     "message": "拡張機能の設定をロードできませんでした。\n\n{error}",
@@ -9054,6 +9066,18 @@
   "runtime_voice_start_failed": {
     "message": "音声ディクテーションを開始できませんでした。\n\n{error}",
     "description": "Runtime interface message voice.start_failed"
+  },
+  "runtime_voice_trace_empty": {
+    "message": "まだ音声操作はありません。",
+    "description": "Runtime interface message voice.trace.empty"
+  },
+  "runtime_voice_trace_hint": {
+    "message": "このパネルでの直近のマイク操作の手順です。音声やテキストは保存しません。",
+    "description": "Runtime interface message voice.trace.hint"
+  },
+  "runtime_voice_trace_title": {
+    "message": "音声入力ログ",
+    "description": "Runtime interface message voice.trace.title"
   },
   "runtime_voice_transcript_sent": {
     "message": "Hermes サイドパネルに送信されたトランスクリプト:\n\n{transcript}",
