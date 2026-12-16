@@ -139,6 +139,30 @@
     "message": "Nie udało się połączyć z tą bramą, aby sprawdzić logowanie.",
     "description": "Runtime interface message account.unavailable.unreachable"
   },
+  "runtime_actions_default_summarize_page": {
+    "message": "Podsumuj tę stronę",
+    "description": "Runtime interface message actions.default.summarize_page"
+  },
+  "runtime_actions_failed_title": {
+    "message": "Akcja nie została uruchomiona",
+    "description": "Runtime interface message actions.failed.title"
+  },
+  "runtime_actions_needs_selection_detail": {
+    "message": "Ta akcja działa na zaznaczonym tekście. Zaznacz tekst na stronie i uruchom ją ponownie.",
+    "description": "Runtime interface message actions.needs_selection.detail"
+  },
+  "runtime_actions_needs_selection_title": {
+    "message": "Najpierw zaznacz tekst",
+    "description": "Runtime interface message actions.needs_selection.title"
+  },
+  "runtime_actions_no_tab": {
+    "message": "Hermes nie znalazł w tym oknie strony, na której można uruchomić akcję.",
+    "description": "Runtime interface message actions.no_tab"
+  },
+  "runtime_actions_strip_label": {
+    "message": "Akcje",
+    "description": "Runtime interface message actions.strip.label"
+  },
   "runtime_addconn_add": {
     "message": "Dodaj połączenie",
     "description": "Runtime interface message addconn.add"

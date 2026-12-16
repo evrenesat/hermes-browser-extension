@@ -2309,4 +2309,10 @@ export default Object.freeze({
   "browser_limits.menus_sidebar_shortcut.label": "Sohbet kısayolu: Ctrl+Shift+H",
   "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (macOS'ta Command+Shift+H) kenar çubuğunu açar ve imleci sohbet kutusuna koyar, ancak Firefox klavye odağını sayfada veya adres çubuğunda tutar. Açık kenar çubuğunu asla kapatmaz.",
   "browser_limits.menus_sidebar_shortcut.instead": "Sohbet kutusuna bir kez tıklayın veya sesle sormak için Alt+Shift+H kullanın.",
+  "actions.strip.label": "Eylemler",
+  "actions.default.summarize_page": "Bu sayfayı özetle",
+  "actions.needs_selection.title": "Önce metin seçin",
+  "actions.needs_selection.detail": "Bu eylem seçili metinle çalışır. Sayfada metin seçip yeniden çalıştırın.",
+  "actions.failed.title": "Eylem çalışmadı",
+  "actions.no_tab": "Hermes bu pencerede eylemi çalıştıracak bir web sayfası bulamadı.",
 });

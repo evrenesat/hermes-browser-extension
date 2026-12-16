@@ -139,6 +139,30 @@
     "message": "Kon deze gateway niet bereiken om te controleren op aanmelding.",
     "description": "Runtime interface message account.unavailable.unreachable"
   },
+  "runtime_actions_default_summarize_page": {
+    "message": "Deze pagina samenvatten",
+    "description": "Runtime interface message actions.default.summarize_page"
+  },
+  "runtime_actions_failed_title": {
+    "message": "Actie is niet uitgevoerd",
+    "description": "Runtime interface message actions.failed.title"
+  },
+  "runtime_actions_needs_selection_detail": {
+    "message": "Deze actie werkt met geselecteerde tekst. Selecteer tekst op de pagina en voer haar opnieuw uit.",
+    "description": "Runtime interface message actions.needs_selection.detail"
+  },
+  "runtime_actions_needs_selection_title": {
+    "message": "Selecteer eerst tekst",
+    "description": "Runtime interface message actions.needs_selection.title"
+  },
+  "runtime_actions_no_tab": {
+    "message": "Hermes vond in dit venster geen webpagina om de actie op uit te voeren.",
+    "description": "Runtime interface message actions.no_tab"
+  },
+  "runtime_actions_strip_label": {
+    "message": "Acties",
+    "description": "Runtime interface message actions.strip.label"
+  },
   "runtime_addconn_add": {
     "message": "Verbinding toevoegen",
     "description": "Runtime interface message addconn.add"

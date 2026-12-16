@@ -139,6 +139,30 @@
     "message": "サインインを確認するためにこのゲートウェイへ接続できませんでした。",
     "description": "Runtime interface message account.unavailable.unreachable"
   },
+  "runtime_actions_default_summarize_page": {
+    "message": "このページを要約",
+    "description": "Runtime interface message actions.default.summarize_page"
+  },
+  "runtime_actions_failed_title": {
+    "message": "アクションを実行できませんでした",
+    "description": "Runtime interface message actions.failed.title"
+  },
+  "runtime_actions_needs_selection_detail": {
+    "message": "このアクションは選択したテキストに対して動作します。ページのテキストを選択してからもう一度実行してください。",
+    "description": "Runtime interface message actions.needs_selection.detail"
+  },
+  "runtime_actions_needs_selection_title": {
+    "message": "先にテキストを選択してください",
+    "description": "Runtime interface message actions.needs_selection.title"
+  },
+  "runtime_actions_no_tab": {
+    "message": "Hermes はこのウィンドウでアクションを実行できるウェブページを見つけられませんでした。",
+    "description": "Runtime interface message actions.no_tab"
+  },
+  "runtime_actions_strip_label": {
+    "message": "アクション",
+    "description": "Runtime interface message actions.strip.label"
+  },
   "runtime_addconn_add": {
     "message": "接続を追加",
     "description": "Runtime interface message addconn.add"

@@ -2309,4 +2309,10 @@ export default Object.freeze({
   "browser_limits.menus_sidebar_shortcut.label": "Raccourci du chat : Ctrl+Shift+H",
   "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (Command+Shift+H sur macOS) ouvre le panneau latéral et place le curseur dans le chat, mais Firefox garde le focus clavier sur la page ou la barre d’adresse. Il ne ferme jamais un panneau ouvert.",
   "browser_limits.menus_sidebar_shortcut.instead": "Cliquez une fois dans le chat, ou utilisez Alt+Shift+H pour poser la question à la voix.",
+  "actions.strip.label": "Actions",
+  "actions.default.summarize_page": "Résumer cette page",
+  "actions.needs_selection.title": "Sélectionnez d’abord du texte",
+  "actions.needs_selection.detail": "Cette action agit sur le texte sélectionné. Sélectionnez du texte sur la page, puis relancez-la.",
+  "actions.failed.title": "L’action ne s’est pas lancée",
+  "actions.no_tab": "Hermes n’a trouvé aucune page web dans cette fenêtre pour lancer l’action.",
 });

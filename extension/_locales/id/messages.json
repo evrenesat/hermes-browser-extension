@@ -139,6 +139,30 @@
     "message": "Tidak dapat menjangkau gateway ini untuk memeriksa proses masuk.",
     "description": "Runtime interface message account.unavailable.unreachable"
   },
+  "runtime_actions_default_summarize_page": {
+    "message": "Ringkas halaman ini",
+    "description": "Runtime interface message actions.default.summarize_page"
+  },
+  "runtime_actions_failed_title": {
+    "message": "Tindakan tidak berjalan",
+    "description": "Runtime interface message actions.failed.title"
+  },
+  "runtime_actions_needs_selection_detail": {
+    "message": "Tindakan ini bekerja pada teks yang dipilih. Pilih teks di halaman, lalu jalankan lagi.",
+    "description": "Runtime interface message actions.needs_selection.detail"
+  },
+  "runtime_actions_needs_selection_title": {
+    "message": "Pilih teks dulu",
+    "description": "Runtime interface message actions.needs_selection.title"
+  },
+  "runtime_actions_no_tab": {
+    "message": "Hermes tidak menemukan halaman web di jendela ini untuk menjalankan tindakan.",
+    "description": "Runtime interface message actions.no_tab"
+  },
+  "runtime_actions_strip_label": {
+    "message": "Tindakan",
+    "description": "Runtime interface message actions.strip.label"
+  },
   "runtime_addconn_add": {
     "message": "Tambahkan koneksi",
     "description": "Runtime interface message addconn.add"

@@ -139,6 +139,30 @@
     "message": "No se pudo contactar con este gateway para comprobar el inicio de sesión.",
     "description": "Runtime interface message account.unavailable.unreachable"
   },
+  "runtime_actions_default_summarize_page": {
+    "message": "Resumir esta página",
+    "description": "Runtime interface message actions.default.summarize_page"
+  },
+  "runtime_actions_failed_title": {
+    "message": "La acción no se ejecutó",
+    "description": "Runtime interface message actions.failed.title"
+  },
+  "runtime_actions_needs_selection_detail": {
+    "message": "Esta acción trabaja con texto seleccionado. Selecciona texto en la página y vuelve a ejecutarla.",
+    "description": "Runtime interface message actions.needs_selection.detail"
+  },
+  "runtime_actions_needs_selection_title": {
+    "message": "Selecciona texto primero",
+    "description": "Runtime interface message actions.needs_selection.title"
+  },
+  "runtime_actions_no_tab": {
+    "message": "Hermes no encontró una página web en esta ventana para ejecutar la acción.",
+    "description": "Runtime interface message actions.no_tab"
+  },
+  "runtime_actions_strip_label": {
+    "message": "Acciones",
+    "description": "Runtime interface message actions.strip.label"
+  },
   "runtime_addconn_add": {
     "message": "Añadir conexión",
     "description": "Runtime interface message addconn.add"

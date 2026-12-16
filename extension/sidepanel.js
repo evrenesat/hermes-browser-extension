@@ -205,7 +205,19 @@ import {
   normalizeContextMenuRequest,
 } from './lib/context-menu-request.mjs';
 import { mountContextMenuEditor } from './lib/context-menu-editor-client.mjs';
-import { CONTEXT_MENU_REQUEST_CLAIM } from './lib/context-menu-controller.mjs';
+import { CONTEXT_MENU_CONFIG_GET, CONTEXT_MENU_REQUEST_CLAIM } from './lib/context-menu-controller.mjs';
+import {
+  CONTEXT_MENU_CONFIG_STORAGE_KEY,
+  CONTEXT_MENU_REQUEST_TTL_MS,
+  contextMenuUrlDigest,
+  normalizeContextMenuConfig,
+} from './lib/context-menu-config.mjs';
+import {
+  presetActionsFromConfig,
+  presetIndexForDigit,
+  presetIndexForKey,
+  presetRunPlan,
+} from './lib/action-presets.mjs';
 import {
   assertAssistModelSelectionAcknowledged,
   assistChatTurnOverride,
@@ -938,8 +950,7 @@ const els = {
   connectStatus: $('#connectStatus'),
   connectApprovalSlot: $('#connectApprovalSlot'),
   onboardingFlow: $('#onboardingFlow'),
-  firstPromptChips: $('#firstPromptChips'),
-  firstPromptChip: $('#firstPromptChip'),
+  actionPresets: $('#actionPresets'),
   responseStyleChoices: $('#responseStyleChoices'),
   messageLayoutChoices: $('#messageLayoutChoices'),
   sessionMenuButton: $('#sessionMenuButton'),
@@ -18968,26 +18979,224 @@ function revealPanelAfterOnboarding() {
 
 function settlePanelAfterOnboarding() {
   document.body.classList.remove('onboarding-entering');
-  showFirstPrompt();
+  syncActionPresetsVisibility();
   els.input?.focus({ preventScroll: true });
 }
 
-// One suggested prompt after setup. It fills the composer; it never sends.
-function showFirstPrompt() {
-  if (!els.firstPromptChips || messages.length) return;
-  els.firstPromptChips.hidden = false;
+// ---- Actions strip ------------------------------------------------------------
+// The enabled right-click prompt actions, one keyboard stop above the composer.
+// It shows by itself on an empty chat; otherwise Tab from the composer reveals it.
+let actionPresetItems = [];
+let actionPresetsRevealed = false;
+let actionPresetIndex = 0;
+
+async function loadActionPresets() {
+  let config = null;
+  try {
+    const response = await browserApi.runtime.sendMessage({ type: CONTEXT_MENU_CONFIG_GET });
+    if (response?.ok && response.config) config = normalizeContextMenuConfig(response.config);
+  } catch (error) {
+    console.warn('[Hermes Browser] Actions strip could not load the right-click actions:', error);
+  }
+  if (!config) {
+    const stored = await browserApi.storage?.local?.get?.(CONTEXT_MENU_CONFIG_STORAGE_KEY).catch(() => null);
+    if (stored?.[CONTEXT_MENU_CONFIG_STORAGE_KEY]) config = normalizeContextMenuConfig(stored[CONTEXT_MENU_CONFIG_STORAGE_KEY]);
+  }
+  setActionPresetsFromConfig(config);
 }
 
-function hideFirstPrompt() {
-  if (els.firstPromptChips) els.firstPromptChips.hidden = true;
+function setActionPresetsFromConfig(config) {
+  actionPresetItems = config ? presetActionsFromConfig(config) : [];
+  actionPresetIndex = Math.min(actionPresetIndex, Math.max(0, actionPresetItems.length - 1));
+  renderActionPresets();
 }
 
-function useFirstPrompt() {
-  if (!els.input) return;
-  els.input.value = t('onboarding.preview.user');
-  els.input.dispatchEvent(new Event('input', { bubbles: true }));
-  hideFirstPrompt();
-  els.input.focus();
+function actionPresetTitle(preset) {
+  return preset.titleKey ? contextMenuEditorTranslate(preset.titleKey, preset.title) : preset.title;
+}
+
+function renderActionPresets() {
+  const strip = els.actionPresets;
+  if (!strip) return;
+  strip.replaceChildren();
+  actionPresetItems.forEach((preset, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'action-preset';
+    button.dataset.actionId = preset.id;
+    button.tabIndex = index === actionPresetIndex ? 0 : -1;
+    const title = actionPresetTitle(preset);
+    button.textContent = title;
+    button.title = index < 9 ? `${title} (${index + 1})` : title;
+    strip.appendChild(button);
+  });
+  syncActionPresetsVisibility();
+}
+
+function actionPresetsBlocked() {
+  return document.body.classList.contains('startup-active') || document.body.classList.contains('onboarding-active');
+}
+
+function chatIsEmptyForPresets() {
+  return !els.messages?.querySelector('.message-row') && !messages.length && !els.input?.value;
+}
+
+function syncActionPresetsVisibility() {
+  const strip = els.actionPresets;
+  if (!strip) return;
+  const visible = actionPresetItems.length > 0 && !actionPresetsBlocked() && (actionPresetsRevealed || chatIsEmptyForPresets());
+  strip.hidden = !visible;
+  strip.classList.toggle('revealed', actionPresetsRevealed);
+}
+
+function focusActionPreset(index) {
+  const buttons = [...(els.actionPresets?.querySelectorAll('.action-preset') || [])];
+  if (!buttons.length) return;
+  actionPresetIndex = Math.max(0, Math.min(index, buttons.length - 1));
+  buttons.forEach((button, position) => { button.tabIndex = position === actionPresetIndex ? 0 : -1; });
+  buttons[actionPresetIndex].focus();
+  buttons[actionPresetIndex].scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+}
+
+function revealActionPresets() {
+  actionPresetsRevealed = true;
+  syncActionPresetsVisibility();
+  focusActionPreset(actionPresetIndex);
+}
+
+function collapseActionPresets({ focusComposer = true } = {}) {
+  actionPresetsRevealed = false;
+  syncActionPresetsVisibility();
+  if (focusComposer) els.input?.focus();
+}
+
+async function actionPresetTargetTab() {
+  if (contextScope.mode === CONTEXT_SCOPE_MODES.PINNED_TAB && contextScope.pinnedTabId !== null) {
+    const pinned = await browserApi.tabs.get(Number(contextScope.pinnedTabId)).catch(() => null);
+    if (pinned) return pinned;
+  }
+  const [tab] = await browserApi.tabs.query({ active: true, currentWindow: true });
+  return tab || null;
+}
+
+async function selectedTextInTab(tabId) {
+  try {
+    const [result] = await browserApi.scripting.executeScript({
+      target: { tabId },
+      func: () => String(globalThis.getSelection?.() || ''),
+    });
+    return String(result?.result || '');
+  } catch (error) {
+    console.warn('[Hermes Browser] Could not read the page selection for an action:', error?.message || error);
+    return '';
+  }
+}
+
+async function runActionPreset(id) {
+  const preset = actionPresetItems.find((entry) => entry.id === id);
+  const tab = await actionPresetTargetTab();
+  if (!preset || !tab?.id || !tab.url) {
+    setStatus('warn', t('actions.failed.title'), t('actions.no_tab'), { translateDetail: false });
+    return false;
+  }
+  const composerText = els.input?.value || '';
+  const plan = presetRunPlan(preset, { selection: await selectedTextInTab(tab.id), composerText });
+  if (!plan.ok) {
+    setStatus('warn', t('actions.needs_selection.title'), t('actions.needs_selection.detail'), { translateDetail: false });
+    return false;
+  }
+  const now = Date.now();
+  const request = normalizeContextMenuRequest({
+    version: 1,
+    itemId: preset.id,
+    actionType: 'prompt',
+    prompt: plan.prompt,
+    route: 'current',
+    trigger: plan.trigger,
+    selection: plan.selection,
+    pageUrl: tab.url,
+    sourceUrlDigest: await contextMenuUrlDigest(tab.url),
+    tabId: tab.id,
+    windowId: tab.windowId,
+    frameId: 0,
+    createdAt: now,
+    expiresAt: now + CONTEXT_MENU_REQUEST_TTL_MS,
+  }, { now });
+  if (!request) {
+    setStatus('warn', t('actions.failed.title'), t('actions.no_tab'), { translateDetail: false });
+    return false;
+  }
+  if (plan.usedComposerText && els.input) {
+    els.input.value = '';
+    els.input.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  collapseActionPresets();
+  try {
+    await executeContextMenuRequest(request, 'current');
+    return true;
+  } catch (error) {
+    setStatus('warn', t('actions.failed.title'), error?.message || String(error), { translateDetail: false });
+    return false;
+  }
+}
+
+function shouldOpenActionPresetsFromComposer(event) {
+  return event.key === 'Tab'
+    && !event.shiftKey && !event.altKey && !event.metaKey && !event.ctrlKey && !event.isComposing
+    && els.skillMenu.hidden
+    && (!els.quickMoreMenu || els.quickMoreMenu.hidden)
+    && actionPresetItems.length > 0
+    && !actionPresetsBlocked();
+}
+
+function handleActionPresetsKeydown(event) {
+  const button = event.target.closest?.('.action-preset');
+  if (!button) return;
+  const count = actionPresetItems.length;
+  const moved = presetIndexForKey(event.key, actionPresetIndex, count);
+  if (moved !== null) {
+    event.preventDefault();
+    focusActionPreset(moved);
+    return;
+  }
+  const digit = presetIndexForDigit(event.key, count);
+  if (digit !== null) {
+    event.preventDefault();
+    void runActionPreset(actionPresetItems[digit].id);
+    return;
+  }
+  if (event.key === 'Escape' || (event.key === 'Tab' && event.shiftKey)) {
+    event.preventDefault();
+    collapseActionPresets();
+  }
+}
+
+function bindActionPresets() {
+  const strip = els.actionPresets;
+  if (!strip) return;
+  strip.addEventListener('click', (event) => {
+    const button = event.target.closest?.('.action-preset');
+    if (!button) return;
+    actionPresetIndex = [...strip.querySelectorAll('.action-preset')].indexOf(button);
+    void runActionPreset(button.dataset.actionId);
+  });
+  strip.addEventListener('keydown', handleActionPresetsKeydown);
+  strip.addEventListener('focusout', (event) => {
+    const next = event.relatedTarget;
+    if (actionPresetsRevealed && next !== els.input && !strip.contains(next)) collapseActionPresets({ focusComposer: false });
+  });
+  if (els.messages && typeof MutationObserver === 'function') {
+    new MutationObserver(syncActionPresetsVisibility).observe(els.messages, { childList: true });
+    new MutationObserver(syncActionPresetsVisibility).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
+  els.input?.addEventListener('input', syncActionPresetsVisibility);
+  browserApi.storage?.onChanged?.addListener?.((changes, areaName) => {
+    if (areaName && areaName !== 'local') return;
+    const next = changes?.[CONTEXT_MENU_CONFIG_STORAGE_KEY]?.newValue;
+    if (next) setActionPresetsFromConfig(normalizeContextMenuConfig(next));
+  });
+  subscribeLocale(() => renderActionPresets());
+  void loadActionPresets();
 }
 
 // Visual option cards, the same ones setup shows. They rebuild only when the
@@ -31388,27 +31597,8 @@ function bindEvents() {
   els.responseStyleChoices?.addEventListener('keydown', (event) => handleRadioCardKeydown(event, els.responseStyleChoices));
   els.messageLayoutChoices?.addEventListener('keydown', (event) => handleRadioCardKeydown(event, els.messageLayoutChoices));
   els.messages?.addEventListener('click', handleAdaptiveUiClick);
-  els.firstPromptChip?.addEventListener('click', useFirstPrompt);
-  els.firstPromptChips?.addEventListener('click', (event) => {
-    const prompt = event.target.closest?.('[data-prompt]')?.dataset.prompt;
-    if (!prompt || !els.input) return;
-    els.input.value = prompt;
-    els.input.dispatchEvent(new Event('input', { bubbles: true }));
-    hideFirstPrompt();
-    els.input.focus();
-  });
-  if (els.messages && els.firstPromptChips && typeof MutationObserver === 'function') {
-    const syncEmptyChips = () => {
-      const empty = !els.messages.querySelector('.message-row') && !messages.length;
-      const blocked = document.body.classList.contains('startup-active') || document.body.classList.contains('onboarding-active');
-      els.firstPromptChips.hidden = !empty || blocked || Boolean(els.input?.value);
-    };
-    new MutationObserver(syncEmptyChips).observe(els.messages, { childList: true });
-    new MutationObserver(syncEmptyChips).observe(document.body, { attributes: true, attributeFilter: ['class'] });
-    els.input?.addEventListener('input', syncEmptyChips);
-    syncEmptyChips();
-  }
-  els.composer?.addEventListener('submit', hideFirstPrompt, { capture: true });
+  bindActionPresets();
+  els.composer?.addEventListener('submit', () => collapseActionPresets({ focusComposer: false }), { capture: true });
   bindConnectDialog();
   els.browserControlScopeInput?.addEventListener('change', () => {
     if (settings.browserControlEnabled === true) {
@@ -31689,6 +31879,11 @@ function bindEvents() {
         replaceActiveSkillToken(first.dataset.command);
         return;
       }
+    }
+    if (shouldOpenActionPresetsFromComposer(event)) {
+      event.preventDefault();
+      revealActionPresets();
+      return;
     }
     if (event.key === 'Escape' && !event.isComposing) {
       if (els.quickMoreMenu && !els.quickMoreMenu.hidden) {

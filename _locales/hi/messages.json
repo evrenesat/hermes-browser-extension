@@ -139,6 +139,30 @@
     "message": "साइन-इन जाँचने के लिए इस गेटवे तक नहीं पहुँचा जा सका।",
     "description": "Runtime interface message account.unavailable.unreachable"
   },
+  "runtime_actions_default_summarize_page": {
+    "message": "इस पेज का सारांश दें",
+    "description": "Runtime interface message actions.default.summarize_page"
+  },
+  "runtime_actions_failed_title": {
+    "message": "क्रिया नहीं चली",
+    "description": "Runtime interface message actions.failed.title"
+  },
+  "runtime_actions_needs_selection_detail": {
+    "message": "यह क्रिया चुने गए टेक्स्ट पर काम करती है। पेज पर टेक्स्ट चुनें, फिर दोबारा चलाएँ।",
+    "description": "Runtime interface message actions.needs_selection.detail"
+  },
+  "runtime_actions_needs_selection_title": {
+    "message": "पहले टेक्स्ट चुनें",
+    "description": "Runtime interface message actions.needs_selection.title"
+  },
+  "runtime_actions_no_tab": {
+    "message": "Hermes को इस विंडो में क्रिया चलाने के लिए कोई वेब पेज नहीं मिला।",
+    "description": "Runtime interface message actions.no_tab"
+  },
+  "runtime_actions_strip_label": {
+    "message": "क्रियाएँ",
+    "description": "Runtime interface message actions.strip.label"
+  },
   "runtime_addconn_add": {
     "message": "कनेक्शन जोड़ें",
     "description": "Runtime interface message addconn.add"

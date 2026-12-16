@@ -2309,4 +2309,10 @@ export default Object.freeze({
   "browser_limits.menus_sidebar_shortcut.label": "Chat-Tastenkürzel: Ctrl+Shift+H",
   "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (Command+Shift+H unter macOS) öffnet die Seitenleiste und setzt den Cursor ins Chatfeld, aber Firefox behält den Tastaturfokus auf der Seite oder der Adressleiste. Eine offene Seitenleiste wird nie geschlossen.",
   "browser_limits.menus_sidebar_shortcut.instead": "Klicke einmal ins Chatfeld oder frage mit Alt+Shift+H per Sprache.",
+  "actions.strip.label": "Aktionen",
+  "actions.default.summarize_page": "Diese Seite zusammenfassen",
+  "actions.needs_selection.title": "Zuerst Text markieren",
+  "actions.needs_selection.detail": "Diese Aktion arbeitet mit markiertem Text. Markiere Text auf der Seite und starte sie dann erneut.",
+  "actions.failed.title": "Aktion wurde nicht ausgeführt",
+  "actions.no_tab": "Hermes hat in diesem Fenster keine Webseite gefunden, auf der die Aktion laufen kann.",
 });

@@ -446,11 +446,7 @@
         </div>
         <!-- A bot that could not reply in a group turn, with Retry. Who is answering shows under the thread (#groupWorkingLine). -->
         <div id="groupPresence" class="group-presence" data-i18n-runtime role="list" hidden></div>
-        <div id="firstPromptChips" class="first-prompt-chips" role="group" aria-label="Try a first prompt" data-i18n-aria-label="onboarding.first_prompt" hidden>
-          <button id="firstPromptChip" class="first-prompt-chip" type="button" data-i18n="onboarding.preview.user">Summarise this page</button>
-          <button class="first-prompt-chip" type="button" data-prompt="Explain the text I have selected on this page." data-i18n="ui.explain.selection">Explain selection</button>
-          <button class="first-prompt-chip" type="button" data-prompt="List the key points of this page as short bullets." data-i18n="ui.key.points">Key points</button>
-        </div>
+        <div id="actionPresets" class="action-presets" role="toolbar" aria-label="Actions" data-i18n-aria-label="actions.strip.label" hidden></div>
         <form id="composer" class="composer">
           <button id="statusStackToggle" class="status-stack-toggle" type="button" aria-expanded="true" aria-controls="composerStatusStack" title="Show or hide status" aria-label="Show or hide status" data-i18n-title="ui.show.or.hide.status" data-i18n-aria-label="ui.show.or.hide.status"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="chevron-down"><path d="m6 9 6 6 6-6"/></svg></button>
           <div class="composer-header" id="composerStatusStack">

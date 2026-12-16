@@ -2309,4 +2309,10 @@ export default Object.freeze({
   "browser_limits.menus_sidebar_shortcut.label": "聊天快捷鍵：Ctrl+Shift+H",
   "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H（macOS 上為 Command+Shift+H）會開啟側邊欄並把游標放進聊天框，但 Firefox 會把鍵盤焦點留在頁面或網址列。它不會關閉已開啟的側邊欄。",
   "browser_limits.menus_sidebar_shortcut.instead": "點擊一次聊天框，或用 Alt+Shift+H 語音提問。",
+  "actions.strip.label": "動作",
+  "actions.default.summarize_page": "摘要此頁面",
+  "actions.needs_selection.title": "請先選取文字",
+  "actions.needs_selection.detail": "此動作針對選取的文字。請在頁面上選取文字後再執行。",
+  "actions.failed.title": "動作未執行",
+  "actions.no_tab": "Hermes 在此視窗中找不到可執行該動作的網頁。",
 });

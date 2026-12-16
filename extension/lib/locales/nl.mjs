@@ -2309,4 +2309,10 @@ export default Object.freeze({
   "browser_limits.menus_sidebar_shortcut.label": "Chatsneltoets: Ctrl+Shift+H",
   "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (Command+Shift+H op macOS) opent de zijbalk en zet de cursor in het chatvak, maar Firefox houdt de toetsenbordfocus op de pagina of adresbalk. Een open zijbalk wordt nooit gesloten.",
   "browser_limits.menus_sidebar_shortcut.instead": "Klik één keer in het chatvak, of gebruik Alt+Shift+H om met je stem te vragen.",
+  "actions.strip.label": "Acties",
+  "actions.default.summarize_page": "Deze pagina samenvatten",
+  "actions.needs_selection.title": "Selecteer eerst tekst",
+  "actions.needs_selection.detail": "Deze actie werkt met geselecteerde tekst. Selecteer tekst op de pagina en voer haar opnieuw uit.",
+  "actions.failed.title": "Actie is niet uitgevoerd",
+  "actions.no_tab": "Hermes vond in dit venster geen webpagina om de actie op uit te voeren.",
 });

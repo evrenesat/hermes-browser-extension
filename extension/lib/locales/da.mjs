@@ -2309,4 +2309,10 @@ export default Object.freeze({
   "browser_limits.menus_sidebar_shortcut.label": "Genvej til chat: Ctrl+Shift+H",
   "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (Command+Shift+H på macOS) åbner sidebjælken og sætter markøren i chatfeltet, men Firefox beholder tastaturfokus på siden eller adresselinjen. Den lukker aldrig en åben sidebjælke.",
   "browser_limits.menus_sidebar_shortcut.instead": "Klik én gang i chatfeltet, eller brug Alt+Shift+H til at spørge med stemmen.",
+  "actions.strip.label": "Handlinger",
+  "actions.default.summarize_page": "Opsummer denne side",
+  "actions.needs_selection.title": "Markér tekst først",
+  "actions.needs_selection.detail": "Denne handling bruger markeret tekst. Markér tekst på siden, og kør den igen.",
+  "actions.failed.title": "Handlingen kørte ikke",
+  "actions.no_tab": "Hermes kunne ikke finde en webside i dette vindue at køre handlingen på.",
 });

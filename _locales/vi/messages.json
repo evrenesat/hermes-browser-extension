@@ -139,6 +139,30 @@
     "message": "Không kết nối được tới cổng này để kiểm tra đăng nhập.",
     "description": "Runtime interface message account.unavailable.unreachable"
   },
+  "runtime_actions_default_summarize_page": {
+    "message": "Tóm tắt trang này",
+    "description": "Runtime interface message actions.default.summarize_page"
+  },
+  "runtime_actions_failed_title": {
+    "message": "Thao tác không chạy",
+    "description": "Runtime interface message actions.failed.title"
+  },
+  "runtime_actions_needs_selection_detail": {
+    "message": "Thao tác này dùng văn bản đã chọn. Hãy chọn văn bản trên trang rồi chạy lại.",
+    "description": "Runtime interface message actions.needs_selection.detail"
+  },
+  "runtime_actions_needs_selection_title": {
+    "message": "Hãy chọn văn bản trước",
+    "description": "Runtime interface message actions.needs_selection.title"
+  },
+  "runtime_actions_no_tab": {
+    "message": "Hermes không tìm thấy trang web nào trong cửa sổ này để chạy thao tác.",
+    "description": "Runtime interface message actions.no_tab"
+  },
+  "runtime_actions_strip_label": {
+    "message": "Thao tác",
+    "description": "Runtime interface message actions.strip.label"
+  },
   "runtime_addconn_add": {
     "message": "Thêm kết nối",
     "description": "Runtime interface message addconn.add"

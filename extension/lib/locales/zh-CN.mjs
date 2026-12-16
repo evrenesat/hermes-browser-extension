@@ -2308,4 +2308,10 @@ export default Object.freeze({
   "browser_limits.menus_sidebar_shortcut.label": "聊天快捷键：Ctrl+Shift+H",
   "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H（macOS 上为 Command+Shift+H）会打开侧边栏并把光标放进聊天框，但 Firefox 会把键盘焦点留在页面或地址栏。它不会关闭已打开的侧边栏。",
   "browser_limits.menus_sidebar_shortcut.instead": "点击一次聊天框，或用 Alt+Shift+H 语音提问。",
+  "actions.strip.label": "操作",
+  "actions.default.summarize_page": "总结此页面",
+  "actions.needs_selection.title": "请先选择文字",
+  "actions.needs_selection.detail": "此操作针对选中的文字。请在页面上选择文字后再运行。",
+  "actions.failed.title": "操作未运行",
+  "actions.no_tab": "Hermes 在此窗口中找不到可运行该操作的网页。",
 });

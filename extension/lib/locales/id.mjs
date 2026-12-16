@@ -2309,4 +2309,10 @@ export default Object.freeze({
   "browser_limits.menus_sidebar_shortcut.label": "Pintasan obrolan: Ctrl+Shift+H",
   "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (Command+Shift+H di macOS) membuka bilah sisi dan menaruh kursor di kotak obrolan, tetapi Firefox tetap menaruh fokus keyboard di halaman atau bilah alamat. Pintasan ini tidak pernah menutup bilah sisi yang terbuka.",
   "browser_limits.menus_sidebar_shortcut.instead": "Klik kotak obrolan sekali, atau gunakan Alt+Shift+H untuk bertanya dengan suara.",
+  "actions.strip.label": "Tindakan",
+  "actions.default.summarize_page": "Ringkas halaman ini",
+  "actions.needs_selection.title": "Pilih teks dulu",
+  "actions.needs_selection.detail": "Tindakan ini bekerja pada teks yang dipilih. Pilih teks di halaman, lalu jalankan lagi.",
+  "actions.failed.title": "Tindakan tidak berjalan",
+  "actions.no_tab": "Hermes tidak menemukan halaman web di jendela ini untuk menjalankan tindakan.",
 });

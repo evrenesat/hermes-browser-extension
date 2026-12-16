@@ -2309,4 +2309,10 @@ export default Object.freeze({
   "browser_limits.menus_sidebar_shortcut.label": "चैट शॉर्टकट: Ctrl+Shift+H",
   "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (macOS पर Command+Shift+H) साइडबार खोलता है और कर्सर चैट बॉक्स में रखता है, लेकिन Firefox कीबोर्ड फ़ोकस पेज या एड्रेस बार पर ही रखता है। यह खुला साइडबार कभी बंद नहीं करता।",
   "browser_limits.menus_sidebar_shortcut.instead": "चैट बॉक्स पर एक बार क्लिक करें, या आवाज़ से पूछने के लिए Alt+Shift+H इस्तेमाल करें।",
+  "actions.strip.label": "क्रियाएँ",
+  "actions.default.summarize_page": "इस पेज का सारांश दें",
+  "actions.needs_selection.title": "पहले टेक्स्ट चुनें",
+  "actions.needs_selection.detail": "यह क्रिया चुने गए टेक्स्ट पर काम करती है। पेज पर टेक्स्ट चुनें, फिर दोबारा चलाएँ।",
+  "actions.failed.title": "क्रिया नहीं चली",
+  "actions.no_tab": "Hermes को इस विंडो में क्रिया चलाने के लिए कोई वेब पेज नहीं मिला।",
 });

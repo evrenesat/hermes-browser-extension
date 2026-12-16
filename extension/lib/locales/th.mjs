@@ -2309,4 +2309,10 @@ export default Object.freeze({
   "browser_limits.menus_sidebar_shortcut.label": "ปุ่มลัดแชท: Ctrl+Shift+H",
   "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (Command+Shift+H บน macOS) เปิดแถบด้านข้างและวางเคอร์เซอร์ในช่องแชท แต่ Firefox ยังคงโฟกัสคีย์บอร์ดไว้ที่หน้าเว็บหรือแถบที่อยู่ และจะไม่ปิดแถบด้านข้างที่เปิดอยู่",
   "browser_limits.menus_sidebar_shortcut.instead": "คลิกช่องแชทหนึ่งครั้ง หรือใช้ Alt+Shift+H เพื่อถามด้วยเสียง",
+  "actions.strip.label": "การทำงาน",
+  "actions.default.summarize_page": "สรุปหน้านี้",
+  "actions.needs_selection.title": "เลือกข้อความก่อน",
+  "actions.needs_selection.detail": "การทำงานนี้ใช้กับข้อความที่เลือก เลือกข้อความในหน้าแล้วเรียกใช้อีกครั้ง",
+  "actions.failed.title": "การทำงานไม่สำเร็จ",
+  "actions.no_tab": "Hermes ไม่พบหน้าเว็บในหน้าต่างนี้ที่จะเรียกใช้การทำงาน",
 });

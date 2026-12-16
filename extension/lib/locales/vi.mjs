@@ -2309,4 +2309,10 @@ export default Object.freeze({
   "browser_limits.menus_sidebar_shortcut.label": "Phím tắt chat: Ctrl+Shift+H",
   "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (Command+Shift+H trên macOS) mở thanh bên và đặt con trỏ vào ô chat, nhưng Firefox vẫn giữ tiêu điểm bàn phím ở trang hoặc thanh địa chỉ. Phím tắt không bao giờ đóng thanh bên đang mở.",
   "browser_limits.menus_sidebar_shortcut.instead": "Nhấn vào ô chat một lần, hoặc dùng Alt+Shift+H để hỏi bằng giọng nói.",
+  "actions.strip.label": "Thao tác",
+  "actions.default.summarize_page": "Tóm tắt trang này",
+  "actions.needs_selection.title": "Hãy chọn văn bản trước",
+  "actions.needs_selection.detail": "Thao tác này dùng văn bản đã chọn. Hãy chọn văn bản trên trang rồi chạy lại.",
+  "actions.failed.title": "Thao tác không chạy",
+  "actions.no_tab": "Hermes không tìm thấy trang web nào trong cửa sổ này để chạy thao tác.",
 });

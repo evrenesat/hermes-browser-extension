@@ -2309,4 +2309,10 @@ export default Object.freeze({
   "browser_limits.menus_sidebar_shortcut.label": "اختصار الدردشة: Ctrl+Shift+H",
   "browser_limits.menus_sidebar_shortcut.reason": "يفتح Ctrl+Shift+H (أو Command+Shift+H على macOS) الشريط الجانبي ويضع المؤشر في مربع الدردشة، لكن Firefox يبقي تركيز لوحة المفاتيح على الصفحة أو شريط العنوان. لا يغلق شريطًا جانبيًا مفتوحًا أبدًا.",
   "browser_limits.menus_sidebar_shortcut.instead": "انقر مرة على مربع الدردشة، أو استخدم Alt+Shift+H للسؤال بالصوت.",
+  "actions.strip.label": "الإجراءات",
+  "actions.default.summarize_page": "لخّص هذه الصفحة",
+  "actions.needs_selection.title": "حدّد نصًا أولًا",
+  "actions.needs_selection.detail": "يعمل هذا الإجراء على النص المحدد. حدّد نصًا في الصفحة ثم شغّله مرة أخرى.",
+  "actions.failed.title": "لم يُنفَّذ الإجراء",
+  "actions.no_tab": "لم يجد Hermes صفحة ويب في هذه النافذة لتشغيل الإجراء عليها.",
 });

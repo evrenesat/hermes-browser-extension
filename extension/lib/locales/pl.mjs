@@ -2309,4 +2309,10 @@ export default Object.freeze({
   "browser_limits.menus_sidebar_shortcut.label": "Skrót czatu: Ctrl+Shift+H",
   "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (Command+Shift+H w macOS) otwiera pasek boczny i ustawia kursor w polu czatu, ale Firefox zostawia fokus klawiatury na stronie lub pasku adresu. Nigdy nie zamyka otwartego paska.",
   "browser_limits.menus_sidebar_shortcut.instead": "Kliknij raz w pole czatu albo zapytaj głosowo skrótem Alt+Shift+H.",
+  "actions.strip.label": "Akcje",
+  "actions.default.summarize_page": "Podsumuj tę stronę",
+  "actions.needs_selection.title": "Najpierw zaznacz tekst",
+  "actions.needs_selection.detail": "Ta akcja działa na zaznaczonym tekście. Zaznacz tekst na stronie i uruchom ją ponownie.",
+  "actions.failed.title": "Akcja nie została uruchomiona",
+  "actions.no_tab": "Hermes nie znalazł w tym oknie strony, na której można uruchomić akcję.",
 });

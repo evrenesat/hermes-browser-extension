@@ -139,6 +139,30 @@
     "message": "تعذّر الوصول إلى هذه البوابة للتحقق من تسجيل الدخول.",
     "description": "Runtime interface message account.unavailable.unreachable"
   },
+  "runtime_actions_default_summarize_page": {
+    "message": "لخّص هذه الصفحة",
+    "description": "Runtime interface message actions.default.summarize_page"
+  },
+  "runtime_actions_failed_title": {
+    "message": "لم يُنفَّذ الإجراء",
+    "description": "Runtime interface message actions.failed.title"
+  },
+  "runtime_actions_needs_selection_detail": {
+    "message": "يعمل هذا الإجراء على النص المحدد. حدّد نصًا في الصفحة ثم شغّله مرة أخرى.",
+    "description": "Runtime interface message actions.needs_selection.detail"
+  },
+  "runtime_actions_needs_selection_title": {
+    "message": "حدّد نصًا أولًا",
+    "description": "Runtime interface message actions.needs_selection.title"
+  },
+  "runtime_actions_no_tab": {
+    "message": "لم يجد Hermes صفحة ويب في هذه النافذة لتشغيل الإجراء عليها.",
+    "description": "Runtime interface message actions.no_tab"
+  },
+  "runtime_actions_strip_label": {
+    "message": "الإجراءات",
+    "description": "Runtime interface message actions.strip.label"
+  },
   "runtime_addconn_add": {
     "message": "أضف الاتصال",
     "description": "Runtime interface message addconn.add"

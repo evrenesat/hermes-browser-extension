@@ -139,6 +139,30 @@
     "message": "Impossible de joindre cette passerelle pour vérifier la connexion.",
     "description": "Runtime interface message account.unavailable.unreachable"
   },
+  "runtime_actions_default_summarize_page": {
+    "message": "Résumer cette page",
+    "description": "Runtime interface message actions.default.summarize_page"
+  },
+  "runtime_actions_failed_title": {
+    "message": "L’action ne s’est pas lancée",
+    "description": "Runtime interface message actions.failed.title"
+  },
+  "runtime_actions_needs_selection_detail": {
+    "message": "Cette action agit sur le texte sélectionné. Sélectionnez du texte sur la page, puis relancez-la.",
+    "description": "Runtime interface message actions.needs_selection.detail"
+  },
+  "runtime_actions_needs_selection_title": {
+    "message": "Sélectionnez d’abord du texte",
+    "description": "Runtime interface message actions.needs_selection.title"
+  },
+  "runtime_actions_no_tab": {
+    "message": "Hermes n’a trouvé aucune page web dans cette fenêtre pour lancer l’action.",
+    "description": "Runtime interface message actions.no_tab"
+  },
+  "runtime_actions_strip_label": {
+    "message": "Actions",
+    "description": "Runtime interface message actions.strip.label"
+  },
   "runtime_addconn_add": {
     "message": "Ajouter la connexion",
     "description": "Runtime interface message addconn.add"

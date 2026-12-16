@@ -2309,4 +2309,10 @@ export default Object.freeze({
   "browser_limits.menus_sidebar_shortcut.label": "Сочетание клавиш для чата: Ctrl+Shift+H",
   "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (Command+Shift+H в macOS) открывает боковую панель и ставит курсор в поле чата, но Firefox оставляет фокус клавиатуры на странице или в адресной строке. Открытую панель сочетание не закрывает.",
   "browser_limits.menus_sidebar_shortcut.instead": "Щёлкните один раз в поле чата или спросите голосом через Alt+Shift+H.",
+  "actions.strip.label": "Действия",
+  "actions.default.summarize_page": "Кратко изложить страницу",
+  "actions.needs_selection.title": "Сначала выделите текст",
+  "actions.needs_selection.detail": "Это действие работает с выделенным текстом. Выделите текст на странице и запустите снова.",
+  "actions.failed.title": "Действие не выполнено",
+  "actions.no_tab": "Hermes не нашёл в этом окне веб-страницу для выполнения действия.",
 });

@@ -2309,4 +2309,10 @@ export default Object.freeze({
   "browser_limits.menus_sidebar_shortcut.label": "チャットのショートカット: Ctrl+Shift+H",
   "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H（macOS では Command+Shift+H）でサイドバーを開きカーソルをチャット欄に置きますが、Firefox はキーボードのフォーカスをページまたはアドレスバーに残します。開いているサイドバーは閉じません。",
   "browser_limits.menus_sidebar_shortcut.instead": "チャット欄を一度クリックするか、Alt+Shift+H で音声で質問してください。",
+  "actions.strip.label": "アクション",
+  "actions.default.summarize_page": "このページを要約",
+  "actions.needs_selection.title": "先にテキストを選択してください",
+  "actions.needs_selection.detail": "このアクションは選択したテキストに対して動作します。ページのテキストを選択してからもう一度実行してください。",
+  "actions.failed.title": "アクションを実行できませんでした",
+  "actions.no_tab": "Hermes はこのウィンドウでアクションを実行できるウェブページを見つけられませんでした。",
 });

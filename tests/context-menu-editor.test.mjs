@@ -27,8 +27,8 @@ function harness({
 test('shared editor renders aligned Hermes switches, icon controls, and context cards', () => {
   const { document } = harness();
   const cards = document.querySelectorAll('.context-menu-editor-card');
-  assert.equal(cards.length, 6);
-  assert.equal(document.querySelectorAll('.context-menu-editor-card-toggle').length, 6);
+  assert.equal(cards.length, 7);
+  assert.equal(document.querySelectorAll('.context-menu-editor-card-toggle').length, 7);
   assert.equal(document.querySelectorAll('.context-menu-editor-card-body:not([hidden])').length, 1);
   assert.equal(cards[1].querySelector('.context-menu-editor-controls').hidden, true);
   const first = cards[0];

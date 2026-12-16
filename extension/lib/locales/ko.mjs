@@ -2309,4 +2309,10 @@ export default Object.freeze({
   "browser_limits.menus_sidebar_shortcut.label": "채팅 단축키: Ctrl+Shift+H",
   "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H(macOS에서는 Command+Shift+H)는 사이드바를 열고 커서를 채팅 입력란에 두지만, Firefox는 키보드 포커스를 페이지나 주소 표시줄에 그대로 둡니다. 열린 사이드바를 닫지 않습니다.",
   "browser_limits.menus_sidebar_shortcut.instead": "채팅 입력란을 한 번 클릭하거나 Alt+Shift+H로 음성 질문하세요.",
+  "actions.strip.label": "작업",
+  "actions.default.summarize_page": "이 페이지 요약",
+  "actions.needs_selection.title": "먼저 텍스트를 선택하세요",
+  "actions.needs_selection.detail": "이 작업은 선택한 텍스트에 적용됩니다. 페이지에서 텍스트를 선택한 뒤 다시 실행하세요.",
+  "actions.failed.title": "작업이 실행되지 않았습니다",
+  "actions.no_tab": "Hermes가 이 창에서 작업을 실행할 웹 페이지를 찾지 못했습니다.",
 });

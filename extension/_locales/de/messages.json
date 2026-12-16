@@ -139,6 +139,30 @@
     "message": "Dieses Gateway war nicht erreichbar, um nach einer Anmeldung zu suchen.",
     "description": "Runtime interface message account.unavailable.unreachable"
   },
+  "runtime_actions_default_summarize_page": {
+    "message": "Diese Seite zusammenfassen",
+    "description": "Runtime interface message actions.default.summarize_page"
+  },
+  "runtime_actions_failed_title": {
+    "message": "Aktion wurde nicht ausgeführt",
+    "description": "Runtime interface message actions.failed.title"
+  },
+  "runtime_actions_needs_selection_detail": {
+    "message": "Diese Aktion arbeitet mit markiertem Text. Markiere Text auf der Seite und starte sie dann erneut.",
+    "description": "Runtime interface message actions.needs_selection.detail"
+  },
+  "runtime_actions_needs_selection_title": {
+    "message": "Zuerst Text markieren",
+    "description": "Runtime interface message actions.needs_selection.title"
+  },
+  "runtime_actions_no_tab": {
+    "message": "Hermes hat in diesem Fenster keine Webseite gefunden, auf der die Aktion laufen kann.",
+    "description": "Runtime interface message actions.no_tab"
+  },
+  "runtime_actions_strip_label": {
+    "message": "Aktionen",
+    "description": "Runtime interface message actions.strip.label"
+  },
   "runtime_addconn_add": {
     "message": "Verbindung hinzufügen",
     "description": "Runtime interface message addconn.add"

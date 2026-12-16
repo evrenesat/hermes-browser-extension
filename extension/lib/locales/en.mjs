@@ -2309,4 +2309,10 @@ export default Object.freeze({
   "browser_limits.menus_sidebar_shortcut.label": "Chat shortcut: Ctrl+Shift+H",
   "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (Command+Shift+H on macOS) opens the sidebar and puts the cursor in the chat box, but Firefox keeps keyboard focus on the page or address bar. It never closes an open sidebar.",
   "browser_limits.menus_sidebar_shortcut.instead": "Click the chat box once, or use Alt+Shift+H to ask by voice.",
+  "actions.strip.label": "Actions",
+  "actions.default.summarize_page": "Summarize this page",
+  "actions.needs_selection.title": "Select text first",
+  "actions.needs_selection.detail": "This action works on selected text. Select some text on the page, then run it again.",
+  "actions.failed.title": "Action did not run",
+  "actions.no_tab": "Hermes could not find a web page in this window to run the action on.",
 });

@@ -2309,4 +2309,10 @@ export default Object.freeze({
   "browser_limits.menus_sidebar_shortcut.label": "Atajo de chat: Ctrl+Shift+H",
   "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (Command+Shift+H en macOS) abre la barra lateral y pone el cursor en el cuadro de chat, pero Firefox mantiene el foco del teclado en la página o la barra de direcciones. Nunca cierra una barra lateral abierta.",
   "browser_limits.menus_sidebar_shortcut.instead": "Haz clic una vez en el cuadro de chat o usa Alt+Shift+H para preguntar por voz.",
+  "actions.strip.label": "Acciones",
+  "actions.default.summarize_page": "Resumir esta página",
+  "actions.needs_selection.title": "Selecciona texto primero",
+  "actions.needs_selection.detail": "Esta acción trabaja con texto seleccionado. Selecciona texto en la página y vuelve a ejecutarla.",
+  "actions.failed.title": "La acción no se ejecutó",
+  "actions.no_tab": "Hermes no encontró una página web en esta ventana para ejecutar la acción.",
 });
