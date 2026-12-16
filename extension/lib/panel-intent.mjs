@@ -17,6 +17,10 @@ export const PANEL_INTENTS = Object.freeze({
   // From the Firefox quick-ask popup: { text, presetId }.
   quickAsk: 'quick-ask',
 });
+// The quick-ask popup holds this runtime port open while it is showing, so
+// a second Ctrl+Shift+H can close it (and the sidebar) instead of reopening it.
+export const QUICK_ASK_PORT_NAME = 'hermes-quick-ask';
+export const QUICK_ASK_CLOSE_MESSAGE = 'close';
 // Longest question the quick-ask popup hands over.
 export const PANEL_INTENT_MAX_TEXT = 8000;
 

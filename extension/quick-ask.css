@@ -1,6 +1,9 @@
 /* Quick ask: the Firefox toolbar popup Ctrl+Shift+H opens, because Firefox
    never gives an extension sidebar keyboard focus. */
+/* Fixed width: Firefox sizes the popup from its content, and a percentage
+   or viewport width lets it collapse during a resize. */
 html, body.quick-ask-page {
+  min-inline-size: 380px;
   margin: 0;
   background: var(--calm-bg);
   color: var(--calm-text);
@@ -9,7 +12,6 @@ html, body.quick-ask-page {
 .quick-ask {
   box-sizing: border-box;
   inline-size: 380px;
-  max-inline-size: 100vw;
   display: grid;
   gap: 8px;
   padding: 12px;

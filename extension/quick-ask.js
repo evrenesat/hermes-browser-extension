@@ -15,6 +15,8 @@ import {
   PANEL_INTENT_STORAGE_KEY,
   makePanelIntent,
   panelIntentStorageArea,
+  QUICK_ASK_CLOSE_MESSAGE,
+  QUICK_ASK_PORT_NAME,
 } from './lib/panel-intent.mjs';
 
 const browserApi = getBrowserApi();
@@ -142,6 +144,15 @@ async function loadPresets() {
     console.warn('[Hermes Browser] Quick ask could not load the actions:', error);
   }
   renderPresets();
+}
+
+try {
+  const port = browserApi.runtime.connect({ name: QUICK_ASK_PORT_NAME });
+  port.onMessage.addListener((message) => {
+    if (message?.type === QUICK_ASK_CLOSE_MESSAGE) window.close();
+  });
+} catch (error) {
+  console.warn('[Hermes Browser] Quick ask could not register with the background:', error);
 }
 
 input.addEventListener('keydown', handleInputKeydown);

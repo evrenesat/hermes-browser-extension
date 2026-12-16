@@ -87,3 +87,14 @@ test('on Firefox the chat shortcut opens the quick-ask popup and clears it again
   assert.match(page, /browserApi\?\.sidebarAction\?\.open\?\.\(\)/);
   assert.match(page, /deliver\(\{ text: input\.value, presetId: presets\[digit\]\.id \}\)/);
 });
+
+test('a second chat shortcut while the quick-ask popup shows closes it and the sidebar', () => {
+  const source = read('extension/background.js');
+  const handler = source.slice(source.indexOf('function handlePanelCommand('), source.indexOf('browserApi.commands?.onCommand'));
+  assert.ok(handler.indexOf('closeQuickAskAndSidebar()') < handler.indexOf('openQuickAskPopup()'), 'close is checked before reopening');
+  const close = source.slice(source.indexOf('function closeQuickAskAndSidebar()'), source.indexOf('function openQuickAskPopup()'));
+  assert.match(close, /browserApi\.sidebarAction\?\.close\?\.\(\)/);
+  assert.match(close, /port\.postMessage\(\{ type: QUICK_ASK_CLOSE_MESSAGE \}\)/);
+  assert.match(read('extension/quick-ask.js'), /runtime\.connect\(\{ name: QUICK_ASK_PORT_NAME \}\)/);
+  assert.doesNotMatch(read('extension/quick-ask.css'), /100vw/, 'a viewport width lets Firefox collapse the popup');
+});

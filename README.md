@@ -140,7 +140,7 @@ Do not sideload the GitHub source zip/tar.gz. Those are source archives, not a F
 | Keys | What it does |
 |---|---|
 | `Alt+H` | Toolbar button: opens the panel (toggles the Firefox sidebar). |
-| `Ctrl+Shift+H` (`Cmd+Shift+H` on macOS) | Chromium: opens the side panel with the cursor in the chat box. Firefox: opens a small quick-ask popup with the cursor in it (Firefox never gives an extension sidebar keyboard focus). Enter sends to the sidebar chat; Tab reaches the actions, and an action uses what you typed as extra instructions. |
+| `Ctrl+Shift+H` (`Cmd+Shift+H` on macOS) | Chromium: opens the side panel with the cursor in the chat box. Firefox: opens a small quick-ask popup with the cursor in it (Firefox never gives an extension sidebar keyboard focus); pressing it again while the popup shows closes the popup and the sidebar. Enter sends to the sidebar chat; Tab reaches the actions, and an action uses what you typed as extra instructions. |
 | `Alt+Shift+H` | Opens the panel and listens. Ask about the page; a pause sends it, a second press sends at once, `Esc` cancels. |
 | `Tab` in the chat box | Moves to the Actions strip (your right-click prompt actions). Arrows or `1`-`9` pick, `Enter` runs, `Esc` goes back. |
 
