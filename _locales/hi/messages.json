@@ -9095,6 +9095,26 @@
     "message": "इस मशीन पर रिपॉज़िटरी का स्थानीय चेकआउट नहीं है?",
     "description": "Runtime interface message update.no_local_checkout"
   },
+  "runtime_voice_ask_cancelled_title": {
+    "message": "आवाज़ वाला सवाल रद्द किया गया",
+    "description": "Runtime interface message voice.ask.cancelled.title"
+  },
+  "runtime_voice_ask_listening_detail": {
+    "message": "इस पेज के बारे में पूछें। रुकने पर भेजा जाएगा; Esc रद्द करता है।",
+    "description": "Runtime interface message voice.ask.listening.detail"
+  },
+  "runtime_voice_ask_listening_title": {
+    "message": "सुन रहा है",
+    "description": "Runtime interface message voice.ask.listening.title"
+  },
+  "runtime_voice_ask_no_speech_detail": {
+    "message": "वॉइस शॉर्टकट फिर दबाएँ और कुछ सेकंड में बोलना शुरू करें। सेटिंग्स > परिचय में आवाज़ कैप्चर लॉग दिखाता है कि माइक ने क्या किया।",
+    "description": "Runtime interface message voice.ask.no_speech.detail"
+  },
+  "runtime_voice_ask_no_speech_title": {
+    "message": "कुछ सुनाई नहीं दिया",
+    "description": "Runtime interface message voice.ask.no_speech.title"
+  },
   "runtime_voice_browser_preview": {
     "message": "वॉयस मोड: ब्राउज़र स्पीच फ़ॉलबैक\n\n{preview}",
     "description": "Runtime interface message voice.browser.preview"
@@ -9130,6 +9150,42 @@
   "runtime_voice_remember_hint": {
     "message": "Firefox में पूछे जाने पर “इस निर्णय को याद रखें” चुनें। अगली बार साइडबार माइक सीधे काम करेगा।",
     "description": "Runtime interface message voice.remember_hint"
+  },
+  "runtime_voice_reply_copy": {
+    "message": "जब आप Alt+Shift+H या माइक से आवाज़ में पूछते हैं, तो Hermes जवाब पढ़कर सुनाता है।",
+    "description": "Runtime interface message voice.reply.copy"
+  },
+  "runtime_voice_reply_enable": {
+    "message": "जब मैं आवाज़ से पूछूँ तो जवाब पढ़कर सुनाएँ",
+    "description": "Runtime interface message voice.reply.enable"
+  },
+  "runtime_voice_reply_enable_hint": {
+    "message": "डैशबोर्ड में Hermes की आवाज़ हो तो वही, नहीं तो ब्राउज़र की आवाज़ इस्तेमाल होती है।",
+    "description": "Runtime interface message voice.reply.enable_hint"
+  },
+  "runtime_voice_reply_scope": {
+    "message": "क्या पढ़ें",
+    "description": "Runtime interface message voice.reply.scope"
+  },
+  "runtime_voice_reply_scope_full": {
+    "message": "पूरा जवाब",
+    "description": "Runtime interface message voice.reply.scope_full"
+  },
+  "runtime_voice_reply_scope_full_hint": {
+    "message": "कोड, टूल और सोच को छोड़कर सब कुछ।",
+    "description": "Runtime interface message voice.reply.scope_full_hint"
+  },
+  "runtime_voice_reply_scope_opening": {
+    "message": "केवल शुरुआत",
+    "description": "Runtime interface message voice.reply.scope_opening"
+  },
+  "runtime_voice_reply_scope_opening_hint": {
+    "message": "जवाब का पहला अनुच्छेद।",
+    "description": "Runtime interface message voice.reply.scope_opening_hint"
+  },
+  "runtime_voice_reply_title": {
+    "message": "बोले गए जवाब",
+    "description": "Runtime interface message voice.reply.title"
   },
   "runtime_voice_settings_load_failed": {
     "message": "एक्सटेंशन की सेटिंग लोड नहीं हो सकी.\n\n{error}",

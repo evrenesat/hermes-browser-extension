@@ -9095,6 +9095,26 @@
     "message": "Нет локальной копии репозитория на этой машине?",
     "description": "Runtime interface message update.no_local_checkout"
   },
+  "runtime_voice_ask_cancelled_title": {
+    "message": "Голосовой вопрос отменён",
+    "description": "Runtime interface message voice.ask.cancelled.title"
+  },
+  "runtime_voice_ask_listening_detail": {
+    "message": "Спросите об этой странице. Пауза отправляет вопрос, Esc отменяет.",
+    "description": "Runtime interface message voice.ask.listening.detail"
+  },
+  "runtime_voice_ask_listening_title": {
+    "message": "Слушаю",
+    "description": "Runtime interface message voice.ask.listening.title"
+  },
+  "runtime_voice_ask_no_speech_detail": {
+    "message": "Нажмите голосовое сочетание ещё раз и начните говорить в течение нескольких секунд. Журнал записи голоса в «Настройки > О программе» показывает, что делал микрофон.",
+    "description": "Runtime interface message voice.ask.no_speech.detail"
+  },
+  "runtime_voice_ask_no_speech_title": {
+    "message": "Ничего не услышано",
+    "description": "Runtime interface message voice.ask.no_speech.title"
+  },
   "runtime_voice_browser_preview": {
     "message": "Голосовой режим: Browser резервная речь\n\n{preview}",
     "description": "Runtime interface message voice.browser.preview"
@@ -9130,6 +9150,42 @@
   "runtime_voice_remember_hint": {
     "message": "В Firefox отметьте «Запомнить это решение», когда появится запрос. Тогда микрофон в боковой панели в следующий раз заработает сразу.",
     "description": "Runtime interface message voice.remember_hint"
+  },
+  "runtime_voice_reply_copy": {
+    "message": "Когда вы спрашиваете голосом, через Alt+Shift+H или микрофон, Hermes зачитывает ответ.",
+    "description": "Runtime interface message voice.reply.copy"
+  },
+  "runtime_voice_reply_enable": {
+    "message": "Зачитывать ответы, когда я спрашиваю голосом",
+    "description": "Runtime interface message voice.reply.enable"
+  },
+  "runtime_voice_reply_enable_hint": {
+    "message": "Использует голос Hermes, если он есть в панели, иначе голос браузера.",
+    "description": "Runtime interface message voice.reply.enable_hint"
+  },
+  "runtime_voice_reply_scope": {
+    "message": "Что зачитывать",
+    "description": "Runtime interface message voice.reply.scope"
+  },
+  "runtime_voice_reply_scope_full": {
+    "message": "Весь ответ",
+    "description": "Runtime interface message voice.reply.scope_full"
+  },
+  "runtime_voice_reply_scope_full_hint": {
+    "message": "Всё, кроме кода, инструментов и рассуждений.",
+    "description": "Runtime interface message voice.reply.scope_full_hint"
+  },
+  "runtime_voice_reply_scope_opening": {
+    "message": "Только начало",
+    "description": "Runtime interface message voice.reply.scope_opening"
+  },
+  "runtime_voice_reply_scope_opening_hint": {
+    "message": "Первый абзац ответа.",
+    "description": "Runtime interface message voice.reply.scope_opening_hint"
+  },
+  "runtime_voice_reply_title": {
+    "message": "Ответы голосом",
+    "description": "Runtime interface message voice.reply.title"
   },
   "runtime_voice_settings_load_failed": {
     "message": "Не удалось загрузить настройки расширения.\n\n{error}",

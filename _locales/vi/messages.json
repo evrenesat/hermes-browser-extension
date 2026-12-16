@@ -9095,6 +9095,26 @@
     "message": "Không có bản sao cục bộ của kho trên máy này?",
     "description": "Runtime interface message update.no_local_checkout"
   },
+  "runtime_voice_ask_cancelled_title": {
+    "message": "Đã hủy câu hỏi bằng giọng nói",
+    "description": "Runtime interface message voice.ask.cancelled.title"
+  },
+  "runtime_voice_ask_listening_detail": {
+    "message": "Hãy hỏi về trang này. Ngừng nói để gửi; Esc để hủy.",
+    "description": "Runtime interface message voice.ask.listening.detail"
+  },
+  "runtime_voice_ask_listening_title": {
+    "message": "Đang nghe",
+    "description": "Runtime interface message voice.ask.listening.title"
+  },
+  "runtime_voice_ask_no_speech_detail": {
+    "message": "Nhấn lại phím tắt giọng nói và bắt đầu nói trong vài giây. Nhật ký ghi âm trong Cài đặt > Giới thiệu cho biết micro đã làm gì.",
+    "description": "Runtime interface message voice.ask.no_speech.detail"
+  },
+  "runtime_voice_ask_no_speech_title": {
+    "message": "Không nghe thấy gì",
+    "description": "Runtime interface message voice.ask.no_speech.title"
+  },
   "runtime_voice_browser_preview": {
     "message": "Chế độ giọng nói: Dự phòng giọng nói của trình duyệt\n\n{preview}",
     "description": "Runtime interface message voice.browser.preview"
@@ -9130,6 +9150,42 @@
   "runtime_voice_remember_hint": {
     "message": "Trong Firefox, hãy chọn “Ghi nhớ quyết định này” khi được hỏi. Lần sau micro ở thanh bên sẽ dùng được ngay.",
     "description": "Runtime interface message voice.remember_hint"
+  },
+  "runtime_voice_reply_copy": {
+    "message": "Khi bạn hỏi bằng giọng nói, qua Alt+Shift+H hoặc micro, Hermes sẽ đọc to câu trả lời.",
+    "description": "Runtime interface message voice.reply.copy"
+  },
+  "runtime_voice_reply_enable": {
+    "message": "Đọc to câu trả lời khi tôi hỏi bằng giọng nói",
+    "description": "Runtime interface message voice.reply.enable"
+  },
+  "runtime_voice_reply_enable_hint": {
+    "message": "Dùng giọng Hermes khi bảng điều khiển có, nếu không thì dùng giọng của trình duyệt.",
+    "description": "Runtime interface message voice.reply.enable_hint"
+  },
+  "runtime_voice_reply_scope": {
+    "message": "Đọc phần nào",
+    "description": "Runtime interface message voice.reply.scope"
+  },
+  "runtime_voice_reply_scope_full": {
+    "message": "Toàn bộ câu trả lời",
+    "description": "Runtime interface message voice.reply.scope_full"
+  },
+  "runtime_voice_reply_scope_full_hint": {
+    "message": "Mọi thứ trừ mã, công cụ và phần suy nghĩ.",
+    "description": "Runtime interface message voice.reply.scope_full_hint"
+  },
+  "runtime_voice_reply_scope_opening": {
+    "message": "Chỉ phần mở đầu",
+    "description": "Runtime interface message voice.reply.scope_opening"
+  },
+  "runtime_voice_reply_scope_opening_hint": {
+    "message": "Đoạn đầu tiên của câu trả lời.",
+    "description": "Runtime interface message voice.reply.scope_opening_hint"
+  },
+  "runtime_voice_reply_title": {
+    "message": "Câu trả lời bằng giọng nói",
+    "description": "Runtime interface message voice.reply.title"
   },
   "runtime_voice_settings_load_failed": {
     "message": "Không thể tải cài đặt của tiện ích mở rộng.\n\n{error}",

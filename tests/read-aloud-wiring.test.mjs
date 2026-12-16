@@ -20,7 +20,7 @@ test('only the reply body is read, never its tools or thinking, the same node Co
 });
 
 test('a new turn, a chat switch and closing the panel stop what is being read', () => {
-  assert.match(panel, /if \(turnRunning && !readAloudTurnWasRunning\) readAloudPlayer\.turnStarted\(\)/);
+  assert.match(panel, /if \(turnRunning && !readAloudTurnWasRunning\) \{\s*readAloudPlayer\.turnStarted\(\);/);
   assert.match(panel, /newBelowTracker\.reset\(\);\s*readAloudPlayer\.chatChanged\(\);/);
   assert.match(panel, /window\.addEventListener\('pagehide', \(\) => readAloudPlayer\.stop\(\)\)/);
 });

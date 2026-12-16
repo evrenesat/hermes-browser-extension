@@ -9095,6 +9095,26 @@
     "message": "لا يوجد نسخ محلي للمستودع على هذا الجهاز؟",
     "description": "Runtime interface message update.no_local_checkout"
   },
+  "runtime_voice_ask_cancelled_title": {
+    "message": "أُلغي السؤال الصوتي",
+    "description": "Runtime interface message voice.ask.cancelled.title"
+  },
+  "runtime_voice_ask_listening_detail": {
+    "message": "اسأل عن هذه الصفحة. التوقف يرسل السؤال، وEsc يلغيه.",
+    "description": "Runtime interface message voice.ask.listening.detail"
+  },
+  "runtime_voice_ask_listening_title": {
+    "message": "جارٍ الاستماع",
+    "description": "Runtime interface message voice.ask.listening.title"
+  },
+  "runtime_voice_ask_no_speech_detail": {
+    "message": "اضغط اختصار الصوت مرة أخرى وابدأ الكلام خلال ثوانٍ. يعرض سجل التقاط الصوت في الإعدادات > حول ما فعله الميكروفون.",
+    "description": "Runtime interface message voice.ask.no_speech.detail"
+  },
+  "runtime_voice_ask_no_speech_title": {
+    "message": "لم يُسمع شيء",
+    "description": "Runtime interface message voice.ask.no_speech.title"
+  },
   "runtime_voice_browser_preview": {
     "message": "وضع الصوت: احتياطي كلام المتصفح\n\n{preview}",
     "description": "Runtime interface message voice.browser.preview"
@@ -9130,6 +9150,42 @@
   "runtime_voice_remember_hint": {
     "message": "في Firefox، فعّل خيار «تذكر هذا القرار» عند السؤال. بعدها يعمل ميكروفون الشريط الجانبي مباشرة في المرة القادمة.",
     "description": "Runtime interface message voice.remember_hint"
+  },
+  "runtime_voice_reply_copy": {
+    "message": "عندما تسأل بالصوت، باستخدام Alt+Shift+H أو الميكروفون، يقرأ Hermes الإجابة بصوت عالٍ.",
+    "description": "Runtime interface message voice.reply.copy"
+  },
+  "runtime_voice_reply_enable": {
+    "message": "اقرأ الإجابات بصوت عالٍ عندما أسأل بالصوت",
+    "description": "Runtime interface message voice.reply.enable"
+  },
+  "runtime_voice_reply_enable_hint": {
+    "message": "يستخدم صوت Hermes إذا كان متاحًا في لوحة التحكم، وإلا صوت المتصفح.",
+    "description": "Runtime interface message voice.reply.enable_hint"
+  },
+  "runtime_voice_reply_scope": {
+    "message": "ما الذي يُقرأ",
+    "description": "Runtime interface message voice.reply.scope"
+  },
+  "runtime_voice_reply_scope_full": {
+    "message": "الإجابة كاملة",
+    "description": "Runtime interface message voice.reply.scope_full"
+  },
+  "runtime_voice_reply_scope_full_hint": {
+    "message": "كل شيء عدا الشيفرة والأدوات والتفكير.",
+    "description": "Runtime interface message voice.reply.scope_full_hint"
+  },
+  "runtime_voice_reply_scope_opening": {
+    "message": "البداية فقط",
+    "description": "Runtime interface message voice.reply.scope_opening"
+  },
+  "runtime_voice_reply_scope_opening_hint": {
+    "message": "الفقرة الأولى من الإجابة.",
+    "description": "Runtime interface message voice.reply.scope_opening_hint"
+  },
+  "runtime_voice_reply_title": {
+    "message": "إجابات منطوقة",
+    "description": "Runtime interface message voice.reply.title"
   },
   "runtime_voice_settings_load_failed": {
     "message": "تعذر تحميل إعدادات الإضافة.\n\n{error}",

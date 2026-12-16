@@ -9095,6 +9095,26 @@
     "message": "Ingen lokal klon af repositoryet på denne maskine?",
     "description": "Runtime interface message update.no_local_checkout"
   },
+  "runtime_voice_ask_cancelled_title": {
+    "message": "Stemmespørgsmål annulleret",
+    "description": "Runtime interface message voice.ask.cancelled.title"
+  },
+  "runtime_voice_ask_listening_detail": {
+    "message": "Spørg om denne side. En pause sender; Esc annullerer.",
+    "description": "Runtime interface message voice.ask.listening.detail"
+  },
+  "runtime_voice_ask_listening_title": {
+    "message": "Lytter",
+    "description": "Runtime interface message voice.ask.listening.title"
+  },
+  "runtime_voice_ask_no_speech_detail": {
+    "message": "Tryk på stemmegenvejen igen, og begynd at tale inden for få sekunder. Loggen for stemmeoptagelse under Indstillinger > Om viser, hvad mikrofonen gjorde.",
+    "description": "Runtime interface message voice.ask.no_speech.detail"
+  },
+  "runtime_voice_ask_no_speech_title": {
+    "message": "Hørte ikke noget",
+    "description": "Runtime interface message voice.ask.no_speech.title"
+  },
   "runtime_voice_browser_preview": {
     "message": "Stemmetilstand: Browser tale fallback\n\n{preview}",
     "description": "Runtime interface message voice.browser.preview"
@@ -9130,6 +9150,42 @@
   "runtime_voice_remember_hint": {
     "message": "Sæt i Firefox flueben ved “Husk denne beslutning”, når du bliver spurgt. Så virker mikrofonen i sidebjælken direkte næste gang.",
     "description": "Runtime interface message voice.remember_hint"
+  },
+  "runtime_voice_reply_copy": {
+    "message": "Når du spørger med stemmen, med Alt+Shift+H eller mikrofonen, læser Hermes svaret højt.",
+    "description": "Runtime interface message voice.reply.copy"
+  },
+  "runtime_voice_reply_enable": {
+    "message": "Læs svar højt, når jeg spørger med stemmen",
+    "description": "Runtime interface message voice.reply.enable"
+  },
+  "runtime_voice_reply_enable_hint": {
+    "message": "Bruger Hermes-stemmen, når dashboardet har en, ellers browserens stemme.",
+    "description": "Runtime interface message voice.reply.enable_hint"
+  },
+  "runtime_voice_reply_scope": {
+    "message": "Hvad der læses",
+    "description": "Runtime interface message voice.reply.scope"
+  },
+  "runtime_voice_reply_scope_full": {
+    "message": "Hele svaret",
+    "description": "Runtime interface message voice.reply.scope_full"
+  },
+  "runtime_voice_reply_scope_full_hint": {
+    "message": "Alt undtagen kode, værktøjer og tænkning.",
+    "description": "Runtime interface message voice.reply.scope_full_hint"
+  },
+  "runtime_voice_reply_scope_opening": {
+    "message": "Kun starten",
+    "description": "Runtime interface message voice.reply.scope_opening"
+  },
+  "runtime_voice_reply_scope_opening_hint": {
+    "message": "Svarets første afsnit.",
+    "description": "Runtime interface message voice.reply.scope_opening_hint"
+  },
+  "runtime_voice_reply_title": {
+    "message": "Talte svar",
+    "description": "Runtime interface message voice.reply.title"
   },
   "runtime_voice_settings_load_failed": {
     "message": "Kunne ikke indlæse udvidelsens indstillinger.\n\n{error}",

@@ -9095,6 +9095,26 @@
     "message": "ไม่มีสำเนาในเครื่องของที่เก็บโค้ดบนเครื่องนี้?",
     "description": "Runtime interface message update.no_local_checkout"
   },
+  "runtime_voice_ask_cancelled_title": {
+    "message": "ยกเลิกคำถามเสียงแล้ว",
+    "description": "Runtime interface message voice.ask.cancelled.title"
+  },
+  "runtime_voice_ask_listening_detail": {
+    "message": "ถามเกี่ยวกับหน้านี้ หยุดพูดเพื่อส่ง กด Esc เพื่อยกเลิก",
+    "description": "Runtime interface message voice.ask.listening.detail"
+  },
+  "runtime_voice_ask_listening_title": {
+    "message": "กำลังฟัง",
+    "description": "Runtime interface message voice.ask.listening.title"
+  },
+  "runtime_voice_ask_no_speech_detail": {
+    "message": "กดปุ่มลัดเสียงอีกครั้งแล้วเริ่มพูดภายในไม่กี่วินาที บันทึกการจับเสียงใน การตั้งค่า > เกี่ยวกับ จะแสดงว่าไมค์ทำอะไร",
+    "description": "Runtime interface message voice.ask.no_speech.detail"
+  },
+  "runtime_voice_ask_no_speech_title": {
+    "message": "ไม่ได้ยินอะไรเลย",
+    "description": "Runtime interface message voice.ask.no_speech.title"
+  },
   "runtime_voice_browser_preview": {
     "message": "โหมดเสียง: ทางเลือกคำพูดของเบราว์เซอร์\n\n{preview}",
     "description": "Runtime interface message voice.browser.preview"
@@ -9130,6 +9150,42 @@
   "runtime_voice_remember_hint": {
     "message": "ใน Firefox ให้ติ๊ก “จดจำการตัดสินใจนี้” เมื่อถูกถาม ครั้งหน้าไมค์ในแถบด้านข้างจะใช้ได้ทันที",
     "description": "Runtime interface message voice.remember_hint"
+  },
+  "runtime_voice_reply_copy": {
+    "message": "เมื่อคุณถามด้วยเสียงผ่าน Alt+Shift+H หรือไมค์ Hermes จะอ่านคำตอบออกเสียง",
+    "description": "Runtime interface message voice.reply.copy"
+  },
+  "runtime_voice_reply_enable": {
+    "message": "อ่านคำตอบออกเสียงเมื่อฉันถามด้วยเสียง",
+    "description": "Runtime interface message voice.reply.enable"
+  },
+  "runtime_voice_reply_enable_hint": {
+    "message": "ใช้เสียง Hermes เมื่อแดชบอร์ดมี ไม่เช่นนั้นใช้เสียงของเบราว์เซอร์",
+    "description": "Runtime interface message voice.reply.enable_hint"
+  },
+  "runtime_voice_reply_scope": {
+    "message": "สิ่งที่จะอ่าน",
+    "description": "Runtime interface message voice.reply.scope"
+  },
+  "runtime_voice_reply_scope_full": {
+    "message": "ทั้งคำตอบ",
+    "description": "Runtime interface message voice.reply.scope_full"
+  },
+  "runtime_voice_reply_scope_full_hint": {
+    "message": "ทุกอย่างยกเว้นโค้ด เครื่องมือ และการคิด",
+    "description": "Runtime interface message voice.reply.scope_full_hint"
+  },
+  "runtime_voice_reply_scope_opening": {
+    "message": "เฉพาะช่วงต้น",
+    "description": "Runtime interface message voice.reply.scope_opening"
+  },
+  "runtime_voice_reply_scope_opening_hint": {
+    "message": "ย่อหน้าแรกของคำตอบ",
+    "description": "Runtime interface message voice.reply.scope_opening_hint"
+  },
+  "runtime_voice_reply_title": {
+    "message": "คำตอบแบบเสียง",
+    "description": "Runtime interface message voice.reply.title"
   },
   "runtime_voice_settings_load_failed": {
     "message": "ไม่สามารถโหลดการตั้งค่าของส่วนขยาย\n\n{error}",

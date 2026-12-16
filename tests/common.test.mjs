@@ -4313,7 +4313,7 @@ test('settings polish separates profile actions, aligns the zoom stepper, and gi
   assert.match(html, /class="profile-action-row"[\s\S]*?id="refreshProfilesButton"/);
   assert.match(css, /\.profile-control-stack\s*\{[^}]*gap:\s*(?:1[0-9]|[2-9]\d)px/s);
   assert.match(css, /\.profile-action-row\s*\{[^}]*margin-top:\s*[4-9]px/s);
-  assert.match(html, /<section id="settingsPane-actions" class="settings-pane" data-settings-pane="actions"[\s\S]*?<div id="contextMenuEditor" data-context-menu-surface="side-panel"><\/div>/);
+  assert.match(html, /<section id="settingsPane-actions" class="settings-pane" data-settings-pane="actions"[\s\S]*?<div id="contextMenuEditor" data-context-menu-surface="side-panel" data-settings-live><\/div>/);
   assert.doesNotMatch(html, /contextMenuActionsDisclosure/);
 
 });

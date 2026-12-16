@@ -1604,7 +1604,7 @@
             </select>
           </label>
           <p class="hint" data-i18n="ui.context.menu.editor.opening.behavior">Actions that open Hermes use the side panel when available and the extension full view as a confirmed fallback.</p>
-          <div id="contextMenuEditor" data-context-menu-surface="side-panel"></div>
+          <div id="contextMenuEditor" data-context-menu-surface="side-panel" data-settings-live></div>
         </section>
         <p class="hint actions-strip-hint" data-i18n="actions.settings.strip_hint">In the chat box, press Tab to reach these actions from the keyboard. Arrows pick, Enter runs, Esc goes back.</p>
         </section>
@@ -1645,6 +1645,37 @@
             <span class="settings-switch" aria-hidden="true"></span>
           </label>
           <p id="wakeWordStatus" class="hint" role="status" aria-live="polite">Wake word is off.</p>
+        </section>
+        <section class="settings-section voice-reply-settings" aria-labelledby="voiceReplyTitle">
+          <div class="settings-section-head">
+            <div>
+              <h3 id="voiceReplyTitle" data-i18n="voice.reply.title">Spoken answers</h3>
+              <p data-i18n="voice.reply.copy">When you ask by voice, with Alt+Shift+H or the mic, Hermes reads the answer aloud.</p>
+            </div>
+          </div>
+          <label class="settings-toggle-card">
+            <span class="settings-toggle-copy">
+              <strong data-i18n="voice.reply.enable">Read answers aloud when I ask by voice</strong>
+              <small data-i18n="voice.reply.enable_hint">Uses the Hermes voice when the dashboard has one, otherwise the browser voice.</small>
+            </span>
+            <input id="voiceSpeakRepliesInput" class="settings-switch-input" type="checkbox" />
+            <span class="settings-switch" aria-hidden="true"></span>
+          </label>
+          <fieldset id="voiceSpeakRepliesScopeOptions" class="settings-choice-group">
+            <legend data-i18n="voice.reply.scope">What to read</legend>
+            <div class="settings-choice-grid">
+              <label class="settings-choice-card compact-choice">
+                <input type="radio" name="voiceSpeakRepliesScope" value="opening" />
+                <span class="settings-choice-copy"><strong data-i18n="voice.reply.scope_opening">Opening only</strong><small data-i18n="voice.reply.scope_opening_hint">The first paragraph of the answer.</small></span>
+                <span class="settings-choice-mark" aria-hidden="true"></span>
+              </label>
+              <label class="settings-choice-card compact-choice">
+                <input type="radio" name="voiceSpeakRepliesScope" value="full" />
+                <span class="settings-choice-copy"><strong data-i18n="voice.reply.scope_full">Whole answer</strong><small data-i18n="voice.reply.scope_full_hint">Everything except code, tools and thinking.</small></span>
+                <span class="settings-choice-mark" aria-hidden="true"></span>
+              </label>
+            </div>
+          </fieldset>
         </section>
         </section>
 

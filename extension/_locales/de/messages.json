@@ -9095,6 +9095,26 @@
     "message": "Kein lokaler Checkout des Repositorys auf diesem Rechner?",
     "description": "Runtime interface message update.no_local_checkout"
   },
+  "runtime_voice_ask_cancelled_title": {
+    "message": "Sprachfrage abgebrochen",
+    "description": "Runtime interface message voice.ask.cancelled.title"
+  },
+  "runtime_voice_ask_listening_detail": {
+    "message": "Frag zu dieser Seite. Eine Pause sendet; Esc bricht ab.",
+    "description": "Runtime interface message voice.ask.listening.detail"
+  },
+  "runtime_voice_ask_listening_title": {
+    "message": "Hört zu",
+    "description": "Runtime interface message voice.ask.listening.title"
+  },
+  "runtime_voice_ask_no_speech_detail": {
+    "message": "Drücke das Sprach-Tastenkürzel erneut und sprich innerhalb weniger Sekunden. Das Protokoll der Spracheingabe unter Einstellungen > Über zeigt, was das Mikrofon getan hat.",
+    "description": "Runtime interface message voice.ask.no_speech.detail"
+  },
+  "runtime_voice_ask_no_speech_title": {
+    "message": "Nichts gehört",
+    "description": "Runtime interface message voice.ask.no_speech.title"
+  },
   "runtime_voice_browser_preview": {
     "message": "Sprachmodus: Browser-Sprach-Fallback\n\n{preview}",
     "description": "Runtime interface message voice.browser.preview"
@@ -9130,6 +9150,42 @@
   "runtime_voice_remember_hint": {
     "message": "Aktiviere in Firefox bei der Abfrage „Diese Entscheidung merken“. Dann funktioniert das Mikrofon in der Seitenleiste beim nächsten Mal direkt.",
     "description": "Runtime interface message voice.remember_hint"
+  },
+  "runtime_voice_reply_copy": {
+    "message": "Wenn du per Sprache fragst, mit Alt+Shift+H oder dem Mikrofon, liest Hermes die Antwort vor.",
+    "description": "Runtime interface message voice.reply.copy"
+  },
+  "runtime_voice_reply_enable": {
+    "message": "Antworten vorlesen, wenn ich per Sprache frage",
+    "description": "Runtime interface message voice.reply.enable"
+  },
+  "runtime_voice_reply_enable_hint": {
+    "message": "Nutzt die Hermes-Stimme, wenn das Dashboard eine hat, sonst die Browserstimme.",
+    "description": "Runtime interface message voice.reply.enable_hint"
+  },
+  "runtime_voice_reply_scope": {
+    "message": "Was vorgelesen wird",
+    "description": "Runtime interface message voice.reply.scope"
+  },
+  "runtime_voice_reply_scope_full": {
+    "message": "Ganze Antwort",
+    "description": "Runtime interface message voice.reply.scope_full"
+  },
+  "runtime_voice_reply_scope_full_hint": {
+    "message": "Alles außer Code, Tools und Denkprozess.",
+    "description": "Runtime interface message voice.reply.scope_full_hint"
+  },
+  "runtime_voice_reply_scope_opening": {
+    "message": "Nur der Anfang",
+    "description": "Runtime interface message voice.reply.scope_opening"
+  },
+  "runtime_voice_reply_scope_opening_hint": {
+    "message": "Der erste Absatz der Antwort.",
+    "description": "Runtime interface message voice.reply.scope_opening_hint"
+  },
+  "runtime_voice_reply_title": {
+    "message": "Gesprochene Antworten",
+    "description": "Runtime interface message voice.reply.title"
   },
   "runtime_voice_settings_load_failed": {
     "message": "Die Einstellungen der Erweiterung konnten nicht geladen werden.\n\n{error}",
