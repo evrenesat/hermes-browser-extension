@@ -2306,9 +2306,6 @@ export default Object.freeze({
   "voice.remember_hint": "Firefox で確認されたら「この設定を記憶する」にチェックしてください。次回からサイドバーのマイクが直接使えます。",
   "manifest.command_focus_chat": "Hermes を開いてチャット欄にフォーカス",
   "manifest.command_voice_ask": "このページについて Hermes に音声で質問",
-  "browser_limits.menus_sidebar_shortcut.label": "チャットのショートカット: Ctrl+Shift+H",
-  "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H（macOS では Command+Shift+H）でサイドバーを開きカーソルをチャット欄に置きますが、Firefox はキーボードのフォーカスをページまたはアドレスバーに残します。開いているサイドバーは閉じません。",
-  "browser_limits.menus_sidebar_shortcut.instead": "チャット欄を一度クリックするか、Alt+Shift+H で音声で質問してください。",
   "actions.strip.label": "アクション",
   "actions.default.summarize_page": "このページを要約",
   "actions.needs_selection.title": "先にテキストを選択してください",
@@ -2335,4 +2332,7 @@ export default Object.freeze({
   "voice.ask.no_speech.title": "何も聞こえませんでした",
   "voice.ask.no_speech.detail": "音声ショートカットをもう一度押し、数秒以内に話し始めてください。設定 > 情報 の音声入力ログでマイクの動作を確認できます。",
   "voice.ask.cancelled.title": "音声での質問を取り消しました",
+  "quick_ask.title": "Hermes に質問",
+  "quick_ask.placeholder": "このページについて質問…",
+  "quick_ask.hint": "Enter で送信。Tab でアクションへ移動し、入力した文は追加の指示として使われます。Esc で閉じます。",
 });

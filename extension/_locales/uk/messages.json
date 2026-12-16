@@ -1647,18 +1647,6 @@
     "message": "Натомість: {text}",
     "description": "Runtime interface message browser_limits.instead"
   },
-  "runtime_browser_limits_menus_sidebar_shortcut_instead": {
-    "message": "Клацніть один раз у полі чату або запитайте голосом через Alt+Shift+H.",
-    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.instead"
-  },
-  "runtime_browser_limits_menus_sidebar_shortcut_label": {
-    "message": "Комбінація клавіш для чату: Ctrl+Shift+H",
-    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.label"
-  },
-  "runtime_browser_limits_menus_sidebar_shortcut_reason": {
-    "message": "Ctrl+Shift+H (Command+Shift+H у macOS) відкриває бічну панель і ставить курсор у поле чату, але Firefox залишає фокус клавіатури на сторінці або в адресному рядку. Відкриту панель комбінація не закриває.",
-    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.reason"
-  },
   "runtime_browser_limits_side_panel_dictation_instead": {
     "message": "Вводьте текст вручну або увімкніть аудіотранскрипцію на шлюзі Hermes.",
     "description": "Runtime interface message browser_limits.side_panel_dictation.instead"
@@ -3886,6 +3874,18 @@
   "runtime_projects_unavailable_webapp_sign_in": {
     "message": "Для проєктів потрібен вхід у Hermes Web. Один раз відкрийте Hermes Web (виконайте hermes webapp) і повторіть спробу.",
     "description": "Runtime interface message projects.unavailable.webapp_sign_in"
+  },
+  "runtime_quick_ask_hint": {
+    "message": "Enter надсилає. Tab веде до дій; дія використовує ваш текст як додаткові вказівки. Esc закриває.",
+    "description": "Runtime interface message quick_ask.hint"
+  },
+  "runtime_quick_ask_placeholder": {
+    "message": "Запитайте про цю сторінку…",
+    "description": "Runtime interface message quick_ask.placeholder"
+  },
+  "runtime_quick_ask_title": {
+    "message": "Запитати Hermes",
+    "description": "Runtime interface message quick_ask.title"
   },
   "runtime_read_aloud_failed": {
     "message": "Не вдалося прочитати цю відповідь вголос",

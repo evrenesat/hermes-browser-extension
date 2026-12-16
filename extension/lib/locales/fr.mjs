@@ -2306,9 +2306,6 @@ export default Object.freeze({
   "voice.remember_hint": "Dans Firefox, cochez « Se souvenir de cette décision » quand c’est demandé. Le micro du panneau latéral fonctionnera directement la prochaine fois.",
   "manifest.command_focus_chat": "Ouvrir Hermes et placer le curseur dans le chat",
   "manifest.command_voice_ask": "Interroger Hermes à la voix sur cette page",
-  "browser_limits.menus_sidebar_shortcut.label": "Raccourci du chat : Ctrl+Shift+H",
-  "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (Command+Shift+H sur macOS) ouvre le panneau latéral et place le curseur dans le chat, mais Firefox garde le focus clavier sur la page ou la barre d’adresse. Il ne ferme jamais un panneau ouvert.",
-  "browser_limits.menus_sidebar_shortcut.instead": "Cliquez une fois dans le chat, ou utilisez Alt+Shift+H pour poser la question à la voix.",
   "actions.strip.label": "Actions",
   "actions.default.summarize_page": "Résumer cette page",
   "actions.needs_selection.title": "Sélectionnez d’abord du texte",
@@ -2335,4 +2332,7 @@ export default Object.freeze({
   "voice.ask.no_speech.title": "Rien entendu",
   "voice.ask.no_speech.detail": "Appuyez de nouveau sur le raccourci vocal et parlez dans les secondes qui suivent. Le journal de capture vocale dans Réglages > À propos montre ce qu’a fait le micro.",
   "voice.ask.cancelled.title": "Question vocale annulée",
+  "quick_ask.title": "Demander à Hermes",
+  "quick_ask.placeholder": "Posez une question sur cette page…",
+  "quick_ask.hint": "Entrée envoie. Tab mène aux actions ; une action utilise votre texte comme consigne en plus. Échap ferme.",
 });

@@ -1647,18 +1647,6 @@
     "message": "Instead: {text}",
     "description": "Runtime interface message browser_limits.instead"
   },
-  "runtime_browser_limits_menus_sidebar_shortcut_instead": {
-    "message": "Click the chat box once, or use Alt+Shift+H to ask by voice.",
-    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.instead"
-  },
-  "runtime_browser_limits_menus_sidebar_shortcut_label": {
-    "message": "Chat shortcut: Ctrl+Shift+H",
-    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.label"
-  },
-  "runtime_browser_limits_menus_sidebar_shortcut_reason": {
-    "message": "Ctrl+Shift+H (Command+Shift+H on macOS) opens the sidebar and puts the cursor in the chat box, but Firefox keeps keyboard focus on the page or address bar. It never closes an open sidebar.",
-    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.reason"
-  },
   "runtime_browser_limits_side_panel_dictation_instead": {
     "message": "Type instead, or turn on audio transcription on your Hermes gateway.",
     "description": "Runtime interface message browser_limits.side_panel_dictation.instead"
@@ -3886,6 +3874,18 @@
   "runtime_projects_unavailable_webapp_sign_in": {
     "message": "Projects needs Hermes Web's sign-in. Open Hermes Web once (run hermes webapp), then try again.",
     "description": "Runtime interface message projects.unavailable.webapp_sign_in"
+  },
+  "runtime_quick_ask_hint": {
+    "message": "Enter sends. Tab reaches the actions; an action uses what you typed as extra instructions. Esc closes.",
+    "description": "Runtime interface message quick_ask.hint"
+  },
+  "runtime_quick_ask_placeholder": {
+    "message": "Ask about this page…",
+    "description": "Runtime interface message quick_ask.placeholder"
+  },
+  "runtime_quick_ask_title": {
+    "message": "Ask Hermes",
+    "description": "Runtime interface message quick_ask.title"
   },
   "runtime_read_aloud_failed": {
     "message": "Could not read this reply aloud",

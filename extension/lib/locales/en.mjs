@@ -2306,9 +2306,6 @@ export default Object.freeze({
   "voice.remember_hint": "In Firefox, tick “Remember this decision” when asked. The sidebar mic then works directly next time.",
   "manifest.command_focus_chat": "Open Hermes and focus the chat box",
   "manifest.command_voice_ask": "Ask Hermes about this page by voice",
-  "browser_limits.menus_sidebar_shortcut.label": "Chat shortcut: Ctrl+Shift+H",
-  "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (Command+Shift+H on macOS) opens the sidebar and puts the cursor in the chat box, but Firefox keeps keyboard focus on the page or address bar. It never closes an open sidebar.",
-  "browser_limits.menus_sidebar_shortcut.instead": "Click the chat box once, or use Alt+Shift+H to ask by voice.",
   "actions.strip.label": "Actions",
   "actions.default.summarize_page": "Summarize this page",
   "actions.needs_selection.title": "Select text first",
@@ -2335,4 +2332,7 @@ export default Object.freeze({
   "voice.ask.no_speech.title": "Didn't hear anything",
   "voice.ask.no_speech.detail": "Press the voice shortcut again and start speaking within a few seconds. The voice capture log in Settings > About shows what the mic did.",
   "voice.ask.cancelled.title": "Voice question cancelled",
+  "quick_ask.title": "Ask Hermes",
+  "quick_ask.placeholder": "Ask about this page…",
+  "quick_ask.hint": "Enter sends. Tab reaches the actions; an action uses what you typed as extra instructions. Esc closes.",
 });

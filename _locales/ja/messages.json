@@ -1647,18 +1647,6 @@
     "message": "代わりの方法: {text}",
     "description": "Runtime interface message browser_limits.instead"
   },
-  "runtime_browser_limits_menus_sidebar_shortcut_instead": {
-    "message": "チャット欄を一度クリックするか、Alt+Shift+H で音声で質問してください。",
-    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.instead"
-  },
-  "runtime_browser_limits_menus_sidebar_shortcut_label": {
-    "message": "チャットのショートカット: Ctrl+Shift+H",
-    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.label"
-  },
-  "runtime_browser_limits_menus_sidebar_shortcut_reason": {
-    "message": "Ctrl+Shift+H（macOS では Command+Shift+H）でサイドバーを開きカーソルをチャット欄に置きますが、Firefox はキーボードのフォーカスをページまたはアドレスバーに残します。開いているサイドバーは閉じません。",
-    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.reason"
-  },
   "runtime_browser_limits_side_panel_dictation_instead": {
     "message": "代わりに入力するか、Hermes ゲートウェイで音声文字起こしをオンにしてください。",
     "description": "Runtime interface message browser_limits.side_panel_dictation.instead"
@@ -3886,6 +3874,18 @@
   "runtime_projects_unavailable_webapp_sign_in": {
     "message": "プロジェクトには Hermes Web のサインインが必要です。Hermes Web を一度開き（hermes webapp を実行）、もう一度お試しください。",
     "description": "Runtime interface message projects.unavailable.webapp_sign_in"
+  },
+  "runtime_quick_ask_hint": {
+    "message": "Enter で送信。Tab でアクションへ移動し、入力した文は追加の指示として使われます。Esc で閉じます。",
+    "description": "Runtime interface message quick_ask.hint"
+  },
+  "runtime_quick_ask_placeholder": {
+    "message": "このページについて質問…",
+    "description": "Runtime interface message quick_ask.placeholder"
+  },
+  "runtime_quick_ask_title": {
+    "message": "Hermes に質問",
+    "description": "Runtime interface message quick_ask.title"
   },
   "runtime_read_aloud_failed": {
     "message": "この返信を読み上げられませんでした",

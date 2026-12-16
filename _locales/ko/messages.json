@@ -1647,18 +1647,6 @@
     "message": "대신: {text}",
     "description": "Runtime interface message browser_limits.instead"
   },
-  "runtime_browser_limits_menus_sidebar_shortcut_instead": {
-    "message": "채팅 입력란을 한 번 클릭하거나 Alt+Shift+H로 음성 질문하세요.",
-    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.instead"
-  },
-  "runtime_browser_limits_menus_sidebar_shortcut_label": {
-    "message": "채팅 단축키: Ctrl+Shift+H",
-    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.label"
-  },
-  "runtime_browser_limits_menus_sidebar_shortcut_reason": {
-    "message": "Ctrl+Shift+H(macOS에서는 Command+Shift+H)는 사이드바를 열고 커서를 채팅 입력란에 두지만, Firefox는 키보드 포커스를 페이지나 주소 표시줄에 그대로 둡니다. 열린 사이드바를 닫지 않습니다.",
-    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.reason"
-  },
   "runtime_browser_limits_side_panel_dictation_instead": {
     "message": "대신 직접 입력하거나, Hermes 게이트웨이에서 오디오 전사를 켜세요.",
     "description": "Runtime interface message browser_limits.side_panel_dictation.instead"
@@ -3886,6 +3874,18 @@
   "runtime_projects_unavailable_webapp_sign_in": {
     "message": "프로젝트에는 Hermes Web 로그인이 필요합니다. Hermes Web을 한 번 열고(hermes webapp 실행) 다시 시도하세요.",
     "description": "Runtime interface message projects.unavailable.webapp_sign_in"
+  },
+  "runtime_quick_ask_hint": {
+    "message": "Enter로 전송합니다. Tab으로 작업으로 이동하며, 입력한 내용은 추가 지시로 쓰입니다. Esc로 닫습니다.",
+    "description": "Runtime interface message quick_ask.hint"
+  },
+  "runtime_quick_ask_placeholder": {
+    "message": "이 페이지에 대해 질문…",
+    "description": "Runtime interface message quick_ask.placeholder"
+  },
+  "runtime_quick_ask_title": {
+    "message": "Hermes에게 질문",
+    "description": "Runtime interface message quick_ask.title"
   },
   "runtime_read_aloud_failed": {
     "message": "이 답변을 소리 내어 읽을 수 없습니다",

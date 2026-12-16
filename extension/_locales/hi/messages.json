@@ -1647,18 +1647,6 @@
     "message": "इसके बजाय: {text}",
     "description": "Runtime interface message browser_limits.instead"
   },
-  "runtime_browser_limits_menus_sidebar_shortcut_instead": {
-    "message": "चैट बॉक्स पर एक बार क्लिक करें, या आवाज़ से पूछने के लिए Alt+Shift+H इस्तेमाल करें।",
-    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.instead"
-  },
-  "runtime_browser_limits_menus_sidebar_shortcut_label": {
-    "message": "चैट शॉर्टकट: Ctrl+Shift+H",
-    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.label"
-  },
-  "runtime_browser_limits_menus_sidebar_shortcut_reason": {
-    "message": "Ctrl+Shift+H (macOS पर Command+Shift+H) साइडबार खोलता है और कर्सर चैट बॉक्स में रखता है, लेकिन Firefox कीबोर्ड फ़ोकस पेज या एड्रेस बार पर ही रखता है। यह खुला साइडबार कभी बंद नहीं करता।",
-    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.reason"
-  },
   "runtime_browser_limits_side_panel_dictation_instead": {
     "message": "इसके बजाय टाइप करें, या अपने Hermes गेटवे पर ऑडियो ट्रांसक्रिप्शन चालू करें।",
     "description": "Runtime interface message browser_limits.side_panel_dictation.instead"
@@ -3886,6 +3874,18 @@
   "runtime_projects_unavailable_webapp_sign_in": {
     "message": "प्रोजेक्ट को Hermes Web के साइन-इन की ज़रूरत है। Hermes Web को एक बार खोलें (hermes webapp चलाएँ), फिर दोबारा कोशिश करें।",
     "description": "Runtime interface message projects.unavailable.webapp_sign_in"
+  },
+  "runtime_quick_ask_hint": {
+    "message": "Enter भेजता है। Tab क्रियाओं तक ले जाता है; क्रिया आपके लिखे को अतिरिक्त निर्देश मानती है। Esc बंद करता है।",
+    "description": "Runtime interface message quick_ask.hint"
+  },
+  "runtime_quick_ask_placeholder": {
+    "message": "इस पेज के बारे में पूछें…",
+    "description": "Runtime interface message quick_ask.placeholder"
+  },
+  "runtime_quick_ask_title": {
+    "message": "Hermes से पूछें",
+    "description": "Runtime interface message quick_ask.title"
   },
   "runtime_read_aloud_failed": {
     "message": "इस उत्तर को ज़ोर से नहीं पढ़ा जा सका",

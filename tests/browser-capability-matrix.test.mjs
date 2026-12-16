@@ -128,7 +128,7 @@ test('Assist, context menu and shortcut rows follow the manifest and are kept by
   assert.equal(manifest.commands['voice-ask'].suggested_key.default, 'Alt+Shift+H');
   assert.equal(manifest.commands._execute_sidebar_action, undefined, 'the built-in toggle would close an open sidebar');
   assert.equal(rowById('menus.sidebar-shortcut').chromium.status, CAPABILITY_STATUSES.SUPPORTED);
-  assert.equal(rowById('menus.sidebar-shortcut').firefox.status, CAPABILITY_STATUSES.LIMITED, 'Firefox keeps keyboard focus out of the sidebar');
+  assert.equal(rowById('menus.sidebar-shortcut').firefox.status, CAPABILITY_STATUSES.SUPPORTED, 'the quick-ask popup takes focus the sidebar cannot');
   assert.equal(rowById('menus.voice-shortcut').firefox.status, CAPABILITY_STATUSES.SUPPORTED);
 });
 
@@ -204,7 +204,6 @@ test('capabilityLimitsFor lists only where a browser does less than Chromium, wo
     'control.read-page',
     'control.navigate',
     'control.screenshot',
-    'menus.sidebar-shortcut',
   ]);
   assert.ok(limits.every((entry) => entry.status !== CAPABILITY_STATUSES.SUPPORTED));
   assert.equal(limits.some((entry) => entry.id === 'web.full-tab'), false, 'retired on both browsers, so not a Firefox limit');

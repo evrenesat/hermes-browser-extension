@@ -2306,9 +2306,6 @@ export default Object.freeze({
   "voice.remember_hint": "Di Firefox, centang “Ingat keputusan ini” saat ditanya. Mikrofon bilah sisi lalu langsung berfungsi lain kali.",
   "manifest.command_focus_chat": "Buka Hermes dan fokus ke kotak obrolan",
   "manifest.command_voice_ask": "Tanya Hermes tentang halaman ini dengan suara",
-  "browser_limits.menus_sidebar_shortcut.label": "Pintasan obrolan: Ctrl+Shift+H",
-  "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (Command+Shift+H di macOS) membuka bilah sisi dan menaruh kursor di kotak obrolan, tetapi Firefox tetap menaruh fokus keyboard di halaman atau bilah alamat. Pintasan ini tidak pernah menutup bilah sisi yang terbuka.",
-  "browser_limits.menus_sidebar_shortcut.instead": "Klik kotak obrolan sekali, atau gunakan Alt+Shift+H untuk bertanya dengan suara.",
   "actions.strip.label": "Tindakan",
   "actions.default.summarize_page": "Ringkas halaman ini",
   "actions.needs_selection.title": "Pilih teks dulu",
@@ -2335,4 +2332,7 @@ export default Object.freeze({
   "voice.ask.no_speech.title": "Tidak terdengar apa pun",
   "voice.ask.no_speech.detail": "Tekan pintasan suara lagi dan mulai bicara dalam beberapa detik. Log perekaman suara di Pengaturan > Tentang menunjukkan apa yang dilakukan mikrofon.",
   "voice.ask.cancelled.title": "Pertanyaan suara dibatalkan",
+  "quick_ask.title": "Tanya Hermes",
+  "quick_ask.placeholder": "Tanya tentang halaman ini…",
+  "quick_ask.hint": "Enter mengirim. Tab menuju tindakan; tindakan memakai teks Anda sebagai instruksi tambahan. Esc menutup.",
 });

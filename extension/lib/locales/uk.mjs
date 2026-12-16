@@ -2306,9 +2306,6 @@ export default Object.freeze({
   "voice.remember_hint": "У Firefox позначте «Запам’ятати це рішення», коли з’явиться запит. Тоді мікрофон у бічній панелі наступного разу працюватиме одразу.",
   "manifest.command_focus_chat": "Відкрити Hermes і перейти в поле чату",
   "manifest.command_voice_ask": "Запитати Hermes голосом про цю сторінку",
-  "browser_limits.menus_sidebar_shortcut.label": "Комбінація клавіш для чату: Ctrl+Shift+H",
-  "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (Command+Shift+H у macOS) відкриває бічну панель і ставить курсор у поле чату, але Firefox залишає фокус клавіатури на сторінці або в адресному рядку. Відкриту панель комбінація не закриває.",
-  "browser_limits.menus_sidebar_shortcut.instead": "Клацніть один раз у полі чату або запитайте голосом через Alt+Shift+H.",
   "actions.strip.label": "Дії",
   "actions.default.summarize_page": "Підсумувати цю сторінку",
   "actions.needs_selection.title": "Спершу виділіть текст",
@@ -2335,4 +2332,7 @@ export default Object.freeze({
   "voice.ask.no_speech.title": "Нічого не почуто",
   "voice.ask.no_speech.detail": "Натисніть голосову комбінацію ще раз і почніть говорити протягом кількох секунд. Журнал запису голосу в «Налаштування > Про програму» показує, що робив мікрофон.",
   "voice.ask.cancelled.title": "Голосове запитання скасовано",
+  "quick_ask.title": "Запитати Hermes",
+  "quick_ask.placeholder": "Запитайте про цю сторінку…",
+  "quick_ask.hint": "Enter надсилає. Tab веде до дій; дія використовує ваш текст як додаткові вказівки. Esc закриває.",
 });

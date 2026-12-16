@@ -2306,9 +2306,6 @@ export default Object.freeze({
   "voice.remember_hint": "Trong Firefox, hãy chọn “Ghi nhớ quyết định này” khi được hỏi. Lần sau micro ở thanh bên sẽ dùng được ngay.",
   "manifest.command_focus_chat": "Mở Hermes và đặt con trỏ vào ô chat",
   "manifest.command_voice_ask": "Hỏi Hermes về trang này bằng giọng nói",
-  "browser_limits.menus_sidebar_shortcut.label": "Phím tắt chat: Ctrl+Shift+H",
-  "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (Command+Shift+H trên macOS) mở thanh bên và đặt con trỏ vào ô chat, nhưng Firefox vẫn giữ tiêu điểm bàn phím ở trang hoặc thanh địa chỉ. Phím tắt không bao giờ đóng thanh bên đang mở.",
-  "browser_limits.menus_sidebar_shortcut.instead": "Nhấn vào ô chat một lần, hoặc dùng Alt+Shift+H để hỏi bằng giọng nói.",
   "actions.strip.label": "Thao tác",
   "actions.default.summarize_page": "Tóm tắt trang này",
   "actions.needs_selection.title": "Hãy chọn văn bản trước",
@@ -2335,4 +2332,7 @@ export default Object.freeze({
   "voice.ask.no_speech.title": "Không nghe thấy gì",
   "voice.ask.no_speech.detail": "Nhấn lại phím tắt giọng nói và bắt đầu nói trong vài giây. Nhật ký ghi âm trong Cài đặt > Giới thiệu cho biết micro đã làm gì.",
   "voice.ask.cancelled.title": "Đã hủy câu hỏi bằng giọng nói",
+  "quick_ask.title": "Hỏi Hermes",
+  "quick_ask.placeholder": "Hỏi về trang này…",
+  "quick_ask.hint": "Enter để gửi. Tab tới các thao tác; thao tác dùng nội dung bạn gõ làm hướng dẫn thêm. Esc để đóng.",
 });

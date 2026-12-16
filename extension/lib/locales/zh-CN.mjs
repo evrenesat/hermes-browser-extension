@@ -2305,9 +2305,6 @@ export default Object.freeze({
   "voice.remember_hint": "在 Firefox 中询问时勾选“记住此决定”。下次侧边栏麦克风即可直接使用。",
   "manifest.command_focus_chat": "打开 Hermes 并聚焦聊天框",
   "manifest.command_voice_ask": "用语音向 Hermes 询问此页面",
-  "browser_limits.menus_sidebar_shortcut.label": "聊天快捷键：Ctrl+Shift+H",
-  "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H（macOS 上为 Command+Shift+H）会打开侧边栏并把光标放进聊天框，但 Firefox 会把键盘焦点留在页面或地址栏。它不会关闭已打开的侧边栏。",
-  "browser_limits.menus_sidebar_shortcut.instead": "点击一次聊天框，或用 Alt+Shift+H 语音提问。",
   "actions.strip.label": "操作",
   "actions.default.summarize_page": "总结此页面",
   "actions.needs_selection.title": "请先选择文字",
@@ -2334,4 +2331,7 @@ export default Object.freeze({
   "voice.ask.no_speech.title": "没有听到声音",
   "voice.ask.no_speech.detail": "再次按下语音快捷键，并在几秒内开始说话。设置 > 关于 中的语音采集日志会显示麦克风的情况。",
   "voice.ask.cancelled.title": "已取消语音提问",
+  "quick_ask.title": "询问 Hermes",
+  "quick_ask.placeholder": "询问此页面…",
+  "quick_ask.hint": "Enter 发送。Tab 进入操作，输入的文字会作为附加说明。Esc 关闭。",
 });

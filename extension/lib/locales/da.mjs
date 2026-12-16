@@ -2306,9 +2306,6 @@ export default Object.freeze({
   "voice.remember_hint": "Sæt i Firefox flueben ved “Husk denne beslutning”, når du bliver spurgt. Så virker mikrofonen i sidebjælken direkte næste gang.",
   "manifest.command_focus_chat": "Åbn Hermes og fokuser på chatfeltet",
   "manifest.command_voice_ask": "Spørg Hermes om denne side med stemmen",
-  "browser_limits.menus_sidebar_shortcut.label": "Genvej til chat: Ctrl+Shift+H",
-  "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (Command+Shift+H på macOS) åbner sidebjælken og sætter markøren i chatfeltet, men Firefox beholder tastaturfokus på siden eller adresselinjen. Den lukker aldrig en åben sidebjælke.",
-  "browser_limits.menus_sidebar_shortcut.instead": "Klik én gang i chatfeltet, eller brug Alt+Shift+H til at spørge med stemmen.",
   "actions.strip.label": "Handlinger",
   "actions.default.summarize_page": "Opsummer denne side",
   "actions.needs_selection.title": "Markér tekst først",
@@ -2335,4 +2332,7 @@ export default Object.freeze({
   "voice.ask.no_speech.title": "Hørte ikke noget",
   "voice.ask.no_speech.detail": "Tryk på stemmegenvejen igen, og begynd at tale inden for få sekunder. Loggen for stemmeoptagelse under Indstillinger > Om viser, hvad mikrofonen gjorde.",
   "voice.ask.cancelled.title": "Stemmespørgsmål annulleret",
+  "quick_ask.title": "Spørg Hermes",
+  "quick_ask.placeholder": "Spørg om denne side…",
+  "quick_ask.hint": "Enter sender. Tab går til handlingerne; en handling bruger din tekst som ekstra instruktioner. Esc lukker.",
 });

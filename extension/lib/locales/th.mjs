@@ -2306,9 +2306,6 @@ export default Object.freeze({
   "voice.remember_hint": "ใน Firefox ให้ติ๊ก “จดจำการตัดสินใจนี้” เมื่อถูกถาม ครั้งหน้าไมค์ในแถบด้านข้างจะใช้ได้ทันที",
   "manifest.command_focus_chat": "เปิด Hermes และโฟกัสช่องแชท",
   "manifest.command_voice_ask": "ถาม Hermes เกี่ยวกับหน้านี้ด้วยเสียง",
-  "browser_limits.menus_sidebar_shortcut.label": "ปุ่มลัดแชท: Ctrl+Shift+H",
-  "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (Command+Shift+H บน macOS) เปิดแถบด้านข้างและวางเคอร์เซอร์ในช่องแชท แต่ Firefox ยังคงโฟกัสคีย์บอร์ดไว้ที่หน้าเว็บหรือแถบที่อยู่ และจะไม่ปิดแถบด้านข้างที่เปิดอยู่",
-  "browser_limits.menus_sidebar_shortcut.instead": "คลิกช่องแชทหนึ่งครั้ง หรือใช้ Alt+Shift+H เพื่อถามด้วยเสียง",
   "actions.strip.label": "การทำงาน",
   "actions.default.summarize_page": "สรุปหน้านี้",
   "actions.needs_selection.title": "เลือกข้อความก่อน",
@@ -2335,4 +2332,7 @@ export default Object.freeze({
   "voice.ask.no_speech.title": "ไม่ได้ยินอะไรเลย",
   "voice.ask.no_speech.detail": "กดปุ่มลัดเสียงอีกครั้งแล้วเริ่มพูดภายในไม่กี่วินาที บันทึกการจับเสียงใน การตั้งค่า > เกี่ยวกับ จะแสดงว่าไมค์ทำอะไร",
   "voice.ask.cancelled.title": "ยกเลิกคำถามเสียงแล้ว",
+  "quick_ask.title": "ถาม Hermes",
+  "quick_ask.placeholder": "ถามเกี่ยวกับหน้านี้…",
+  "quick_ask.hint": "Enter ส่ง Tab ไปยังการทำงาน ซึ่งจะใช้ข้อความที่พิมพ์เป็นคำสั่งเพิ่มเติม Esc ปิด",
 });

@@ -2306,9 +2306,6 @@ export default Object.freeze({
   "voice.remember_hint": "Firefox में पूछे जाने पर “इस निर्णय को याद रखें” चुनें। अगली बार साइडबार माइक सीधे काम करेगा।",
   "manifest.command_focus_chat": "Hermes खोलें और चैट बॉक्स पर फ़ोकस करें",
   "manifest.command_voice_ask": "इस पेज के बारे में Hermes से आवाज़ में पूछें",
-  "browser_limits.menus_sidebar_shortcut.label": "चैट शॉर्टकट: Ctrl+Shift+H",
-  "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (macOS पर Command+Shift+H) साइडबार खोलता है और कर्सर चैट बॉक्स में रखता है, लेकिन Firefox कीबोर्ड फ़ोकस पेज या एड्रेस बार पर ही रखता है। यह खुला साइडबार कभी बंद नहीं करता।",
-  "browser_limits.menus_sidebar_shortcut.instead": "चैट बॉक्स पर एक बार क्लिक करें, या आवाज़ से पूछने के लिए Alt+Shift+H इस्तेमाल करें।",
   "actions.strip.label": "क्रियाएँ",
   "actions.default.summarize_page": "इस पेज का सारांश दें",
   "actions.needs_selection.title": "पहले टेक्स्ट चुनें",
@@ -2335,4 +2332,7 @@ export default Object.freeze({
   "voice.ask.no_speech.title": "कुछ सुनाई नहीं दिया",
   "voice.ask.no_speech.detail": "वॉइस शॉर्टकट फिर दबाएँ और कुछ सेकंड में बोलना शुरू करें। सेटिंग्स > परिचय में आवाज़ कैप्चर लॉग दिखाता है कि माइक ने क्या किया।",
   "voice.ask.cancelled.title": "आवाज़ वाला सवाल रद्द किया गया",
+  "quick_ask.title": "Hermes से पूछें",
+  "quick_ask.placeholder": "इस पेज के बारे में पूछें…",
+  "quick_ask.hint": "Enter भेजता है। Tab क्रियाओं तक ले जाता है; क्रिया आपके लिखे को अतिरिक्त निर्देश मानती है। Esc बंद करता है।",
 });

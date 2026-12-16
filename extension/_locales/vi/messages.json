@@ -1647,18 +1647,6 @@
     "message": "Thay vào đó: {text}",
     "description": "Runtime interface message browser_limits.instead"
   },
-  "runtime_browser_limits_menus_sidebar_shortcut_instead": {
-    "message": "Nhấn vào ô chat một lần, hoặc dùng Alt+Shift+H để hỏi bằng giọng nói.",
-    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.instead"
-  },
-  "runtime_browser_limits_menus_sidebar_shortcut_label": {
-    "message": "Phím tắt chat: Ctrl+Shift+H",
-    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.label"
-  },
-  "runtime_browser_limits_menus_sidebar_shortcut_reason": {
-    "message": "Ctrl+Shift+H (Command+Shift+H trên macOS) mở thanh bên và đặt con trỏ vào ô chat, nhưng Firefox vẫn giữ tiêu điểm bàn phím ở trang hoặc thanh địa chỉ. Phím tắt không bao giờ đóng thanh bên đang mở.",
-    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.reason"
-  },
   "runtime_browser_limits_side_panel_dictation_instead": {
     "message": "Hãy gõ thay thế, hoặc bật chuyển âm thanh thành văn bản trên cổng Hermes của bạn.",
     "description": "Runtime interface message browser_limits.side_panel_dictation.instead"
@@ -3886,6 +3874,18 @@
   "runtime_projects_unavailable_webapp_sign_in": {
     "message": "Dự án cần phiên đăng nhập của Hermes Web. Hãy mở Hermes Web một lần (chạy hermes webapp), rồi thử lại.",
     "description": "Runtime interface message projects.unavailable.webapp_sign_in"
+  },
+  "runtime_quick_ask_hint": {
+    "message": "Enter để gửi. Tab tới các thao tác; thao tác dùng nội dung bạn gõ làm hướng dẫn thêm. Esc để đóng.",
+    "description": "Runtime interface message quick_ask.hint"
+  },
+  "runtime_quick_ask_placeholder": {
+    "message": "Hỏi về trang này…",
+    "description": "Runtime interface message quick_ask.placeholder"
+  },
+  "runtime_quick_ask_title": {
+    "message": "Hỏi Hermes",
+    "description": "Runtime interface message quick_ask.title"
   },
   "runtime_read_aloud_failed": {
     "message": "Không thể đọc to phản hồi này",

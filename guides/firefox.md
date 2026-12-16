@@ -75,7 +75,7 @@ The tables below are generated from `extension/lib/browser-capability-matrix.mjs
 | Right-click menu | Supported | Supported | The same submenu, on the same kinds of target, through the contextMenus permission. | Browser API | - |
 | Toolbar button | Supported | Supported | Opens the sidebar, and closes it again when it is already open. | Browser API | - |
 | Open shortcut: Alt+H | Supported | Supported | Alt+H runs the toolbar button. Change it on about:addons under Manage Extension Shortcuts. | Browser API | - |
-| Chat shortcut: Ctrl+Shift+H | Supported | Limited | Ctrl+Shift+H (Command+Shift+H on macOS) opens the sidebar and puts the cursor in the chat box, but Firefox keeps keyboard focus on the page or address bar. It never closes an open sidebar. | Browser API | Click the chat box once, or use Alt+Shift+H to ask by voice. |
+| Chat shortcut: Ctrl+Shift+H | Supported | Supported | Ctrl+Shift+H (Command+Shift+H on macOS) opens a quick-ask popup with the cursor in it, because Firefox never gives an extension sidebar keyboard focus. Enter sends to the sidebar chat; Tab reaches the actions. | Browser API | - |
 | Voice question shortcut: Alt+Shift+H | Supported | Supported | Alt+Shift+H opens the sidebar and starts listening; a pause sends the question. The first time, Firefox asks for the mic in a Hermes tab. | Browser API | - |
 
 ### What is not fully supported on Chromium

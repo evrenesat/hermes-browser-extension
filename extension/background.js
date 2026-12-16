@@ -1088,8 +1088,35 @@ browserApi.action.onClicked.addListener(handleActionClick);
 // await (the only moment the browser counts the key press as user input), then
 // leave the panel an intent: focus the chat box, or start a voice question.
 // open() never closes an open panel, unlike the toolbar button's toggle().
+// Firefox never gives an extension sidebar keyboard focus when it opens, but
+// it does focus a toolbar popup. Ctrl+Shift+H opens the quick-ask popup there.
+const QUICK_ASK_PAGE = 'quick-ask.html';
+
+function openQuickAskPopup() {
+  const action = browserApi.action;
+  if (browserApi.sidePanel || !browserApi.sidebarAction || typeof action?.openPopup !== 'function' || typeof action?.setPopup !== 'function') return null;
+  try {
+    action.setPopup({ popup: QUICK_ASK_PAGE });
+    const opening = action.openPopup();
+    return Promise.resolve(opening)
+      .catch((error) => {
+        console.warn('[Hermes Browser] Quick ask popup could not open:', error);
+        return false;
+      })
+      .finally(() => action.setPopup({ popup: '' }));
+  } catch (error) {
+    console.warn('[Hermes Browser] Quick ask popup could not open:', error);
+    action.setPopup({ popup: '' });
+    return null;
+  }
+}
+
 function handlePanelCommand(command, tab) {
   if (!isPanelIntentCommand(command)) return undefined;
+  if (command === 'focus-chat') {
+    const popup = openQuickAskPopup();
+    if (popup) return popup;
+  }
   const opening = Promise.resolve(openHermesPanelFromGesture(tab)).catch((error) => {
     console.warn('[Hermes Browser] Shortcut could not open the panel:', error);
     return false;

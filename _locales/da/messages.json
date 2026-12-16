@@ -1647,18 +1647,6 @@
     "message": "I stedet: {text}",
     "description": "Runtime interface message browser_limits.instead"
   },
-  "runtime_browser_limits_menus_sidebar_shortcut_instead": {
-    "message": "Klik én gang i chatfeltet, eller brug Alt+Shift+H til at spørge med stemmen.",
-    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.instead"
-  },
-  "runtime_browser_limits_menus_sidebar_shortcut_label": {
-    "message": "Genvej til chat: Ctrl+Shift+H",
-    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.label"
-  },
-  "runtime_browser_limits_menus_sidebar_shortcut_reason": {
-    "message": "Ctrl+Shift+H (Command+Shift+H på macOS) åbner sidebjælken og sætter markøren i chatfeltet, men Firefox beholder tastaturfokus på siden eller adresselinjen. Den lukker aldrig en åben sidebjælke.",
-    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.reason"
-  },
   "runtime_browser_limits_side_panel_dictation_instead": {
     "message": "Skriv i stedet, eller slå lydtranskription til på din Hermes-gateway.",
     "description": "Runtime interface message browser_limits.side_panel_dictation.instead"
@@ -3886,6 +3874,18 @@
   "runtime_projects_unavailable_webapp_sign_in": {
     "message": "Projekter har brug for Hermes Webs login. Åbn Hermes Web én gang (kør hermes webapp), og prøv igen.",
     "description": "Runtime interface message projects.unavailable.webapp_sign_in"
+  },
+  "runtime_quick_ask_hint": {
+    "message": "Enter sender. Tab går til handlingerne; en handling bruger din tekst som ekstra instruktioner. Esc lukker.",
+    "description": "Runtime interface message quick_ask.hint"
+  },
+  "runtime_quick_ask_placeholder": {
+    "message": "Spørg om denne side…",
+    "description": "Runtime interface message quick_ask.placeholder"
+  },
+  "runtime_quick_ask_title": {
+    "message": "Spørg Hermes",
+    "description": "Runtime interface message quick_ask.title"
   },
   "runtime_read_aloud_failed": {
     "message": "Dette svar kunne ikke læses højt",

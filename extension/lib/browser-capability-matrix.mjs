@@ -344,7 +344,7 @@ export const BROWSER_CAPABILITY_ROWS = Object.freeze([
     'menus',
     'Chat shortcut: Ctrl+Shift+H',
     cell(S.SUPPORTED, C.BROWSER_API, 'Ctrl+Shift+H (Command+Shift+H on macOS) opens the side panel and puts the cursor in the chat box. Change it on the browser extension shortcuts page.', '', K.RUN),
-    cell(S.LIMITED, C.BROWSER_API, 'Ctrl+Shift+H (Command+Shift+H on macOS) opens the sidebar and puts the cursor in the chat box, but Firefox keeps keyboard focus on the page or address bar. It never closes an open sidebar.', 'Click the chat box once, or use Alt+Shift+H to ask by voice.', K.RUN),
+    cell(S.SUPPORTED, C.BROWSER_API, 'Ctrl+Shift+H (Command+Shift+H on macOS) opens a quick-ask popup with the cursor in it, because Firefox never gives an extension sidebar keyboard focus. Enter sends to the sidebar chat; Tab reaches the actions.', '', K.RUN),
   ),
   row(
     'menus.voice-shortcut',

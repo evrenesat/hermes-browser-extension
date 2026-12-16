@@ -2306,9 +2306,6 @@ export default Object.freeze({
   "voice.remember_hint": "Firefox sorduğunda “Bu kararı hatırla” seçeneğini işaretleyin. Kenar çubuğu mikrofonu bir dahaki sefere doğrudan çalışır.",
   "manifest.command_focus_chat": "Hermes'i aç ve sohbet kutusuna odaklan",
   "manifest.command_voice_ask": "Bu sayfa hakkında Hermes'e sesle sor",
-  "browser_limits.menus_sidebar_shortcut.label": "Sohbet kısayolu: Ctrl+Shift+H",
-  "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (macOS'ta Command+Shift+H) kenar çubuğunu açar ve imleci sohbet kutusuna koyar, ancak Firefox klavye odağını sayfada veya adres çubuğunda tutar. Açık kenar çubuğunu asla kapatmaz.",
-  "browser_limits.menus_sidebar_shortcut.instead": "Sohbet kutusuna bir kez tıklayın veya sesle sormak için Alt+Shift+H kullanın.",
   "actions.strip.label": "Eylemler",
   "actions.default.summarize_page": "Bu sayfayı özetle",
   "actions.needs_selection.title": "Önce metin seçin",
@@ -2335,4 +2332,7 @@ export default Object.freeze({
   "voice.ask.no_speech.title": "Hiçbir şey duyulmadı",
   "voice.ask.no_speech.detail": "Ses kısayoluna tekrar basın ve birkaç saniye içinde konuşmaya başlayın. Ayarlar > Hakkında'daki ses kaydı günlüğü mikrofonun ne yaptığını gösterir.",
   "voice.ask.cancelled.title": "Sesli soru iptal edildi",
+  "quick_ask.title": "Hermes'e sor",
+  "quick_ask.placeholder": "Bu sayfa hakkında sorun…",
+  "quick_ask.hint": "Enter gönderir. Tab eylemlere götürür; bir eylem yazdığınızı ek talimat olarak kullanır. Esc kapatır.",
 });

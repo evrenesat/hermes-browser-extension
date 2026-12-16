@@ -2306,9 +2306,6 @@ export default Object.freeze({
   "voice.remember_hint": "W przeglądarce Firefox zaznacz „Zapamiętaj tę decyzję”, gdy pojawi się pytanie. Następnym razem mikrofon na pasku bocznym zadziała od razu.",
   "manifest.command_focus_chat": "Otwórz Hermes i przejdź do pola czatu",
   "manifest.command_voice_ask": "Zapytaj Hermes głosowo o tę stronę",
-  "browser_limits.menus_sidebar_shortcut.label": "Skrót czatu: Ctrl+Shift+H",
-  "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (Command+Shift+H w macOS) otwiera pasek boczny i ustawia kursor w polu czatu, ale Firefox zostawia fokus klawiatury na stronie lub pasku adresu. Nigdy nie zamyka otwartego paska.",
-  "browser_limits.menus_sidebar_shortcut.instead": "Kliknij raz w pole czatu albo zapytaj głosowo skrótem Alt+Shift+H.",
   "actions.strip.label": "Akcje",
   "actions.default.summarize_page": "Podsumuj tę stronę",
   "actions.needs_selection.title": "Najpierw zaznacz tekst",
@@ -2335,4 +2332,7 @@ export default Object.freeze({
   "voice.ask.no_speech.title": "Nic nie usłyszano",
   "voice.ask.no_speech.detail": "Naciśnij ponownie skrót głosowy i zacznij mówić w ciągu kilku sekund. Dziennik nagrywania głosu w Ustawienia > Informacje pokazuje, co zrobił mikrofon.",
   "voice.ask.cancelled.title": "Pytanie głosowe anulowane",
+  "quick_ask.title": "Zapytaj Hermes",
+  "quick_ask.placeholder": "Zapytaj o tę stronę…",
+  "quick_ask.hint": "Enter wysyła. Tab prowadzi do akcji; akcja używa wpisanego tekstu jako dodatkowych instrukcji. Esc zamyka.",
 });

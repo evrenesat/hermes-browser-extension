@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="quick_ask.title">Ask Hermes</title>
+    <link rel="stylesheet" href="lib/fonts.css" />
+    <link rel="stylesheet" href="sidepanel-calm.css" />
+    <link rel="stylesheet" href="quick-ask.css" />
+  </head>
+  <body class="quick-ask-page">
+    <main class="quick-ask" aria-labelledby="quickAskTitle">
+      <h1 id="quickAskTitle" class="quick-ask-title" data-i18n="quick_ask.title">Ask Hermes</h1>
+      <textarea id="quickAskInput" class="quick-ask-input" rows="3" maxlength="8000" placeholder="Ask about this page…" data-i18n-placeholder="quick_ask.placeholder" aria-labelledby="quickAskTitle" autofocus></textarea>
+      <div id="quickAskPresets" class="quick-ask-presets" role="toolbar" aria-label="Actions" data-i18n-aria-label="actions.strip.label"></div>
+      <p class="quick-ask-hint" data-i18n="quick_ask.hint">Enter sends. Tab reaches the actions; an action uses what you typed as extra instructions. Esc closes.</p>
+      <p id="quickAskStatus" class="quick-ask-status" role="status" aria-live="polite" hidden></p>
+    </main>
+    <script type="module" src="quick-ask.js"></script>
+  </body>
+</html>

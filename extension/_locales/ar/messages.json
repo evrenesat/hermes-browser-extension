@@ -1647,18 +1647,6 @@
     "message": "البديل: {text}",
     "description": "Runtime interface message browser_limits.instead"
   },
-  "runtime_browser_limits_menus_sidebar_shortcut_instead": {
-    "message": "انقر مرة على مربع الدردشة، أو استخدم Alt+Shift+H للسؤال بالصوت.",
-    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.instead"
-  },
-  "runtime_browser_limits_menus_sidebar_shortcut_label": {
-    "message": "اختصار الدردشة: Ctrl+Shift+H",
-    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.label"
-  },
-  "runtime_browser_limits_menus_sidebar_shortcut_reason": {
-    "message": "يفتح Ctrl+Shift+H (أو Command+Shift+H على macOS) الشريط الجانبي ويضع المؤشر في مربع الدردشة، لكن Firefox يبقي تركيز لوحة المفاتيح على الصفحة أو شريط العنوان. لا يغلق شريطًا جانبيًا مفتوحًا أبدًا.",
-    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.reason"
-  },
   "runtime_browser_limits_side_panel_dictation_instead": {
     "message": "اكتب بدلًا من ذلك، أو فعّل نسخ الصوت على بوابة Hermes.",
     "description": "Runtime interface message browser_limits.side_panel_dictation.instead"
@@ -3886,6 +3874,18 @@
   "runtime_projects_unavailable_webapp_sign_in": {
     "message": "تحتاج المشاريع إلى تسجيل الدخول في Hermes Web. افتح Hermes Web مرة واحدة (شغّل hermes webapp) ثم حاول مجددًا.",
     "description": "Runtime interface message projects.unavailable.webapp_sign_in"
+  },
+  "runtime_quick_ask_hint": {
+    "message": "Enter للإرسال. Tab للانتقال إلى الإجراءات، ويُستخدم ما كتبته كتعليمات إضافية. Esc للإغلاق.",
+    "description": "Runtime interface message quick_ask.hint"
+  },
+  "runtime_quick_ask_placeholder": {
+    "message": "اسأل عن هذه الصفحة…",
+    "description": "Runtime interface message quick_ask.placeholder"
+  },
+  "runtime_quick_ask_title": {
+    "message": "اسأل Hermes",
+    "description": "Runtime interface message quick_ask.title"
   },
   "runtime_read_aloud_failed": {
     "message": "تعذّرت قراءة هذا الرد بصوت عالٍ",

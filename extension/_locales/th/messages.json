@@ -1647,18 +1647,6 @@
     "message": "ทางเลือกแทน: {text}",
     "description": "Runtime interface message browser_limits.instead"
   },
-  "runtime_browser_limits_menus_sidebar_shortcut_instead": {
-    "message": "คลิกช่องแชทหนึ่งครั้ง หรือใช้ Alt+Shift+H เพื่อถามด้วยเสียง",
-    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.instead"
-  },
-  "runtime_browser_limits_menus_sidebar_shortcut_label": {
-    "message": "ปุ่มลัดแชท: Ctrl+Shift+H",
-    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.label"
-  },
-  "runtime_browser_limits_menus_sidebar_shortcut_reason": {
-    "message": "Ctrl+Shift+H (Command+Shift+H บน macOS) เปิดแถบด้านข้างและวางเคอร์เซอร์ในช่องแชท แต่ Firefox ยังคงโฟกัสคีย์บอร์ดไว้ที่หน้าเว็บหรือแถบที่อยู่ และจะไม่ปิดแถบด้านข้างที่เปิดอยู่",
-    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.reason"
-  },
   "runtime_browser_limits_side_panel_dictation_instead": {
     "message": "พิมพ์แทน หรือเปิดการถอดเสียงในเกตเวย์ Hermes ของคุณ",
     "description": "Runtime interface message browser_limits.side_panel_dictation.instead"
@@ -3886,6 +3874,18 @@
   "runtime_projects_unavailable_webapp_sign_in": {
     "message": "โปรเจกต์ต้องใช้การลงชื่อเข้าใช้ของ Hermes Web เปิด Hermes Web หนึ่งครั้ง (รัน hermes webapp) แล้วลองอีกครั้ง",
     "description": "Runtime interface message projects.unavailable.webapp_sign_in"
+  },
+  "runtime_quick_ask_hint": {
+    "message": "Enter ส่ง Tab ไปยังการทำงาน ซึ่งจะใช้ข้อความที่พิมพ์เป็นคำสั่งเพิ่มเติม Esc ปิด",
+    "description": "Runtime interface message quick_ask.hint"
+  },
+  "runtime_quick_ask_placeholder": {
+    "message": "ถามเกี่ยวกับหน้านี้…",
+    "description": "Runtime interface message quick_ask.placeholder"
+  },
+  "runtime_quick_ask_title": {
+    "message": "ถาม Hermes",
+    "description": "Runtime interface message quick_ask.title"
   },
   "runtime_read_aloud_failed": {
     "message": "ไม่สามารถอ่านคำตอบนี้ออกเสียงได้",

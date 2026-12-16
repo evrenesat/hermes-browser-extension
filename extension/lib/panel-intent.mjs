@@ -14,12 +14,25 @@ export const PANEL_INTENT_TTL_MS = 30_000;
 export const PANEL_INTENTS = Object.freeze({
   focusChat: 'focus-chat',
   voiceAsk: 'voice-ask',
+  // From the Firefox quick-ask popup: { text, presetId }.
+  quickAsk: 'quick-ask',
 });
+// Longest question the quick-ask popup hands over.
+export const PANEL_INTENT_MAX_TEXT = 8000;
 
 const KNOWN_INTENTS = new Set(Object.values(PANEL_INTENTS));
+const COMMAND_INTENTS = new Set([PANEL_INTENTS.focusChat, PANEL_INTENTS.voiceAsk]);
 
 export function isPanelIntentCommand(command) {
-  return KNOWN_INTENTS.has(String(command || ''));
+  return COMMAND_INTENTS.has(String(command || ''));
+}
+
+/** The question and preset a quick-ask intent carries, bounded. */
+export function quickAskPayload(value) {
+  return {
+    text: String(value?.text || '').trim().slice(0, PANEL_INTENT_MAX_TEXT),
+    presetId: String(value?.presetId || '').trim().slice(0, 64),
+  };
 }
 
 export function makePanelIntent(intent, { windowId = null, now = Date.now() } = {}) {

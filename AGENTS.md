@@ -23,12 +23,12 @@ See `docs/design/ui-revamp.md` for the design system and decisions.
 
 ## Keyboard, voice and actions
 
-- Shortcuts: `focus-chat` and `voice-ask` commands in both manifests. `background.js` opens the panel before any await, then leaves a panel intent (`lib/panel-intent.mjs`: session storage plus a runtime message); the panel acts on it once.
+- Shortcuts: `focus-chat` and `voice-ask` commands in both manifests. On Firefox `focus-chat` opens `quick-ask.html` as the toolbar popup (`action.setPopup` + `openPopup`, then the popup is cleared so the toolbar button still toggles the sidebar), because Firefox never focuses an extension sidebar; the popup hands `{ text, presetId }` to the panel as a `quick-ask` intent. `background.js` opens the panel before any await, then leaves a panel intent (`lib/panel-intent.mjs`: session storage plus a runtime message); the panel acts on it once.
 - Voice: `lib/voice-capture.mjs` holds the pure timing decisions (getUserMedia timeout, voice-ask pause/no-speech rules); `lib/voice-trace.mjs` is the step log shown in Settings > About and in copied diagnostics. Record a trace step for every new capture branch.
 - In the Firefox sidebar the mic permission reads `prompt` and getUserMedia never settles, so the panel opens `voice-dictation.html?autostart=1` instead. That page must read settings through `hydrateHermesBrowserSettingsFromStorage`, because the API token is in the saved-connection secrets.
 - Spoken answers: a turn whose text came from voice is read aloud through the read-aloud player when it finishes (`speakLatestReply`); `openingForSpeech` in `lib/read-aloud.mjs` picks the opening.
 - Actions strip (`lib/action-presets.mjs`) and Settings > Actions & prompts (`lib/context-menu-editor.mjs`, list and detail views) both read the right-click config; panel presets run through `executeContextMenuRequest(request, 'current')`.
-- Harness: `temp/harness/kv.mjs` (Chromium scenarios: iconRows, presets, actionsPane, voiceAsk, dictationTab; `FAKE_MIC=1`), `temp/harness/ff-voice.mjs` (real Firefox sidebar: mic, `GRANT=1` to simulate a remembered mic grant, `SHORTCUT=focus-chat|voice-ask`). `npm run build` wipes `dist/firefox`; rebuild it before Firefox runs.
+- Harness: `temp/harness/kv.mjs` (Chromium scenarios: iconRows, presets, actionsPane, voiceAsk, dictationTab; `FAKE_MIC=1`), `temp/harness/ff-voice.mjs` (real Firefox sidebar: mic, `GRANT=1` to simulate a remembered mic grant, `SHORTCUT=focus-chat|voice-ask`, `POPUP_E2E=1` for quick ask, `REVAMP=1` for the new sidebar with vertical tabs, `GRANT_HOSTS=1` for all-sites access). `npm run build` wipes `dist/firefox`; rebuild it before Firefox runs.
 
 ## Working rules
 

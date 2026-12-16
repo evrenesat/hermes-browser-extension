@@ -2306,9 +2306,6 @@ export default Object.freeze({
   "voice.remember_hint": "Firefox에서 물어보면 “이 결정 기억하기”를 선택하세요. 다음부터 사이드바 마이크가 바로 작동합니다.",
   "manifest.command_focus_chat": "Hermes를 열고 채팅 입력란에 포커스",
   "manifest.command_voice_ask": "이 페이지에 대해 Hermes에게 음성으로 질문",
-  "browser_limits.menus_sidebar_shortcut.label": "채팅 단축키: Ctrl+Shift+H",
-  "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H(macOS에서는 Command+Shift+H)는 사이드바를 열고 커서를 채팅 입력란에 두지만, Firefox는 키보드 포커스를 페이지나 주소 표시줄에 그대로 둡니다. 열린 사이드바를 닫지 않습니다.",
-  "browser_limits.menus_sidebar_shortcut.instead": "채팅 입력란을 한 번 클릭하거나 Alt+Shift+H로 음성 질문하세요.",
   "actions.strip.label": "작업",
   "actions.default.summarize_page": "이 페이지 요약",
   "actions.needs_selection.title": "먼저 텍스트를 선택하세요",
@@ -2335,4 +2332,7 @@ export default Object.freeze({
   "voice.ask.no_speech.title": "아무것도 들리지 않았습니다",
   "voice.ask.no_speech.detail": "음성 단축키를 다시 누르고 몇 초 안에 말하세요. 설정 > 정보의 음성 입력 기록에서 마이크 동작을 볼 수 있습니다.",
   "voice.ask.cancelled.title": "음성 질문을 취소했습니다",
+  "quick_ask.title": "Hermes에게 질문",
+  "quick_ask.placeholder": "이 페이지에 대해 질문…",
+  "quick_ask.hint": "Enter로 전송합니다. Tab으로 작업으로 이동하며, 입력한 내용은 추가 지시로 쓰입니다. Esc로 닫습니다.",
 });

@@ -583,6 +583,7 @@ import {
   PANEL_INTENT_STORAGE_KEY,
   isFreshPanelIntent,
   panelIntentStorageArea,
+  quickAskPayload,
 } from './lib/panel-intent.mjs';
 import {
   WAKE_MESSAGES,
@@ -19174,14 +19175,13 @@ async function selectedTextInTab(tabId) {
   }
 }
 
-async function runActionPreset(id) {
+async function runActionPreset(id, { composerText = els.input?.value || '', fromComposer = true } = {}) {
   const preset = actionPresetItems.find((entry) => entry.id === id);
   const tab = await actionPresetTargetTab();
   if (!preset || !tab?.id || !tab.url) {
     setStatus('warn', t('actions.failed.title'), t('actions.no_tab'), { translateDetail: false });
     return false;
   }
-  const composerText = els.input?.value || '';
   const plan = presetRunPlan(preset, { selection: await selectedTextInTab(tab.id), composerText });
   if (!plan.ok) {
     setStatus('warn', t('actions.needs_selection.title'), t('actions.needs_selection.detail'), { translateDetail: false });
@@ -19208,7 +19208,7 @@ async function runActionPreset(id) {
     setStatus('warn', t('actions.failed.title'), t('actions.no_tab'), { translateDetail: false });
     return false;
   }
-  if (plan.usedComposerText && els.input) {
+  if (fromComposer && plan.usedComposerText && els.input) {
     els.input.value = '';
     els.input.dispatchEvent(new Event('input', { bubbles: true }));
   }
@@ -30158,7 +30158,20 @@ async function handlePanelIntent(value) {
     await startVoiceAsk();
     return true;
   }
+  if (value.intent === PANEL_INTENTS.quickAsk) return handleQuickAsk(quickAskPayload(value));
   return focusComposerFromShortcut();
+}
+
+async function handleQuickAsk({ text, presetId }) {
+  if (presetId) {
+    if (!actionPresetItems.length) await loadActionPresets();
+    return runActionPreset(presetId, { composerText: text, fromComposer: false });
+  }
+  if (!text || !els.input) return focusComposerFromShortcut();
+  els.input.value = text;
+  els.input.dispatchEvent(new Event('input', { bubbles: true }));
+  els.composer?.requestSubmit();
+  return true;
 }
 
 async function consumePendingPanelIntent() {

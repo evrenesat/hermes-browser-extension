@@ -2306,9 +2306,6 @@ export default Object.freeze({
   "voice.remember_hint": "En Firefox, marca «Recordar esta decisión» cuando se pregunte. Así el micrófono de la barra lateral funcionará directamente la próxima vez.",
   "manifest.command_focus_chat": "Abrir Hermes y enfocar el cuadro de chat",
   "manifest.command_voice_ask": "Preguntar a Hermes por voz sobre esta página",
-  "browser_limits.menus_sidebar_shortcut.label": "Atajo de chat: Ctrl+Shift+H",
-  "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (Command+Shift+H en macOS) abre la barra lateral y pone el cursor en el cuadro de chat, pero Firefox mantiene el foco del teclado en la página o la barra de direcciones. Nunca cierra una barra lateral abierta.",
-  "browser_limits.menus_sidebar_shortcut.instead": "Haz clic una vez en el cuadro de chat o usa Alt+Shift+H para preguntar por voz.",
   "actions.strip.label": "Acciones",
   "actions.default.summarize_page": "Resumir esta página",
   "actions.needs_selection.title": "Selecciona texto primero",
@@ -2335,4 +2332,7 @@ export default Object.freeze({
   "voice.ask.no_speech.title": "No se oyó nada",
   "voice.ask.no_speech.detail": "Pulsa de nuevo el atajo de voz y empieza a hablar en pocos segundos. El registro de captura de voz en Ajustes > Acerca de muestra qué hizo el micrófono.",
   "voice.ask.cancelled.title": "Pregunta por voz cancelada",
+  "quick_ask.title": "Preguntar a Hermes",
+  "quick_ask.placeholder": "Pregunta sobre esta página…",
+  "quick_ask.hint": "Enter envía. Tab lleva a las acciones; una acción usa lo que escribiste como instrucciones extra. Esc cierra.",
 });

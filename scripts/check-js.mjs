@@ -46,6 +46,7 @@ export const CHECK_JS_COMMANDS = Object.freeze([
   'node --check extension/lib/assistant-clipboard.mjs',
   'node --check extension/request-permissions.js',
   'node --check extension/voice-dictation.js',
+  'node --check extension/quick-ask.js',
   'node --check extension/wake-listener.js',
   'node --check extension/lib/wake-word.mjs',
   'node --check extension/lib/wake-recognition.mjs',

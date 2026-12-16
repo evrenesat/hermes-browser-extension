@@ -1,3 +1,4 @@
+import { safeTab } from './browser-context-protocol.mjs';
 import {
   contextMenuContextPolicy,
   contextMenuUrlDigest,
@@ -98,7 +99,10 @@ export async function buildContextMenuTurn({ request: rawRequest, tab, capturedP
   const request = normalizeContextMenuRequest(rawRequest, { now: Number(rawRequest?.createdAt || 0) + 1 });
   if (!request || !await contextMenuRequestMatchesTab(request, tab)) return null;
   const policy = contextMenuContextPolicy(request);
-  const activeTab = { ...tab };
+  // Firefox tab objects carry fields the context protocol refuses (for
+  // example sharingState with undefined members); send the same plain tab the
+  // chat path sends, plus the window the request is pinned to.
+  const activeTab = { ...safeTab(tab), windowId: tab.windowId };
   const pageContext = policy.capturePage
     ? {
       ...(capturedPageContext && typeof capturedPageContext === 'object'

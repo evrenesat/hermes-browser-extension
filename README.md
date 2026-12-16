@@ -140,7 +140,7 @@ Do not sideload the GitHub source zip/tar.gz. Those are source archives, not a F
 | Keys | What it does |
 |---|---|
 | `Alt+H` | Toolbar button: opens the panel (toggles the Firefox sidebar). |
-| `Ctrl+Shift+H` (`Cmd+Shift+H` on macOS) | Opens the panel and puts the cursor in the chat box. It never closes an open sidebar. |
+| `Ctrl+Shift+H` (`Cmd+Shift+H` on macOS) | Chromium: opens the side panel with the cursor in the chat box. Firefox: opens a small quick-ask popup with the cursor in it (Firefox never gives an extension sidebar keyboard focus). Enter sends to the sidebar chat; Tab reaches the actions, and an action uses what you typed as extra instructions. |
 | `Alt+Shift+H` | Opens the panel and listens. Ask about the page; a pause sends it, a second press sends at once, `Esc` cancels. |
 | `Tab` in the chat box | Moves to the Actions strip (your right-click prompt actions). Arrows or `1`-`9` pick, `Enter` runs, `Esc` goes back. |
 
@@ -150,7 +150,7 @@ Answers to spoken questions are read aloud. Settings > Voice > Spoken answers tu
 
 Known issues:
 
-- Firefox opens the sidebar from `Cmd+Shift+H` but keeps keyboard focus on the page or address bar, so click the chat box once before typing. `Alt+Shift+H` needs no focus.
+- Firefox never moves keyboard focus into an extension sidebar (its `SidebarFocused` event has no handler in the extension sidebar wrapper), which is why `Cmd+Shift+H` uses the quick-ask popup there.
 - The first mic use in the Firefox sidebar opens a Hermes tab to ask for the microphone. Tick "Remember this decision" there; after that the sidebar records directly.
 - If the mic seems to do nothing, Settings > About > Voice capture log shows each step of the last attempt.
 

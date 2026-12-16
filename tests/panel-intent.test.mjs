@@ -66,3 +66,24 @@ test('the panel acts on stored and messaged intents', () => {
   assert.match(source, /await consumePendingPanelIntent\(\);/);
   assert.match(source, /if \(value\.intent === PANEL_INTENTS\.voiceAsk\)/);
 });
+
+test('quick ask is a panel intent but not a keyboard command, and its payload is bounded', async () => {
+  const { quickAskPayload, PANEL_INTENT_MAX_TEXT } = await import('../extension/lib/panel-intent.mjs');
+  assert.equal(isPanelIntentCommand('quick-ask'), false);
+  const intent = { ...makePanelIntent(PANEL_INTENTS.quickAsk, { now: 1000 }), text: 'x'.repeat(PANEL_INTENT_MAX_TEXT + 10), presetId: ' summarize ' };
+  assert.equal(isFreshPanelIntent(intent, { now: 1200 }), true);
+  const payload = quickAskPayload(intent);
+  assert.equal(payload.text.length, PANEL_INTENT_MAX_TEXT);
+  assert.equal(payload.presetId, 'summarize');
+});
+
+test('on Firefox the chat shortcut opens the quick-ask popup and clears it again', () => {
+  const source = read('extension/background.js');
+  const fn = source.slice(source.indexOf('function openQuickAskPopup()'), source.indexOf('function handlePanelCommand('));
+  assert.match(fn, /action\.setPopup\(\{ popup: QUICK_ASK_PAGE \}\);\s*const opening = action\.openPopup\(\);/);
+  assert.match(fn, /\.finally\(\(\) => action\.setPopup\(\{ popup: '' \}\)\)/);
+  assert.match(fn, /browserApi\.sidePanel \|\| !browserApi\.sidebarAction/, 'Chromium keeps the side panel path');
+  const page = read('extension/quick-ask.js');
+  assert.match(page, /browserApi\?\.sidebarAction\?\.open\?\.\(\)/);
+  assert.match(page, /deliver\(\{ text: input\.value, presetId: presets\[digit\]\.id \}\)/);
+});

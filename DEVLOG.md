@@ -1,5 +1,12 @@
 # DEVLOG
 
+## 2026-12-16 — Firefox quick ask for Ctrl+Shift+H, right-click turns on Firefox
+
+- Owner report: Ctrl+Shift+H still focused nothing in Firefox 160 (new sidebar, vertical tabs). Firefox source: `SidebarController.show()` fires `SidebarFocused` on the sidebar wrapper window, and the extension wrapper (`webext-panels.js`) has no handler, so an extension sidebar never takes focus; reproduced with `sidebar.revamp`.
+- Fix: on Firefox the command opens `quick-ask.html` as the toolbar popup (Firefox focuses popups). Enter sends the question; Tab, arrows, 1-9 pick an action that uses the typed text as extra instructions. The popup opens the sidebar from the key handler and hands a `quick-ask` intent over. Chromium keeps the side-panel focus path.
+- Found while testing: right-click prompt turns never ran on Firefox. `buildContextMenuTurn` spread the raw tab, and Firefox tabs carry `sharingState` with undefined members, which the context protocol rejects ("BCP v2 rejected an unsupported external value"). The turn now uses `safeTab()` plus `windowId`, like the chat path.
+- Verified in the Firefox harness: popup focused, plain question sent, preset + extra text + page text sent.
+
 ## 2026-12-16 — feat/panel-keyboard-voice: shortcuts, voice ask, spoken answers, actions page, Firefox mic
 
 - Button icon rows (Settings > Assist): the calm choice-card grid had two columns for three visible children, so the label was squeezed into the 16px mark column. Icon cards now get `auto 1fr 16px`.

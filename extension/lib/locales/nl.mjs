@@ -2306,9 +2306,6 @@ export default Object.freeze({
   "voice.remember_hint": "Vink in Firefox „Deze beslissing onthouden” aan wanneer erom gevraagd wordt. De microfoon in de zijbalk werkt dan de volgende keer direct.",
   "manifest.command_focus_chat": "Hermes openen en het chatvak focussen",
   "manifest.command_voice_ask": "Hermes met je stem vragen over deze pagina",
-  "browser_limits.menus_sidebar_shortcut.label": "Chatsneltoets: Ctrl+Shift+H",
-  "browser_limits.menus_sidebar_shortcut.reason": "Ctrl+Shift+H (Command+Shift+H op macOS) opent de zijbalk en zet de cursor in het chatvak, maar Firefox houdt de toetsenbordfocus op de pagina of adresbalk. Een open zijbalk wordt nooit gesloten.",
-  "browser_limits.menus_sidebar_shortcut.instead": "Klik één keer in het chatvak, of gebruik Alt+Shift+H om met je stem te vragen.",
   "actions.strip.label": "Acties",
   "actions.default.summarize_page": "Deze pagina samenvatten",
   "actions.needs_selection.title": "Selecteer eerst tekst",
@@ -2335,4 +2332,7 @@ export default Object.freeze({
   "voice.ask.no_speech.title": "Niets gehoord",
   "voice.ask.no_speech.detail": "Druk opnieuw op de spraaksneltoets en begin binnen een paar seconden te praten. Het logboek spraakopname bij Instellingen > Over laat zien wat de microfoon deed.",
   "voice.ask.cancelled.title": "Spraakvraag geannuleerd",
+  "quick_ask.title": "Vraag het Hermes",
+  "quick_ask.placeholder": "Vraag iets over deze pagina…",
+  "quick_ask.hint": "Enter verstuurt. Tab gaat naar de acties; een actie gebruikt je tekst als extra instructie. Esc sluit.",
 });
