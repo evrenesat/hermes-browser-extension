@@ -19,6 +19,14 @@
     "message": "Hermes Browser Extension kenar çubuğunu aç",
     "description": "Hermes Browser openSidebar"
   },
+  "commandFocusChat": {
+    "message": "Hermes'i aç ve sohbet kutusuna odaklan",
+    "description": "Hermes Browser commandFocusChat"
+  },
+  "commandVoiceAsk": {
+    "message": "Bu sayfa hakkında Hermes'e sesle sor",
+    "description": "Hermes Browser commandVoiceAsk"
+  },
   "runtime_a11y_extension_controls": {
     "message": "Hermes Browser Extension kontrolleri",
     "description": "Runtime interface message a11y.extension_controls"
@@ -130,6 +138,34 @@
   "runtime_account_unavailable_unreachable": {
     "message": "Oturum açmayı denetlemek için bu ağ geçidine ulaşılamadı.",
     "description": "Runtime interface message account.unavailable.unreachable"
+  },
+  "runtime_actions_default_summarize_page": {
+    "message": "Bu sayfayı özetle",
+    "description": "Runtime interface message actions.default.summarize_page"
+  },
+  "runtime_actions_failed_title": {
+    "message": "Eylem çalışmadı",
+    "description": "Runtime interface message actions.failed.title"
+  },
+  "runtime_actions_needs_selection_detail": {
+    "message": "Bu eylem seçili metinle çalışır. Sayfada metin seçip yeniden çalıştırın.",
+    "description": "Runtime interface message actions.needs_selection.detail"
+  },
+  "runtime_actions_needs_selection_title": {
+    "message": "Önce metin seçin",
+    "description": "Runtime interface message actions.needs_selection.title"
+  },
+  "runtime_actions_no_tab": {
+    "message": "Hermes bu pencerede eylemi çalıştıracak bir web sayfası bulamadı.",
+    "description": "Runtime interface message actions.no_tab"
+  },
+  "runtime_actions_settings_strip_hint": {
+    "message": "Sohbet kutusunda bu eylemlere klavyeyle ulaşmak için Tab'a basın. Oklar seçer, Enter çalıştırır, Esc geri döner.",
+    "description": "Runtime interface message actions.settings.strip_hint"
+  },
+  "runtime_actions_strip_label": {
+    "message": "Eylemler",
+    "description": "Runtime interface message actions.strip.label"
   },
   "runtime_addconn_add": {
     "message": "Bağlantı ekle",
@@ -1611,6 +1647,18 @@
     "message": "Bunun yerine: {text}",
     "description": "Runtime interface message browser_limits.instead"
   },
+  "runtime_browser_limits_menus_sidebar_shortcut_instead": {
+    "message": "Sohbet kutusuna bir kez tıklayın veya sesle sormak için Alt+Shift+H kullanın.",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.instead"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_label": {
+    "message": "Sohbet kısayolu: Ctrl+Shift+H",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.label"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_reason": {
+    "message": "Ctrl+Shift+H (macOS'ta Command+Shift+H) kenar çubuğunu açar ve imleci sohbet kutusuna koyar, ancak Firefox klavye odağını sayfada veya adres çubuğunda tutar. Açık kenar çubuğunu asla kapatmaz.",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.reason"
+  },
   "runtime_browser_limits_side_panel_dictation_instead": {
     "message": "Bunun yerine yazın ya da Hermes ağ geçidinizde ses transkripsiyonunu açın.",
     "description": "Runtime interface message browser_limits.side_panel_dictation.instead"
@@ -2943,6 +2991,14 @@
     "message": "{count} araç kullanılıyor",
     "description": "Runtime interface message live_tools.using_count"
   },
+  "runtime_manifest_command_focus_chat": {
+    "message": "Hermes'i aç ve sohbet kutusuna odaklan",
+    "description": "Runtime interface message manifest.command_focus_chat"
+  },
+  "runtime_manifest_command_voice_ask": {
+    "message": "Bu sayfa hakkında Hermes'e sesle sor",
+    "description": "Runtime interface message manifest.command_voice_ask"
+  },
   "runtime_manifest_extension_description": {
     "message": "Hermes Agent için tarayıcıya özgü yan panel. Web bağlamını yerel veya uzak Hermes çalışma zamanınıza bağlayın.",
     "description": "Runtime interface message manifest.extension_description"
@@ -4050,6 +4106,14 @@
   "runtime_settings_categories_about_title": {
     "message": "Hakkında ve tanılama",
     "description": "Runtime interface message settings.categories.about.title"
+  },
+  "runtime_settings_categories_actions_summary": {
+    "message": "Sağ tık eylemleri ve klavye eylem şeridi.",
+    "description": "Runtime interface message settings.categories.actions.summary"
+  },
+  "runtime_settings_categories_actions_title": {
+    "message": "Eylemler ve istemler",
+    "description": "Runtime interface message settings.categories.actions.title"
   },
   "runtime_settings_categories_agents_summary": {
     "message": "Ajan listesi, Bot sohbetleri ve zamanlanmış işler.",
@@ -5427,6 +5491,10 @@
     "message": "Add action",
     "description": "Runtime interface message ui.context.menu.editor.add"
   },
+  "runtime_ui_context_menu_editor_back": {
+    "message": "Tüm eylemler",
+    "description": "Runtime interface message ui.context.menu.editor.back"
+  },
   "runtime_ui_context_menu_editor_collapse": {
     "message": "Close action editor",
     "description": "Runtime interface message ui.context.menu.editor.collapse"
@@ -5491,6 +5559,10 @@
     "message": "Edit action",
     "description": "Runtime interface message ui.context.menu.editor.expand"
   },
+  "runtime_ui_context_menu_editor_list_hint": {
+    "message": "Enter bir eylemi açar. Alt+Yukarı ve Alt+Aşağı sırayı değiştirir.",
+    "description": "Runtime interface message ui.context.menu.editor.list.hint"
+  },
   "runtime_ui_context_menu_editor_move_down": {
     "message": "Move down",
     "description": "Runtime interface message ui.context.menu.editor.move.down"
@@ -5518,6 +5590,10 @@
   "runtime_ui_context_menu_editor_remove": {
     "message": "Remove action",
     "description": "Runtime interface message ui.context.menu.editor.remove"
+  },
+  "runtime_ui_context_menu_editor_remove_confirm": {
+    "message": "Silmek için tekrar tıklayın",
+    "description": "Runtime interface message ui.context.menu.editor.remove.confirm"
   },
   "runtime_ui_context_menu_editor_restore": {
     "message": "Restore defaults",
@@ -9019,6 +9095,26 @@
     "message": "Bu makinede deponun yerel kopyası yok mu?",
     "description": "Runtime interface message update.no_local_checkout"
   },
+  "runtime_voice_ask_cancelled_title": {
+    "message": "Sesli soru iptal edildi",
+    "description": "Runtime interface message voice.ask.cancelled.title"
+  },
+  "runtime_voice_ask_listening_detail": {
+    "message": "Bu sayfa hakkında sorun. Bir duraklama gönderir; Esc iptal eder.",
+    "description": "Runtime interface message voice.ask.listening.detail"
+  },
+  "runtime_voice_ask_listening_title": {
+    "message": "Dinleniyor",
+    "description": "Runtime interface message voice.ask.listening.title"
+  },
+  "runtime_voice_ask_no_speech_detail": {
+    "message": "Ses kısayoluna tekrar basın ve birkaç saniye içinde konuşmaya başlayın. Ayarlar > Hakkında'daki ses kaydı günlüğü mikrofonun ne yaptığını gösterir.",
+    "description": "Runtime interface message voice.ask.no_speech.detail"
+  },
+  "runtime_voice_ask_no_speech_title": {
+    "message": "Hiçbir şey duyulmadı",
+    "description": "Runtime interface message voice.ask.no_speech.title"
+  },
   "runtime_voice_browser_preview": {
     "message": "Ses modu: Browser konuşma geri dönüşü\n\n{preview}",
     "description": "Runtime interface message voice.browser.preview"
@@ -9039,9 +9135,57 @@
     "message": "Mikrofon sesi yakalanamadı.",
     "description": "Runtime interface message voice.capture_error"
   },
+  "runtime_voice_monitor_unavailable_detail": {
+    "message": "Seviye göstergesi bu kenar çubuğunda kullanılamıyor. Durdurup yazıya dökmek için mikrofona tekrar tıklayın.",
+    "description": "Runtime interface message voice.monitor_unavailable.detail"
+  },
+  "runtime_voice_monitor_unavailable_title": {
+    "message": "Kaydediliyor",
+    "description": "Runtime interface message voice.monitor_unavailable.title"
+  },
   "runtime_voice_permission_blocked": {
     "message": "Hermes Browser Extension için mikrofon izni engellendi.\n\nMikrofon ayarlarını aç'a tıklayın, Mikrofonu Bu uzantı için İzin Ver olarak ayarlayın, buraya dönün ve ardından Dikteyi başlat'a tekrar tıklayın.\n\n{error}",
     "description": "Runtime interface message voice.permission_blocked"
+  },
+  "runtime_voice_remember_hint": {
+    "message": "Firefox sorduğunda “Bu kararı hatırla” seçeneğini işaretleyin. Kenar çubuğu mikrofonu bir dahaki sefere doğrudan çalışır.",
+    "description": "Runtime interface message voice.remember_hint"
+  },
+  "runtime_voice_reply_copy": {
+    "message": "Alt+Shift+H veya mikrofonla sesli sorduğunuzda Hermes yanıtı sesli okur.",
+    "description": "Runtime interface message voice.reply.copy"
+  },
+  "runtime_voice_reply_enable": {
+    "message": "Sesli sorduğumda yanıtları sesli oku",
+    "description": "Runtime interface message voice.reply.enable"
+  },
+  "runtime_voice_reply_enable_hint": {
+    "message": "Panelde Hermes sesi varsa onu, yoksa tarayıcı sesini kullanır.",
+    "description": "Runtime interface message voice.reply.enable_hint"
+  },
+  "runtime_voice_reply_scope": {
+    "message": "Ne okunsun",
+    "description": "Runtime interface message voice.reply.scope"
+  },
+  "runtime_voice_reply_scope_full": {
+    "message": "Yanıtın tamamı",
+    "description": "Runtime interface message voice.reply.scope_full"
+  },
+  "runtime_voice_reply_scope_full_hint": {
+    "message": "Kod, araçlar ve düşünme dışında her şey.",
+    "description": "Runtime interface message voice.reply.scope_full_hint"
+  },
+  "runtime_voice_reply_scope_opening": {
+    "message": "Yalnızca giriş",
+    "description": "Runtime interface message voice.reply.scope_opening"
+  },
+  "runtime_voice_reply_scope_opening_hint": {
+    "message": "Yanıtın ilk paragrafı.",
+    "description": "Runtime interface message voice.reply.scope_opening_hint"
+  },
+  "runtime_voice_reply_title": {
+    "message": "Sesli yanıtlar",
+    "description": "Runtime interface message voice.reply.title"
   },
   "runtime_voice_settings_load_failed": {
     "message": "Uzantının ayarları yüklenemedi.\n\n{error}",
@@ -9054,6 +9198,18 @@
   "runtime_voice_start_failed": {
     "message": "Sesli dikte başlatılamadı.\n\n{error}",
     "description": "Runtime interface message voice.start_failed"
+  },
+  "runtime_voice_trace_empty": {
+    "message": "Henüz ses denemesi yok.",
+    "description": "Runtime interface message voice.trace.empty"
+  },
+  "runtime_voice_trace_hint": {
+    "message": "Bu paneldeki son mikrofon denemesinin adımları. Ses veya metin saklanmaz.",
+    "description": "Runtime interface message voice.trace.hint"
+  },
+  "runtime_voice_trace_title": {
+    "message": "Ses kaydı günlüğü",
+    "description": "Runtime interface message voice.trace.title"
   },
   "runtime_voice_transcript_sent": {
     "message": "Hermes yan paneline gönderilen metin:\n\n{transcript}",

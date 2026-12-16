@@ -129,11 +129,30 @@ After code updates, run `npm run build` again and click **Reload** on the Hermes
 
 1. Open [AMO](https://addons.mozilla.org/firefox/addon/hermes-browser-extension/) in Firefox.
 2. Click **Add to Firefox** and confirm the permission prompt.
-3. The extension opens in the Firefox sidebar (Ctrl+Shift+H).
+3. The extension opens in the Firefox sidebar (Ctrl+Shift+H, Cmd+Shift+H on macOS).
 
 Because this package is Mozilla-hosted on AMO, Firefox receives future signed updates through AMO automatically. No separate update manifest or manual reinstall is required.
 
 Do not sideload the GitHub source zip/tar.gz. Those are source archives, not a Firefox add-on.
+
+## Keyboard and voice
+
+| Keys | What it does |
+|---|---|
+| `Alt+H` | Toolbar button: opens the panel (toggles the Firefox sidebar). |
+| `Ctrl+Shift+H` (`Cmd+Shift+H` on macOS) | Opens the panel and puts the cursor in the chat box. It never closes an open sidebar. |
+| `Alt+Shift+H` | Opens the panel and listens. Ask about the page; a pause sends it, a second press sends at once, `Esc` cancels. |
+| `Tab` in the chat box | Moves to the Actions strip (your right-click prompt actions). Arrows or `1`-`9` pick, `Enter` runs, `Esc` goes back. |
+
+Change the keys at `about:addons` > gear > Manage Extension Shortcuts in Firefox, or `chrome://extensions/shortcuts` in Chromium.
+
+Answers to spoken questions are read aloud. Settings > Voice > Spoken answers turns this off or switches between the opening only (default) and the whole answer. Settings > Actions & prompts edits the actions.
+
+Known issues:
+
+- Firefox opens the sidebar from `Cmd+Shift+H` but keeps keyboard focus on the page or address bar, so click the chat box once before typing. `Alt+Shift+H` needs no focus.
+- The first mic use in the Firefox sidebar opens a Hermes tab to ask for the microphone. Tick "Remember this decision" there; after that the sidebar records directly.
+- If the mic seems to do nothing, Settings > About > Voice capture log shows each step of the last attempt.
 
 ## Connect to Hermes
 

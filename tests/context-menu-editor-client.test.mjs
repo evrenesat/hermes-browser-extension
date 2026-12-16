@@ -44,13 +44,14 @@ test('simultaneous side-panel and Hermes Web editors synchronize through the ded
 
   const panel = await mountContextMenuEditor({ chromeApi, root: document.getElementById('panel') });
   const web = await mountContextMenuEditor({ chromeApi, root: document.getElementById('web') });
+  document.querySelector('#panel [data-item-id="hermes-browser-ask-selection"] .context-menu-editor-row-open').dispatchEvent(new Event('click'));
   const title = document.querySelector('#panel [data-item-id="hermes-browser-ask-selection"] [data-field="title"]');
   title.value = 'Ask from either surface';
   title.dispatchEvent(new Event('change'));
   await new Promise((resolve) => setTimeout(resolve, 0));
 
   assert.equal(
-    document.querySelector('#web [data-item-id="hermes-browser-ask-selection"] [data-field="title"]').value,
+    document.querySelector('#web [data-item-id="hermes-browser-ask-selection"] .context-menu-editor-row-title').textContent,
     'Ask from either surface',
   );
   assert.equal(messages.filter((message) => message.type === CONTEXT_MENU_CONFIG_MUTATE).length, 1);
@@ -81,6 +82,7 @@ test('editor client surfaces the background mutation reason instead of a generic
     chromeApi,
     root: document.getElementById('editor'),
   });
+  document.querySelector('[data-item-id="hermes-browser-ask-selection"] .context-menu-editor-row-open').dispatchEvent(new Event('click'));
   const title = document.querySelector('[data-item-id="hermes-browser-ask-selection"] [data-field="title"]');
   title.value = 'Rejected title';
   title.dispatchEvent(new Event('change'));
@@ -111,6 +113,7 @@ test('editor client tells the user to reload when an updated page reaches a stal
     chromeApi,
     root: document.getElementById('editor'),
   });
+  document.querySelector('[data-item-id="hermes-browser-ask-selection"] .context-menu-editor-row-open').dispatchEvent(new Event('click'));
   const title = document.querySelector('[data-item-id="hermes-browser-ask-selection"] [data-field="title"]');
   title.value = 'Updated through a stale worker';
   title.dispatchEvent(new Event('change'));

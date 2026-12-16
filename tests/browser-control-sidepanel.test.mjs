@@ -87,7 +87,14 @@ test('Hermes Control never switches the tab on its own: status refresh is read-o
   const handlerStart = source.indexOf('async function showBrowserControlTab()');
   const handlerEnd = source.indexOf('\n}\n', handlerStart) + 3;
   assert.ok(handlerStart > 0 && handlerEnd > handlerStart, 'the Show tab handler is present');
-  const moves = [...source.matchAll(/\b(?:tabs|windows)\.update\(/g)].map((match) => match.index);
+  // The mic click may bring the user's own open dictation tab forward; that is
+  // not Hermes Control acting, so it is excluded by name.
+  const voiceTabStart = source.indexOf('async function openVoiceDictationPage(');
+  const voiceTabEnd = source.indexOf('\nfunction insertExternalVoiceTranscript', voiceTabStart);
+  assert.ok(voiceTabStart > 0 && voiceTabEnd > voiceTabStart, 'the dictation-tab opener is present');
+  const moves = [...source.matchAll(/\b(?:tabs|windows)\.update\(/g)]
+    .map((match) => match.index)
+    .filter((index) => index < voiceTabStart || index > voiceTabEnd);
   assert.equal(moves.length, 2, 'the panel has exactly one tab move and one window focus');
   for (const index of moves) {
     assert.ok(index > handlerStart && index < handlerEnd, `a tab or window update at ${index} sits outside the Show tab handler`);

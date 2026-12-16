@@ -19,6 +19,14 @@
     "message": "Открыть боковую панель Hermes Browser Extension",
     "description": "Hermes Browser openSidebar"
   },
+  "commandFocusChat": {
+    "message": "Открыть Hermes и перейти в поле чата",
+    "description": "Hermes Browser commandFocusChat"
+  },
+  "commandVoiceAsk": {
+    "message": "Спросить Hermes голосом об этой странице",
+    "description": "Hermes Browser commandVoiceAsk"
+  },
   "runtime_a11y_extension_controls": {
     "message": "Hermes Browser Extension элементы управления",
     "description": "Runtime interface message a11y.extension_controls"
@@ -130,6 +138,34 @@
   "runtime_account_unavailable_unreachable": {
     "message": "Не удалось связаться с этим шлюзом, чтобы проверить вход.",
     "description": "Runtime interface message account.unavailable.unreachable"
+  },
+  "runtime_actions_default_summarize_page": {
+    "message": "Кратко изложить страницу",
+    "description": "Runtime interface message actions.default.summarize_page"
+  },
+  "runtime_actions_failed_title": {
+    "message": "Действие не выполнено",
+    "description": "Runtime interface message actions.failed.title"
+  },
+  "runtime_actions_needs_selection_detail": {
+    "message": "Это действие работает с выделенным текстом. Выделите текст на странице и запустите снова.",
+    "description": "Runtime interface message actions.needs_selection.detail"
+  },
+  "runtime_actions_needs_selection_title": {
+    "message": "Сначала выделите текст",
+    "description": "Runtime interface message actions.needs_selection.title"
+  },
+  "runtime_actions_no_tab": {
+    "message": "Hermes не нашёл в этом окне веб-страницу для выполнения действия.",
+    "description": "Runtime interface message actions.no_tab"
+  },
+  "runtime_actions_settings_strip_hint": {
+    "message": "В поле чата нажмите Tab, чтобы перейти к этим действиям с клавиатуры. Стрелки выбирают, Enter запускает, Esc возвращает.",
+    "description": "Runtime interface message actions.settings.strip_hint"
+  },
+  "runtime_actions_strip_label": {
+    "message": "Действия",
+    "description": "Runtime interface message actions.strip.label"
   },
   "runtime_addconn_add": {
     "message": "Добавить подключение",
@@ -1611,6 +1647,18 @@
     "message": "Вместо этого: {text}",
     "description": "Runtime interface message browser_limits.instead"
   },
+  "runtime_browser_limits_menus_sidebar_shortcut_instead": {
+    "message": "Щёлкните один раз в поле чата или спросите голосом через Alt+Shift+H.",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.instead"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_label": {
+    "message": "Сочетание клавиш для чата: Ctrl+Shift+H",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.label"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_reason": {
+    "message": "Ctrl+Shift+H (Command+Shift+H в macOS) открывает боковую панель и ставит курсор в поле чата, но Firefox оставляет фокус клавиатуры на странице или в адресной строке. Открытую панель сочетание не закрывает.",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.reason"
+  },
   "runtime_browser_limits_side_panel_dictation_instead": {
     "message": "Введите текст вручную или включите транскрипцию аудио на шлюзе Hermes.",
     "description": "Runtime interface message browser_limits.side_panel_dictation.instead"
@@ -2943,6 +2991,14 @@
     "message": "Инструменты в работе: {count}",
     "description": "Runtime interface message live_tools.using_count"
   },
+  "runtime_manifest_command_focus_chat": {
+    "message": "Открыть Hermes и перейти в поле чата",
+    "description": "Runtime interface message manifest.command_focus_chat"
+  },
+  "runtime_manifest_command_voice_ask": {
+    "message": "Спросить Hermes голосом об этой странице",
+    "description": "Runtime interface message manifest.command_voice_ask"
+  },
   "runtime_manifest_extension_description": {
     "message": "Встроенная в браузер боковая панель для Hermes Agent. Подключите веб-контекст к локальной или удалённой среде выполнения Hermes.",
     "description": "Runtime interface message manifest.extension_description"
@@ -4050,6 +4106,14 @@
   "runtime_settings_categories_about_title": {
     "message": "О программе и диагностика",
     "description": "Runtime interface message settings.categories.about.title"
+  },
+  "runtime_settings_categories_actions_summary": {
+    "message": "Действия правой кнопки и панель действий для клавиатуры.",
+    "description": "Runtime interface message settings.categories.actions.summary"
+  },
+  "runtime_settings_categories_actions_title": {
+    "message": "Действия и промпты",
+    "description": "Runtime interface message settings.categories.actions.title"
   },
   "runtime_settings_categories_agents_summary": {
     "message": "Список агентов, чаты Bot и запланированные задания.",
@@ -5427,6 +5491,10 @@
     "message": "Add action",
     "description": "Runtime interface message ui.context.menu.editor.add"
   },
+  "runtime_ui_context_menu_editor_back": {
+    "message": "Все действия",
+    "description": "Runtime interface message ui.context.menu.editor.back"
+  },
   "runtime_ui_context_menu_editor_collapse": {
     "message": "Close action editor",
     "description": "Runtime interface message ui.context.menu.editor.collapse"
@@ -5491,6 +5559,10 @@
     "message": "Edit action",
     "description": "Runtime interface message ui.context.menu.editor.expand"
   },
+  "runtime_ui_context_menu_editor_list_hint": {
+    "message": "Enter открывает действие. Alt+Вверх и Alt+Вниз меняют порядок.",
+    "description": "Runtime interface message ui.context.menu.editor.list.hint"
+  },
   "runtime_ui_context_menu_editor_move_down": {
     "message": "Move down",
     "description": "Runtime interface message ui.context.menu.editor.move.down"
@@ -5518,6 +5590,10 @@
   "runtime_ui_context_menu_editor_remove": {
     "message": "Remove action",
     "description": "Runtime interface message ui.context.menu.editor.remove"
+  },
+  "runtime_ui_context_menu_editor_remove_confirm": {
+    "message": "Нажмите ещё раз, чтобы удалить",
+    "description": "Runtime interface message ui.context.menu.editor.remove.confirm"
   },
   "runtime_ui_context_menu_editor_restore": {
     "message": "Restore defaults",
@@ -9019,6 +9095,26 @@
     "message": "Нет локальной копии репозитория на этой машине?",
     "description": "Runtime interface message update.no_local_checkout"
   },
+  "runtime_voice_ask_cancelled_title": {
+    "message": "Голосовой вопрос отменён",
+    "description": "Runtime interface message voice.ask.cancelled.title"
+  },
+  "runtime_voice_ask_listening_detail": {
+    "message": "Спросите об этой странице. Пауза отправляет вопрос, Esc отменяет.",
+    "description": "Runtime interface message voice.ask.listening.detail"
+  },
+  "runtime_voice_ask_listening_title": {
+    "message": "Слушаю",
+    "description": "Runtime interface message voice.ask.listening.title"
+  },
+  "runtime_voice_ask_no_speech_detail": {
+    "message": "Нажмите голосовое сочетание ещё раз и начните говорить в течение нескольких секунд. Журнал записи голоса в «Настройки > О программе» показывает, что делал микрофон.",
+    "description": "Runtime interface message voice.ask.no_speech.detail"
+  },
+  "runtime_voice_ask_no_speech_title": {
+    "message": "Ничего не услышано",
+    "description": "Runtime interface message voice.ask.no_speech.title"
+  },
   "runtime_voice_browser_preview": {
     "message": "Голосовой режим: Browser резервная речь\n\n{preview}",
     "description": "Runtime interface message voice.browser.preview"
@@ -9039,9 +9135,57 @@
     "message": "Не удалось захватить звук с микрофона.",
     "description": "Runtime interface message voice.capture_error"
   },
+  "runtime_voice_monitor_unavailable_detail": {
+    "message": "Индикатор уровня недоступен в этой боковой панели. Нажмите на микрофон ещё раз, чтобы остановить и распознать.",
+    "description": "Runtime interface message voice.monitor_unavailable.detail"
+  },
+  "runtime_voice_monitor_unavailable_title": {
+    "message": "Идёт запись",
+    "description": "Runtime interface message voice.monitor_unavailable.title"
+  },
   "runtime_voice_permission_blocked": {
     "message": "Разрешение на использование микрофона заблокировано для Hermes Browser Extension.\n\nНажмите «Открыть настройки микрофона», установите для параметра «Микрофон» значение «Разрешить для этого расширения», вернитесь сюда и снова нажмите «Начать диктовку».\n\n{error}",
     "description": "Runtime interface message voice.permission_blocked"
+  },
+  "runtime_voice_remember_hint": {
+    "message": "В Firefox отметьте «Запомнить это решение», когда появится запрос. Тогда микрофон в боковой панели в следующий раз заработает сразу.",
+    "description": "Runtime interface message voice.remember_hint"
+  },
+  "runtime_voice_reply_copy": {
+    "message": "Когда вы спрашиваете голосом, через Alt+Shift+H или микрофон, Hermes зачитывает ответ.",
+    "description": "Runtime interface message voice.reply.copy"
+  },
+  "runtime_voice_reply_enable": {
+    "message": "Зачитывать ответы, когда я спрашиваю голосом",
+    "description": "Runtime interface message voice.reply.enable"
+  },
+  "runtime_voice_reply_enable_hint": {
+    "message": "Использует голос Hermes, если он есть в панели, иначе голос браузера.",
+    "description": "Runtime interface message voice.reply.enable_hint"
+  },
+  "runtime_voice_reply_scope": {
+    "message": "Что зачитывать",
+    "description": "Runtime interface message voice.reply.scope"
+  },
+  "runtime_voice_reply_scope_full": {
+    "message": "Весь ответ",
+    "description": "Runtime interface message voice.reply.scope_full"
+  },
+  "runtime_voice_reply_scope_full_hint": {
+    "message": "Всё, кроме кода, инструментов и рассуждений.",
+    "description": "Runtime interface message voice.reply.scope_full_hint"
+  },
+  "runtime_voice_reply_scope_opening": {
+    "message": "Только начало",
+    "description": "Runtime interface message voice.reply.scope_opening"
+  },
+  "runtime_voice_reply_scope_opening_hint": {
+    "message": "Первый абзац ответа.",
+    "description": "Runtime interface message voice.reply.scope_opening_hint"
+  },
+  "runtime_voice_reply_title": {
+    "message": "Ответы голосом",
+    "description": "Runtime interface message voice.reply.title"
   },
   "runtime_voice_settings_load_failed": {
     "message": "Не удалось загрузить настройки расширения.\n\n{error}",
@@ -9054,6 +9198,18 @@
   "runtime_voice_start_failed": {
     "message": "Не удалось запустить голосовой диктовку.\n\n{error}",
     "description": "Runtime interface message voice.start_failed"
+  },
+  "runtime_voice_trace_empty": {
+    "message": "Попыток записи голоса ещё не было.",
+    "description": "Runtime interface message voice.trace.empty"
+  },
+  "runtime_voice_trace_hint": {
+    "message": "Шаги последней попытки записи в этой панели. Звук и текст не сохраняются.",
+    "description": "Runtime interface message voice.trace.hint"
+  },
+  "runtime_voice_trace_title": {
+    "message": "Журнал записи голоса",
+    "description": "Runtime interface message voice.trace.title"
   },
   "runtime_voice_transcript_sent": {
     "message": "Расшифровка отправлена на боковую панель Hermes:\n\n{transcript}",

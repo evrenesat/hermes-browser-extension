@@ -19,6 +19,14 @@
     "message": "開啟 Hermes Browser Extension 側邊欄",
     "description": "Hermes Browser openSidebar"
   },
+  "commandFocusChat": {
+    "message": "開啟 Hermes 並聚焦聊天框",
+    "description": "Hermes Browser commandFocusChat"
+  },
+  "commandVoiceAsk": {
+    "message": "用語音向 Hermes 詢問此頁面",
+    "description": "Hermes Browser commandVoiceAsk"
+  },
   "runtime_a11y_extension_controls": {
     "message": "Hermes Browser Extension 控制項",
     "description": "Runtime interface message a11y.extension_controls"
@@ -130,6 +138,34 @@
   "runtime_account_unavailable_unreachable": {
     "message": "無法連線到此閘道以檢查登入。",
     "description": "Runtime interface message account.unavailable.unreachable"
+  },
+  "runtime_actions_default_summarize_page": {
+    "message": "摘要此頁面",
+    "description": "Runtime interface message actions.default.summarize_page"
+  },
+  "runtime_actions_failed_title": {
+    "message": "動作未執行",
+    "description": "Runtime interface message actions.failed.title"
+  },
+  "runtime_actions_needs_selection_detail": {
+    "message": "此動作針對選取的文字。請在頁面上選取文字後再執行。",
+    "description": "Runtime interface message actions.needs_selection.detail"
+  },
+  "runtime_actions_needs_selection_title": {
+    "message": "請先選取文字",
+    "description": "Runtime interface message actions.needs_selection.title"
+  },
+  "runtime_actions_no_tab": {
+    "message": "Hermes 在此視窗中找不到可執行該動作的網頁。",
+    "description": "Runtime interface message actions.no_tab"
+  },
+  "runtime_actions_settings_strip_hint": {
+    "message": "在聊天框中按 Tab 即可用鍵盤選擇這些動作。方向鍵選擇，Enter 執行，Esc 返回。",
+    "description": "Runtime interface message actions.settings.strip_hint"
+  },
+  "runtime_actions_strip_label": {
+    "message": "動作",
+    "description": "Runtime interface message actions.strip.label"
   },
   "runtime_addconn_add": {
     "message": "新增連線",
@@ -1611,6 +1647,18 @@
     "message": "改用：{text}",
     "description": "Runtime interface message browser_limits.instead"
   },
+  "runtime_browser_limits_menus_sidebar_shortcut_instead": {
+    "message": "點擊一次聊天框，或用 Alt+Shift+H 語音提問。",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.instead"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_label": {
+    "message": "聊天快捷鍵：Ctrl+Shift+H",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.label"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_reason": {
+    "message": "Ctrl+Shift+H（macOS 上為 Command+Shift+H）會開啟側邊欄並把游標放進聊天框，但 Firefox 會把鍵盤焦點留在頁面或網址列。它不會關閉已開啟的側邊欄。",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.reason"
+  },
   "runtime_browser_limits_side_panel_dictation_instead": {
     "message": "請改為輸入文字，或在您的 Hermes 閘道器上開啟音訊轉錄。",
     "description": "Runtime interface message browser_limits.side_panel_dictation.instead"
@@ -2943,6 +2991,14 @@
     "message": "正在使用 {count} 個工具",
     "description": "Runtime interface message live_tools.using_count"
   },
+  "runtime_manifest_command_focus_chat": {
+    "message": "開啟 Hermes 並聚焦聊天框",
+    "description": "Runtime interface message manifest.command_focus_chat"
+  },
+  "runtime_manifest_command_voice_ask": {
+    "message": "用語音向 Hermes 詢問此頁面",
+    "description": "Runtime interface message manifest.command_voice_ask"
+  },
   "runtime_manifest_extension_description": {
     "message": "Hermes Agent 的瀏覽器原生側邊欄，可將網頁內容連線到您的本機或遠端 Hermes 執行環境。",
     "description": "Runtime interface message manifest.extension_description"
@@ -4050,6 +4106,14 @@
   "runtime_settings_categories_about_title": {
     "message": "關於與診斷",
     "description": "Runtime interface message settings.categories.about.title"
+  },
+  "runtime_settings_categories_actions_summary": {
+    "message": "右鍵動作和鍵盤動作列。",
+    "description": "Runtime interface message settings.categories.actions.summary"
+  },
+  "runtime_settings_categories_actions_title": {
+    "message": "動作與提示詞",
+    "description": "Runtime interface message settings.categories.actions.title"
   },
   "runtime_settings_categories_agents_summary": {
     "message": "代理程式清單、Bot 聊天與排程工作。",
@@ -5427,6 +5491,10 @@
     "message": "Add action",
     "description": "Runtime interface message ui.context.menu.editor.add"
   },
+  "runtime_ui_context_menu_editor_back": {
+    "message": "所有動作",
+    "description": "Runtime interface message ui.context.menu.editor.back"
+  },
   "runtime_ui_context_menu_editor_collapse": {
     "message": "Close action editor",
     "description": "Runtime interface message ui.context.menu.editor.collapse"
@@ -5491,6 +5559,10 @@
     "message": "Edit action",
     "description": "Runtime interface message ui.context.menu.editor.expand"
   },
+  "runtime_ui_context_menu_editor_list_hint": {
+    "message": "Enter 開啟動作。Alt+上/下 調整順序。",
+    "description": "Runtime interface message ui.context.menu.editor.list.hint"
+  },
   "runtime_ui_context_menu_editor_move_down": {
     "message": "Move down",
     "description": "Runtime interface message ui.context.menu.editor.move.down"
@@ -5518,6 +5590,10 @@
   "runtime_ui_context_menu_editor_remove": {
     "message": "Remove action",
     "description": "Runtime interface message ui.context.menu.editor.remove"
+  },
+  "runtime_ui_context_menu_editor_remove_confirm": {
+    "message": "再次點擊以刪除",
+    "description": "Runtime interface message ui.context.menu.editor.remove.confirm"
   },
   "runtime_ui_context_menu_editor_restore": {
     "message": "Restore defaults",
@@ -9019,6 +9095,26 @@
     "message": "此機器上沒有倉庫的本機簽出?",
     "description": "Runtime interface message update.no_local_checkout"
   },
+  "runtime_voice_ask_cancelled_title": {
+    "message": "已取消語音提問",
+    "description": "Runtime interface message voice.ask.cancelled.title"
+  },
+  "runtime_voice_ask_listening_detail": {
+    "message": "請就此頁面提問。停頓即送出，Esc 取消。",
+    "description": "Runtime interface message voice.ask.listening.detail"
+  },
+  "runtime_voice_ask_listening_title": {
+    "message": "正在聆聽",
+    "description": "Runtime interface message voice.ask.listening.title"
+  },
+  "runtime_voice_ask_no_speech_detail": {
+    "message": "再次按下語音快捷鍵，並在幾秒內開始說話。設定 > 關於 中的語音擷取紀錄會顯示麥克風的情況。",
+    "description": "Runtime interface message voice.ask.no_speech.detail"
+  },
+  "runtime_voice_ask_no_speech_title": {
+    "message": "沒有聽到聲音",
+    "description": "Runtime interface message voice.ask.no_speech.title"
+  },
   "runtime_voice_browser_preview": {
     "message": "語音模式：瀏覽器語音後備方案\n\n{preview}",
     "description": "Runtime interface message voice.browser.preview"
@@ -9039,9 +9135,57 @@
     "message": "無法擷取麥克風音訊。",
     "description": "Runtime interface message voice.capture_error"
   },
+  "runtime_voice_monitor_unavailable_detail": {
+    "message": "此側邊欄無法顯示音量。再次點擊麥克風即可停止並轉寫。",
+    "description": "Runtime interface message voice.monitor_unavailable.detail"
+  },
+  "runtime_voice_monitor_unavailable_title": {
+    "message": "正在錄音",
+    "description": "Runtime interface message voice.monitor_unavailable.title"
+  },
   "runtime_voice_permission_blocked": {
     "message": "Hermes Browser Extension 的麥克風權限已封鎖。\n\n按一下「開啟麥克風設定」，將此擴充功能的麥克風設為「允許」，返回此處後再按一下「開始語音輸入」。\n\n{error}",
     "description": "Runtime interface message voice.permission_blocked"
+  },
+  "runtime_voice_remember_hint": {
+    "message": "在 Firefox 詢問時勾選「記住此決定」。下次側邊欄麥克風即可直接使用。",
+    "description": "Runtime interface message voice.remember_hint"
+  },
+  "runtime_voice_reply_copy": {
+    "message": "用 Alt+Shift+H 或麥克風語音提問時，Hermes 會朗讀回答。",
+    "description": "Runtime interface message voice.reply.copy"
+  },
+  "runtime_voice_reply_enable": {
+    "message": "語音提問時朗讀回答",
+    "description": "Runtime interface message voice.reply.enable"
+  },
+  "runtime_voice_reply_enable_hint": {
+    "message": "控制台有 Hermes 語音時使用它，否則使用瀏覽器語音。",
+    "description": "Runtime interface message voice.reply.enable_hint"
+  },
+  "runtime_voice_reply_scope": {
+    "message": "朗讀內容",
+    "description": "Runtime interface message voice.reply.scope"
+  },
+  "runtime_voice_reply_scope_full": {
+    "message": "完整回答",
+    "description": "Runtime interface message voice.reply.scope_full"
+  },
+  "runtime_voice_reply_scope_full_hint": {
+    "message": "除程式碼、工具和思考過程外的全部內容。",
+    "description": "Runtime interface message voice.reply.scope_full_hint"
+  },
+  "runtime_voice_reply_scope_opening": {
+    "message": "僅開頭",
+    "description": "Runtime interface message voice.reply.scope_opening"
+  },
+  "runtime_voice_reply_scope_opening_hint": {
+    "message": "回答的第一段。",
+    "description": "Runtime interface message voice.reply.scope_opening_hint"
+  },
+  "runtime_voice_reply_title": {
+    "message": "語音回答",
+    "description": "Runtime interface message voice.reply.title"
   },
   "runtime_voice_settings_load_failed": {
     "message": "無法載入擴充功能設定。\n\n{error}",
@@ -9054,6 +9198,18 @@
   "runtime_voice_start_failed": {
     "message": "無法啟動語音輸入。\n\n{error}",
     "description": "Runtime interface message voice.start_failed"
+  },
+  "runtime_voice_trace_empty": {
+    "message": "尚未有語音嘗試。",
+    "description": "Runtime interface message voice.trace.empty"
+  },
+  "runtime_voice_trace_hint": {
+    "message": "此面板上次使用麥克風的步驟。不保存音訊或文字。",
+    "description": "Runtime interface message voice.trace.hint"
+  },
+  "runtime_voice_trace_title": {
+    "message": "語音擷取紀錄",
+    "description": "Runtime interface message voice.trace.title"
   },
   "runtime_voice_transcript_sent": {
     "message": "已將轉錄文字傳送至 Hermes 側邊面板：\n\n{transcript}",

@@ -19,6 +19,14 @@
     "message": "Apri la barra laterale di Hermes Browser Extension",
     "description": "Hermes Browser openSidebar"
   },
+  "commandFocusChat": {
+    "message": "Apri Hermes e porta il cursore nella chat",
+    "description": "Hermes Browser commandFocusChat"
+  },
+  "commandVoiceAsk": {
+    "message": "Chiedi a Hermes a voce su questa pagina",
+    "description": "Hermes Browser commandVoiceAsk"
+  },
   "runtime_a11y_extension_controls": {
     "message": "Comandi Hermes Browser Extension",
     "description": "Runtime interface message a11y.extension_controls"
@@ -130,6 +138,34 @@
   "runtime_account_unavailable_unreachable": {
     "message": "Impossibile raggiungere questo gateway per verificare l'accesso.",
     "description": "Runtime interface message account.unavailable.unreachable"
+  },
+  "runtime_actions_default_summarize_page": {
+    "message": "Riassumi questa pagina",
+    "description": "Runtime interface message actions.default.summarize_page"
+  },
+  "runtime_actions_failed_title": {
+    "message": "L’azione non è stata eseguita",
+    "description": "Runtime interface message actions.failed.title"
+  },
+  "runtime_actions_needs_selection_detail": {
+    "message": "Questa azione lavora sul testo selezionato. Seleziona del testo nella pagina e riprova.",
+    "description": "Runtime interface message actions.needs_selection.detail"
+  },
+  "runtime_actions_needs_selection_title": {
+    "message": "Seleziona prima del testo",
+    "description": "Runtime interface message actions.needs_selection.title"
+  },
+  "runtime_actions_no_tab": {
+    "message": "Hermes non ha trovato una pagina web in questa finestra su cui eseguire l’azione.",
+    "description": "Runtime interface message actions.no_tab"
+  },
+  "runtime_actions_settings_strip_hint": {
+    "message": "Nella chat premi Tab per raggiungere queste azioni da tastiera. Le frecce scelgono, Invio esegue, Esc torna indietro.",
+    "description": "Runtime interface message actions.settings.strip_hint"
+  },
+  "runtime_actions_strip_label": {
+    "message": "Azioni",
+    "description": "Runtime interface message actions.strip.label"
   },
   "runtime_addconn_add": {
     "message": "Aggiungi connessione",
@@ -1611,6 +1647,18 @@
     "message": "Alternativa: {text}",
     "description": "Runtime interface message browser_limits.instead"
   },
+  "runtime_browser_limits_menus_sidebar_shortcut_instead": {
+    "message": "Fai clic una volta nella chat, oppure usa Alt+Shift+H per chiedere a voce.",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.instead"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_label": {
+    "message": "Scorciatoia chat: Ctrl+Shift+H",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.label"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_reason": {
+    "message": "Ctrl+Shift+H (Command+Shift+H su macOS) apre la barra laterale e mette il cursore nella chat, ma Firefox lascia il focus della tastiera sulla pagina o sulla barra degli indirizzi. Non chiude mai una barra laterale aperta.",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.reason"
+  },
   "runtime_browser_limits_side_panel_dictation_instead": {
     "message": "Scrivi invece, oppure attiva la trascrizione audio sul tuo gateway Hermes.",
     "description": "Runtime interface message browser_limits.side_panel_dictation.instead"
@@ -2943,6 +2991,14 @@
     "message": "Uso di {count} strumenti",
     "description": "Runtime interface message live_tools.using_count"
   },
+  "runtime_manifest_command_focus_chat": {
+    "message": "Apri Hermes e porta il cursore nella chat",
+    "description": "Runtime interface message manifest.command_focus_chat"
+  },
+  "runtime_manifest_command_voice_ask": {
+    "message": "Chiedi a Hermes a voce su questa pagina",
+    "description": "Runtime interface message manifest.command_voice_ask"
+  },
   "runtime_manifest_extension_description": {
     "message": "Pannello laterale nativo del browser per Hermes Agent. Collega il contesto web al tuo runtime Hermes locale o remoto.",
     "description": "Runtime interface message manifest.extension_description"
@@ -4050,6 +4106,14 @@
   "runtime_settings_categories_about_title": {
     "message": "Info e diagnostica",
     "description": "Runtime interface message settings.categories.about.title"
+  },
+  "runtime_settings_categories_actions_summary": {
+    "message": "Azioni del clic destro e la barra delle azioni da tastiera.",
+    "description": "Runtime interface message settings.categories.actions.summary"
+  },
+  "runtime_settings_categories_actions_title": {
+    "message": "Azioni e prompt",
+    "description": "Runtime interface message settings.categories.actions.title"
   },
   "runtime_settings_categories_agents_summary": {
     "message": "Elenco agenti, chat Bot e attività pianificate.",
@@ -5427,6 +5491,10 @@
     "message": "Add action",
     "description": "Runtime interface message ui.context.menu.editor.add"
   },
+  "runtime_ui_context_menu_editor_back": {
+    "message": "Tutte le azioni",
+    "description": "Runtime interface message ui.context.menu.editor.back"
+  },
   "runtime_ui_context_menu_editor_collapse": {
     "message": "Close action editor",
     "description": "Runtime interface message ui.context.menu.editor.collapse"
@@ -5491,6 +5559,10 @@
     "message": "Edit action",
     "description": "Runtime interface message ui.context.menu.editor.expand"
   },
+  "runtime_ui_context_menu_editor_list_hint": {
+    "message": "Invio apre un’azione. Alt+Su e Alt+Giù cambiano l’ordine.",
+    "description": "Runtime interface message ui.context.menu.editor.list.hint"
+  },
   "runtime_ui_context_menu_editor_move_down": {
     "message": "Move down",
     "description": "Runtime interface message ui.context.menu.editor.move.down"
@@ -5518,6 +5590,10 @@
   "runtime_ui_context_menu_editor_remove": {
     "message": "Remove action",
     "description": "Runtime interface message ui.context.menu.editor.remove"
+  },
+  "runtime_ui_context_menu_editor_remove_confirm": {
+    "message": "Fai di nuovo clic per eliminare",
+    "description": "Runtime interface message ui.context.menu.editor.remove.confirm"
   },
   "runtime_ui_context_menu_editor_restore": {
     "message": "Restore defaults",
@@ -9019,6 +9095,26 @@
     "message": "Nessun checkout locale del repository su questa macchina?",
     "description": "Runtime interface message update.no_local_checkout"
   },
+  "runtime_voice_ask_cancelled_title": {
+    "message": "Domanda vocale annullata",
+    "description": "Runtime interface message voice.ask.cancelled.title"
+  },
+  "runtime_voice_ask_listening_detail": {
+    "message": "Chiedi di questa pagina. Una pausa la invia; Esc annulla.",
+    "description": "Runtime interface message voice.ask.listening.detail"
+  },
+  "runtime_voice_ask_listening_title": {
+    "message": "In ascolto",
+    "description": "Runtime interface message voice.ask.listening.title"
+  },
+  "runtime_voice_ask_no_speech_detail": {
+    "message": "Premi di nuovo la scorciatoia vocale e inizia a parlare entro pochi secondi. Il registro acquisizione vocale in Impostazioni > Info mostra cosa ha fatto il microfono.",
+    "description": "Runtime interface message voice.ask.no_speech.detail"
+  },
+  "runtime_voice_ask_no_speech_title": {
+    "message": "Non ho sentito nulla",
+    "description": "Runtime interface message voice.ask.no_speech.title"
+  },
   "runtime_voice_browser_preview": {
     "message": "Modalità vocale: fallback vocale del browser\n\n{preview}",
     "description": "Runtime interface message voice.browser.preview"
@@ -9039,9 +9135,57 @@
     "message": "Impossibile acquisire l'audio del microfono.",
     "description": "Runtime interface message voice.capture_error"
   },
+  "runtime_voice_monitor_unavailable_detail": {
+    "message": "L’indicatore di livello non è disponibile in questa barra laterale. Fai di nuovo clic sul microfono per fermare e trascrivere.",
+    "description": "Runtime interface message voice.monitor_unavailable.detail"
+  },
+  "runtime_voice_monitor_unavailable_title": {
+    "message": "Registrazione",
+    "description": "Runtime interface message voice.monitor_unavailable.title"
+  },
   "runtime_voice_permission_blocked": {
     "message": "L'autorizzazione del microfono è bloccata per Hermes Browser Extension.\n\nFai clic su Apri impostazioni microfono, imposta Microfono su Consenti per questa estensione, torna qui, quindi fai nuovamente clic su Avvia dettatura.\n\n{error}",
     "description": "Runtime interface message voice.permission_blocked"
+  },
+  "runtime_voice_remember_hint": {
+    "message": "In Firefox, spunta “Ricorda questa decisione” quando richiesto. La prossima volta il microfono della barra laterale funzionerà direttamente.",
+    "description": "Runtime interface message voice.remember_hint"
+  },
+  "runtime_voice_reply_copy": {
+    "message": "Quando chiedi a voce, con Alt+Shift+H o il microfono, Hermes legge la risposta ad alta voce.",
+    "description": "Runtime interface message voice.reply.copy"
+  },
+  "runtime_voice_reply_enable": {
+    "message": "Leggi le risposte ad alta voce quando chiedo a voce",
+    "description": "Runtime interface message voice.reply.enable"
+  },
+  "runtime_voice_reply_enable_hint": {
+    "message": "Usa la voce di Hermes se la dashboard ne ha una, altrimenti quella del browser.",
+    "description": "Runtime interface message voice.reply.enable_hint"
+  },
+  "runtime_voice_reply_scope": {
+    "message": "Cosa leggere",
+    "description": "Runtime interface message voice.reply.scope"
+  },
+  "runtime_voice_reply_scope_full": {
+    "message": "Risposta completa",
+    "description": "Runtime interface message voice.reply.scope_full"
+  },
+  "runtime_voice_reply_scope_full_hint": {
+    "message": "Tutto tranne codice, strumenti e ragionamento.",
+    "description": "Runtime interface message voice.reply.scope_full_hint"
+  },
+  "runtime_voice_reply_scope_opening": {
+    "message": "Solo l’inizio",
+    "description": "Runtime interface message voice.reply.scope_opening"
+  },
+  "runtime_voice_reply_scope_opening_hint": {
+    "message": "Il primo paragrafo della risposta.",
+    "description": "Runtime interface message voice.reply.scope_opening_hint"
+  },
+  "runtime_voice_reply_title": {
+    "message": "Risposte vocali",
+    "description": "Runtime interface message voice.reply.title"
   },
   "runtime_voice_settings_load_failed": {
     "message": "Impossibile caricare le impostazioni dell'estensione.\n\n{error}",
@@ -9054,6 +9198,18 @@
   "runtime_voice_start_failed": {
     "message": "Impossibile avviare la dettatura vocale.\n\n{error}",
     "description": "Runtime interface message voice.start_failed"
+  },
+  "runtime_voice_trace_empty": {
+    "message": "Nessun tentativo vocale finora.",
+    "description": "Runtime interface message voice.trace.empty"
+  },
+  "runtime_voice_trace_hint": {
+    "message": "Passaggi dell’ultimo tentativo del microfono in questo pannello. Audio e testo non vengono conservati.",
+    "description": "Runtime interface message voice.trace.hint"
+  },
+  "runtime_voice_trace_title": {
+    "message": "Registro acquisizione vocale",
+    "description": "Runtime interface message voice.trace.title"
   },
   "runtime_voice_transcript_sent": {
     "message": "Trascrizione inviata al pannello laterale Hermes:\n\n{transcript}",

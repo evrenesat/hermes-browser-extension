@@ -127,6 +127,8 @@ export const DEFAULT_SETTINGS = Object.freeze({
   wakeWordPreferNative: true,
   wakeWordBrowserFallback: true,
   wakeWordSpeakReplies: true,
+  voiceSpeakReplies: true,
+  voiceSpeakRepliesScope: 'opening',
   agentDiscoveryHost: '127.0.0.1',
   agentDiscoveryScheme: 'http',
   autoNameSessions: true,

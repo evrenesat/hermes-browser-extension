@@ -9,9 +9,9 @@ import {
   snapshotControls,
 } from '../extension/lib/settings-panes.mjs';
 
-test('SETTINGS_PANES lists the nine categories with no duplicates', () => {
-  assert.equal(SETTINGS_PANES.length, 9);
-  assert.equal(new Set(SETTINGS_PANES).size, 9);
+test('SETTINGS_PANES lists the ten categories with no duplicates', () => {
+  assert.equal(SETTINGS_PANES.length, 10);
+  assert.equal(new Set(SETTINGS_PANES).size, 10);
 });
 
 test('normalizeSettingsPane only accepts known categories', () => {

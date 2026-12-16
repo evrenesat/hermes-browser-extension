@@ -25,6 +25,13 @@ import {
   sanitizeInlineDraftResult,
 } from './lib/inline-draft-policy.mjs';
 import { CONTEXT_CONSENT_STORAGE_KEY } from './lib/context-consent.mjs';
+import {
+  PANEL_INTENT_MESSAGE,
+  PANEL_INTENT_STORAGE_KEY,
+  isPanelIntentCommand,
+  makePanelIntent,
+  panelIntentStorageArea,
+} from './lib/panel-intent.mjs';
 import { gateInlineDraftRequestContext } from './lib/inline-draft-consent.mjs';
 import { createHermesClient } from './lib/hermes-client.mjs';
 import { isLocalGatewayConnection, openHermesWebapp } from './lib/hermes-webapp.mjs';
@@ -1077,6 +1084,22 @@ function handleActionClick(tab) {
   return openHermesPanelFromGesture(tab);
 }
 browserApi.action.onClicked.addListener(handleActionClick);
+// Keyboard commands open the panel first, inside the listener and before any
+// await (the only moment the browser counts the key press as user input), then
+// leave the panel an intent: focus the chat box, or start a voice question.
+// open() never closes an open panel, unlike the toolbar button's toggle().
+function handlePanelCommand(command, tab) {
+  if (!isPanelIntentCommand(command)) return undefined;
+  const opening = Promise.resolve(openHermesPanelFromGesture(tab)).catch((error) => {
+    console.warn('[Hermes Browser] Shortcut could not open the panel:', error);
+    return false;
+  });
+  const intent = makePanelIntent(command, { windowId: tab?.windowId });
+  const stored = Promise.resolve(panelIntentStorageArea(browserApi)?.set?.({ [PANEL_INTENT_STORAGE_KEY]: intent }))
+    .catch((error) => console.warn('[Hermes Browser] Shortcut intent could not be stored:', error));
+  return Promise.all([opening, stored]).then(() => browserApi.runtime.sendMessage({ type: PANEL_INTENT_MESSAGE, ...intent }).catch(() => undefined));
+}
+browserApi.commands?.onCommand?.addListener?.(handlePanelCommand);
 browserApi.contextMenus?.onClicked?.addListener?.((info, tab) => {
   return contextMenuController.handleClick(info, tab)
     .catch((error) => console.warn('[Hermes Browser] Context menu action failed:', error));

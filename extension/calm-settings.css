@@ -913,6 +913,12 @@ html .settings-dialog .settings-prose-toggle:hover { text-decoration: underline;
 html .settings-dialog form label:not(.settings-toggle-card):not(.settings-choice-card):not(.assist-setting-row):not(.text-zoom-input-wrap) { grid-template-columns: minmax(0, 1fr); min-width: 0; }
 html .settings-dialog .assist-open-thumb { display: none; }
 html .settings-dialog :is(.assist-open-grid, .assist-icon-grid) { grid-template-columns: minmax(0, 1fr); }
+html .settings-dialog .settings-choice-card.assist-icon-card {
+  grid-template-columns: auto minmax(0, 1fr) 16px;
+  justify-items: stretch;
+  text-align: start;
+}
+html .settings-dialog .assist-icon-card .assist-icon-preview { justify-content: flex-start; }
 html .settings-dialog .settings-pane > .settings-section:first-of-type > .settings-section-head :is(h3, h4) { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
 html .settings-dialog .settings-prose-toggle { display: block; text-align: start; line-height: 1.3; margin: 0 0 4px; }
 
@@ -1034,3 +1040,17 @@ html .settings-dialog .bot-mode-density-row select { border: 0; background: var(
 html .settings-dialog details.bot-mode-cron-card { padding: 8px 0; border: 0; border-top: 1px solid var(--calm-border); border-radius: 0; background: none; }
 html .settings-dialog .inline-assist-site-new { display: flex; gap: 6px; padding: 0; border: 0; background: none; }
 html .settings-dialog .inline-assist-site-add-typed { min-height: var(--calm-input-h); padding: 0 12px; border: 0; border-radius: var(--calm-radius-control); background: var(--calm-accent); color: var(--calm-accent-fg); font: 500 13px/1 var(--calm-font-ui); text-transform: none; }
+
+html .settings-dialog .voice-trace-text {
+  margin: 4px 0 0;
+  padding: 8px 10px;
+  max-block-size: 220px;
+  overflow: auto;
+  border: 1px solid var(--calm-border);
+  border-radius: var(--calm-radius-card);
+  background: var(--calm-surface);
+  color: var(--calm-muted);
+  font: 11px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

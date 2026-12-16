@@ -1,5 +1,17 @@
 # DEVLOG
 
+## 2026-12-16 — feat/panel-keyboard-voice: shortcuts, voice ask, spoken answers, actions page, Firefox mic
+
+- Button icon rows (Settings > Assist): the calm choice-card grid had two columns for three visible children, so the label was squeezed into the 16px mark column. Icon cards now get `auto 1fr 16px`.
+- Firefox sidebar mic, diagnosed in a real Firefox sidebar (Marionette harness): `permissions.query('microphone')` reads `prompt`, and a getUserMedia call there never settles (no prompt, no error). The panel already fell back to the dictation tab, but that tab read the plain settings record while the API token lives in the saved-connection secrets, so it had no Hermes STT and did nothing. Fixed the hydration, the tab now autostarts (`?autostart=1`) and is reused instead of duplicated, getUserMedia has a 5s timeout, and a suspended AudioContext no longer freezes capture. With a remembered grant the sidebar records directly; verified end to end with a fake mic.
+- Voice capture log (`lib/voice-trace.mjs`) in Settings > About and in copied diagnostics: route, permission state, getUserMedia result, audio context state, bytes, STT status. No audio or text.
+- Shortcuts: `_execute_sidebar_action` (a toggle) is replaced by `focus-chat` (Ctrl/Cmd+Shift+H) and `voice-ask` (Alt+Shift+H), opened from `commands.onCommand` before any await. Firefox opens the sidebar but neither the panel nor Firefox's own `SidebarController.show()` moves keyboard focus into it (focus stays in the URL bar), so the capability matrix marks the chat shortcut Limited on Firefox.
+- Voice ask: listens, sends on a 1.5s pause after speech, a second press or 30s; cancels on 5s of silence or Esc. Spoken answers (on by default) read the opening (first paragraph, plus the next when the first is under 40 chars, cap 400) or the whole answer, after the reply text settles.
+- Actions strip replaces the three fixed first-prompt chips: Tab from the composer, arrows/1-9/Enter/Esc, runs prompt actions on the page or selection through the right-click request path in the current chat. New default action "Summarize this page" (existing stored configs keep their own list).
+- Settings > Actions & prompts: new category with the route select and a list/detail editor (calm tokens, toggle chips for Show on, two-step delete, Alt+arrows reorder). Editor marked `data-settings-live` so instant saves don't flag Unsaved edits.
+- Tests rewritten where the contract changed: context-menu editor and client, theme contract (calm tokens), settings panes (10), Gmail toggle placement, browser-control tab-move count (excludes the dictation-tab opener), capability matrix and limits, default menu item counts. Suite: 5699 tests, 0 failures besides the known flaky review-queue race test (fails on the base commit too).
+- Follow-ups: verify on a real Mac Firefox that the remembered mic grant carries over to the sidebar and that the AudioContext runs (the trace shows it); the Assist category summary still mentions right-click actions in all locales.
+
 ## 2026-11-16 — feat/capture: capture chunk-pull for long pages
 
 - Problem: pages longer than the full-depth page-text cap were cut before leaving the extension, and the agent had no way to read the rest. Fix goal: the agent pages through the full capture on demand, so it never answers with missing page data.

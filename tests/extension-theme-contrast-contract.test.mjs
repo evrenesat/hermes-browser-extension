@@ -30,52 +30,14 @@ test('Senter, Aurora, and Solstice light modes keep panel text dark while action
   }
 });
 
-test('context-menu settings controls use explicit theme-aware native and primary color pairs', () => {
-  assert.match(
-    contextMenuEditorCss,
-    /\.context-menu-editor-select\s*\{[^}]*background:\s*var\(--hermes-input-bg,\s*var\(--hermes-paper\)\)\s*!important;/s,
-    'the native select surface should resolve from the active theme input token',
-  );
-  assert.match(
-    contextMenuEditorCss,
-    /\.context-menu-editor-select option\s*\{[^}]*background:\s*var\(--hermes-input-bg,\s*var\(--hermes-paper\)\);[^}]*color:\s*var\(--hermes-ink\);/s,
-    'native option rows need an explicit readable background and foreground',
-  );
-  assert.match(
-    contextMenuEditorCss,
-    /html\[data-hermes-mode="dark"\] \.context-menu-editor-select\s*\{[^}]*color-scheme:\s*dark;/s,
-    'dark themes should request dark native select chrome',
-  );
-  assert.match(
-    contextMenuEditorCss,
-    /\.context-menu-editor-add\s*\{[^}]*background:\s*var\(--hermes-primary-bg,\s*var\(--hermes-ink\)\);[^}]*color:\s*var\(--hermes-primary-fg,\s*var\(--hermes-paper\)\);/s,
-    'Add Action should use a high-contrast primary token pair in every theme',
-  );
-  assert.match(
-    contextMenuEditorCss,
-    /\.context-menu-editor \.hermes-switch-input:checked \+ \.hermes-switch-track\s*\{[^}]*background:\s*var\(--hermes-primary-bg,\s*var\(--hermes-ink\)\);/s,
-    'checked editor switches should retain the primary background on Hermes Web',
-  );
-  assert.match(
-    contextMenuEditorCss,
-    /\.context-menu-editor \.hermes-switch-input:checked \+ \.hermes-switch-track::after\s*\{[^}]*background:\s*var\(--hermes-primary-fg,\s*var\(--hermes-paper\)\);/s,
-    'checked editor switches should retain the primary foreground on Hermes Web',
-  );
-  assert.match(
-    contextMenuEditorCss,
-    /\.context-menu-editor \.context-menu-context-input:checked \+ \.context-menu-context-box\s*\{[^}]*background:\s*var\(--hermes-primary-bg,\s*var\(--hermes-ink\)\);/s,
-    'checked context boxes should use the primary background token pair',
-  );
-  assert.match(
-    contextMenuEditorCss,
-    /\.context-menu-editor \.context-menu-context-input:checked \+ \.context-menu-context-box::after\s*\{[^}]*color:\s*var\(--hermes-primary-fg,\s*var\(--hermes-paper\)\);/s,
-    'checked context marks should use the primary foreground token pair',
-  );
-  assert.match(
-    contextMenuEditorCss,
-    /\.context-menu-icon-button:hover:not\(:disabled\),\s*\.context-menu-icon-button:focus-visible\s*\{[^}]*background:\s*var\(--hermes-primary-bg,\s*var\(--hermes-ink\)\)\s*!important;[^}]*color:\s*var\(--hermes-primary-fg,\s*var\(--hermes-paper\)\)\s*!important;/s,
-    'editor icon hover and focus states should use the primary token pair',
-  );
+test('context-menu settings controls use explicit calm token pairs that every theme defines', () => {
+  assert.match(contextMenuEditorCss, /\.context-menu-editor-select\s*\{[^}]*background:\s*var\(--calm-bg\);[^}]*color:\s*var\(--calm-text\);/s, 'native select surface and text come from calm tokens');
+  assert.match(contextMenuEditorCss, /\.context-menu-editor-select option\s*\{[^}]*background:\s*var\(--calm-bg\);[^}]*color:\s*var\(--calm-text\);/s, 'native option rows need an explicit readable background and foreground');
+  assert.match(contextMenuEditorCss, /html\[data-hermes-mode="dark"\] \.context-menu-editor-select\s*\{[^}]*color-scheme:\s*dark;/s, 'dark themes request dark native select chrome');
+  assert.match(contextMenuEditorCss, /\.context-menu-editor-add\s*\{[^}]*background:\s*var\(--calm-accent\);[^}]*color:\s*var\(--calm-accent-fg\);/s, 'Add action uses the accent pair');
+  assert.match(contextMenuEditorCss, /\.hermes-switch-input:checked \+ \.hermes-switch-track\s*\{[^}]*background:\s*var\(--calm-accent\);/s, 'checked switches use the accent');
+  assert.match(contextMenuEditorCss, /\.context-menu-context-chip\[aria-pressed="true"\]\s*\{[^}]*background:\s*var\(--calm-accent-soft\);[^}]*color:\s*var\(--calm-accent\);/s, 'chosen contexts use the soft accent pair');
+  assert.doesNotMatch(contextMenuEditorCss, /var\(--hermes-/, 'the editor no longer mixes the legacy token set');
 });
 
 test('custom themes derive complete surface tokens without changing fonts or accepting raw CSS', () => {

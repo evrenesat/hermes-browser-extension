@@ -4305,7 +4305,7 @@ test('settings text controls keep at least 32px pointer targets and preserve can
   assert.doesNotMatch(css, /\.composer::-webkit-scrollbar/, 'composer must keep canonical scrollbars');
 });
 
-test('settings polish separates profile actions, aligns the zoom stepper, and collapses right-click actions', () => {
+test('settings polish separates profile actions, aligns the zoom stepper, and gives right-click actions their own pane', () => {
   const html = readFileSync(new URL('../extension/sidepanel.html', import.meta.url), 'utf8');
   const css = readFileSync(new URL('../extension/sidepanel.css', import.meta.url), 'utf8');
 
@@ -4313,13 +4313,9 @@ test('settings polish separates profile actions, aligns the zoom stepper, and co
   assert.match(html, /class="profile-action-row"[\s\S]*?id="refreshProfilesButton"/);
   assert.match(css, /\.profile-control-stack\s*\{[^}]*gap:\s*(?:1[0-9]|[2-9]\d)px/s);
   assert.match(css, /\.profile-action-row\s*\{[^}]*margin-top:\s*[4-9]px/s);
+  assert.match(html, /<section id="settingsPane-actions" class="settings-pane" data-settings-pane="actions"[\s\S]*?<div id="contextMenuEditor" data-context-menu-surface="side-panel" data-settings-live><\/div>/);
+  assert.doesNotMatch(html, /contextMenuActionsDisclosure/);
 
-  assert.match(html, /<details id="contextMenuActionsDisclosure" class="context-menu-actions-disclosure">/);
-  assert.doesNotMatch(html, /<details id="contextMenuActionsDisclosure"[^>]*\sopen(?:\s|>)/);
-  assert.match(html, /<summary class="context-menu-actions-summary" aria-controls="contextMenuEditor">/);
-  assert.match(html, /<div id="contextMenuEditor" data-context-menu-surface="side-panel"><\/div>[\s\S]*?<\/details>/);
-  assert.match(css, /\.context-menu-actions-summary/);
-  assert.match(css, /\.context-menu-actions-disclosure\[open\] \.context-menu-actions-summary::after/);
 });
 
 test('Hermes compatibility settings panel is native-collapsible and defaults closed', () => {

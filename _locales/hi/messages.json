@@ -19,6 +19,14 @@
     "message": "Hermes Browser Extension साइडबार खोलें",
     "description": "Hermes Browser openSidebar"
   },
+  "commandFocusChat": {
+    "message": "Hermes खोलें और चैट बॉक्स पर फ़ोकस करें",
+    "description": "Hermes Browser commandFocusChat"
+  },
+  "commandVoiceAsk": {
+    "message": "इस पेज के बारे में Hermes से आवाज़ में पूछें",
+    "description": "Hermes Browser commandVoiceAsk"
+  },
   "runtime_a11y_extension_controls": {
     "message": "Hermes Browser Extension नियंत्रण",
     "description": "Runtime interface message a11y.extension_controls"
@@ -130,6 +138,34 @@
   "runtime_account_unavailable_unreachable": {
     "message": "साइन-इन जाँचने के लिए इस गेटवे तक नहीं पहुँचा जा सका।",
     "description": "Runtime interface message account.unavailable.unreachable"
+  },
+  "runtime_actions_default_summarize_page": {
+    "message": "इस पेज का सारांश दें",
+    "description": "Runtime interface message actions.default.summarize_page"
+  },
+  "runtime_actions_failed_title": {
+    "message": "क्रिया नहीं चली",
+    "description": "Runtime interface message actions.failed.title"
+  },
+  "runtime_actions_needs_selection_detail": {
+    "message": "यह क्रिया चुने गए टेक्स्ट पर काम करती है। पेज पर टेक्स्ट चुनें, फिर दोबारा चलाएँ।",
+    "description": "Runtime interface message actions.needs_selection.detail"
+  },
+  "runtime_actions_needs_selection_title": {
+    "message": "पहले टेक्स्ट चुनें",
+    "description": "Runtime interface message actions.needs_selection.title"
+  },
+  "runtime_actions_no_tab": {
+    "message": "Hermes को इस विंडो में क्रिया चलाने के लिए कोई वेब पेज नहीं मिला।",
+    "description": "Runtime interface message actions.no_tab"
+  },
+  "runtime_actions_settings_strip_hint": {
+    "message": "चैट बॉक्स में Tab दबाकर कीबोर्ड से इन क्रियाओं तक पहुँचें। तीर चुनते हैं, Enter चलाता है, Esc वापस ले जाता है।",
+    "description": "Runtime interface message actions.settings.strip_hint"
+  },
+  "runtime_actions_strip_label": {
+    "message": "क्रियाएँ",
+    "description": "Runtime interface message actions.strip.label"
   },
   "runtime_addconn_add": {
     "message": "कनेक्शन जोड़ें",
@@ -1611,6 +1647,18 @@
     "message": "इसके बजाय: {text}",
     "description": "Runtime interface message browser_limits.instead"
   },
+  "runtime_browser_limits_menus_sidebar_shortcut_instead": {
+    "message": "चैट बॉक्स पर एक बार क्लिक करें, या आवाज़ से पूछने के लिए Alt+Shift+H इस्तेमाल करें।",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.instead"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_label": {
+    "message": "चैट शॉर्टकट: Ctrl+Shift+H",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.label"
+  },
+  "runtime_browser_limits_menus_sidebar_shortcut_reason": {
+    "message": "Ctrl+Shift+H (macOS पर Command+Shift+H) साइडबार खोलता है और कर्सर चैट बॉक्स में रखता है, लेकिन Firefox कीबोर्ड फ़ोकस पेज या एड्रेस बार पर ही रखता है। यह खुला साइडबार कभी बंद नहीं करता।",
+    "description": "Runtime interface message browser_limits.menus_sidebar_shortcut.reason"
+  },
   "runtime_browser_limits_side_panel_dictation_instead": {
     "message": "इसके बजाय टाइप करें, या अपने Hermes गेटवे पर ऑडियो ट्रांसक्रिप्शन चालू करें।",
     "description": "Runtime interface message browser_limits.side_panel_dictation.instead"
@@ -2943,6 +2991,14 @@
     "message": "{count} टूल इस्तेमाल हो रहे हैं",
     "description": "Runtime interface message live_tools.using_count"
   },
+  "runtime_manifest_command_focus_chat": {
+    "message": "Hermes खोलें और चैट बॉक्स पर फ़ोकस करें",
+    "description": "Runtime interface message manifest.command_focus_chat"
+  },
+  "runtime_manifest_command_voice_ask": {
+    "message": "इस पेज के बारे में Hermes से आवाज़ में पूछें",
+    "description": "Runtime interface message manifest.command_voice_ask"
+  },
   "runtime_manifest_extension_description": {
     "message": "Hermes Agent के लिए ब्राउज़र-नेटिव साइड पैनल। वेब संदर्भ को अपने स्थानीय या रिमोट Hermes रनटाइम से कनेक्ट करें।",
     "description": "Runtime interface message manifest.extension_description"
@@ -4050,6 +4106,14 @@
   "runtime_settings_categories_about_title": {
     "message": "परिचय और निदान",
     "description": "Runtime interface message settings.categories.about.title"
+  },
+  "runtime_settings_categories_actions_summary": {
+    "message": "राइट-क्लिक क्रियाएँ और कीबोर्ड क्रिया पट्टी।",
+    "description": "Runtime interface message settings.categories.actions.summary"
+  },
+  "runtime_settings_categories_actions_title": {
+    "message": "क्रियाएँ और प्रॉम्प्ट",
+    "description": "Runtime interface message settings.categories.actions.title"
   },
   "runtime_settings_categories_agents_summary": {
     "message": "एजेंट सूची, Bot चैट और निर्धारित कार्य।",
@@ -5427,6 +5491,10 @@
     "message": "Add action",
     "description": "Runtime interface message ui.context.menu.editor.add"
   },
+  "runtime_ui_context_menu_editor_back": {
+    "message": "सभी क्रियाएँ",
+    "description": "Runtime interface message ui.context.menu.editor.back"
+  },
   "runtime_ui_context_menu_editor_collapse": {
     "message": "Close action editor",
     "description": "Runtime interface message ui.context.menu.editor.collapse"
@@ -5491,6 +5559,10 @@
     "message": "Edit action",
     "description": "Runtime interface message ui.context.menu.editor.expand"
   },
+  "runtime_ui_context_menu_editor_list_hint": {
+    "message": "Enter क्रिया खोलता है। Alt+ऊपर और Alt+नीचे क्रम बदलते हैं।",
+    "description": "Runtime interface message ui.context.menu.editor.list.hint"
+  },
   "runtime_ui_context_menu_editor_move_down": {
     "message": "Move down",
     "description": "Runtime interface message ui.context.menu.editor.move.down"
@@ -5518,6 +5590,10 @@
   "runtime_ui_context_menu_editor_remove": {
     "message": "Remove action",
     "description": "Runtime interface message ui.context.menu.editor.remove"
+  },
+  "runtime_ui_context_menu_editor_remove_confirm": {
+    "message": "हटाने के लिए फिर क्लिक करें",
+    "description": "Runtime interface message ui.context.menu.editor.remove.confirm"
   },
   "runtime_ui_context_menu_editor_restore": {
     "message": "Restore defaults",
@@ -9019,6 +9095,26 @@
     "message": "इस मशीन पर रिपॉज़िटरी का स्थानीय चेकआउट नहीं है?",
     "description": "Runtime interface message update.no_local_checkout"
   },
+  "runtime_voice_ask_cancelled_title": {
+    "message": "आवाज़ वाला सवाल रद्द किया गया",
+    "description": "Runtime interface message voice.ask.cancelled.title"
+  },
+  "runtime_voice_ask_listening_detail": {
+    "message": "इस पेज के बारे में पूछें। रुकने पर भेजा जाएगा; Esc रद्द करता है।",
+    "description": "Runtime interface message voice.ask.listening.detail"
+  },
+  "runtime_voice_ask_listening_title": {
+    "message": "सुन रहा है",
+    "description": "Runtime interface message voice.ask.listening.title"
+  },
+  "runtime_voice_ask_no_speech_detail": {
+    "message": "वॉइस शॉर्टकट फिर दबाएँ और कुछ सेकंड में बोलना शुरू करें। सेटिंग्स > परिचय में आवाज़ कैप्चर लॉग दिखाता है कि माइक ने क्या किया।",
+    "description": "Runtime interface message voice.ask.no_speech.detail"
+  },
+  "runtime_voice_ask_no_speech_title": {
+    "message": "कुछ सुनाई नहीं दिया",
+    "description": "Runtime interface message voice.ask.no_speech.title"
+  },
   "runtime_voice_browser_preview": {
     "message": "वॉयस मोड: ब्राउज़र स्पीच फ़ॉलबैक\n\n{preview}",
     "description": "Runtime interface message voice.browser.preview"
@@ -9039,9 +9135,57 @@
     "message": "माइक्रोफ़ोन ऑडियो कैप्चर नहीं किया जा सका।",
     "description": "Runtime interface message voice.capture_error"
   },
+  "runtime_voice_monitor_unavailable_detail": {
+    "message": "इस साइडबार में लेवल मीटर उपलब्ध नहीं है। रोकने और लिखने के लिए माइक फिर से क्लिक करें।",
+    "description": "Runtime interface message voice.monitor_unavailable.detail"
+  },
+  "runtime_voice_monitor_unavailable_title": {
+    "message": "रिकॉर्ड हो रहा है",
+    "description": "Runtime interface message voice.monitor_unavailable.title"
+  },
   "runtime_voice_permission_blocked": {
     "message": "Hermes Browser Extension के लिए माइक्रोफ़ोन अनुमति अवरुद्ध है।\n\nमाइक्रोफ़ोन सेटिंग खोलें पर क्लिक करें, माइक्रोफ़ोन को इस एक्सटेंशन के लिए अनुमति दें पर सेट करें, यहां वापस लौटें, फिर दोबारा डिक्टेशन प्रारंभ करें पर क्लिक करें।\n\n{error}",
     "description": "Runtime interface message voice.permission_blocked"
+  },
+  "runtime_voice_remember_hint": {
+    "message": "Firefox में पूछे जाने पर “इस निर्णय को याद रखें” चुनें। अगली बार साइडबार माइक सीधे काम करेगा।",
+    "description": "Runtime interface message voice.remember_hint"
+  },
+  "runtime_voice_reply_copy": {
+    "message": "जब आप Alt+Shift+H या माइक से आवाज़ में पूछते हैं, तो Hermes जवाब पढ़कर सुनाता है।",
+    "description": "Runtime interface message voice.reply.copy"
+  },
+  "runtime_voice_reply_enable": {
+    "message": "जब मैं आवाज़ से पूछूँ तो जवाब पढ़कर सुनाएँ",
+    "description": "Runtime interface message voice.reply.enable"
+  },
+  "runtime_voice_reply_enable_hint": {
+    "message": "डैशबोर्ड में Hermes की आवाज़ हो तो वही, नहीं तो ब्राउज़र की आवाज़ इस्तेमाल होती है।",
+    "description": "Runtime interface message voice.reply.enable_hint"
+  },
+  "runtime_voice_reply_scope": {
+    "message": "क्या पढ़ें",
+    "description": "Runtime interface message voice.reply.scope"
+  },
+  "runtime_voice_reply_scope_full": {
+    "message": "पूरा जवाब",
+    "description": "Runtime interface message voice.reply.scope_full"
+  },
+  "runtime_voice_reply_scope_full_hint": {
+    "message": "कोड, टूल और सोच को छोड़कर सब कुछ।",
+    "description": "Runtime interface message voice.reply.scope_full_hint"
+  },
+  "runtime_voice_reply_scope_opening": {
+    "message": "केवल शुरुआत",
+    "description": "Runtime interface message voice.reply.scope_opening"
+  },
+  "runtime_voice_reply_scope_opening_hint": {
+    "message": "जवाब का पहला अनुच्छेद।",
+    "description": "Runtime interface message voice.reply.scope_opening_hint"
+  },
+  "runtime_voice_reply_title": {
+    "message": "बोले गए जवाब",
+    "description": "Runtime interface message voice.reply.title"
   },
   "runtime_voice_settings_load_failed": {
     "message": "एक्सटेंशन की सेटिंग लोड नहीं हो सकी.\n\n{error}",
@@ -9054,6 +9198,18 @@
   "runtime_voice_start_failed": {
     "message": "ध्वनि श्रुतलेखन प्रारंभ नहीं किया जा सका.\n\n{error}",
     "description": "Runtime interface message voice.start_failed"
+  },
+  "runtime_voice_trace_empty": {
+    "message": "अभी तक कोई आवाज़ प्रयास नहीं।",
+    "description": "Runtime interface message voice.trace.empty"
+  },
+  "runtime_voice_trace_hint": {
+    "message": "इस पैनल में पिछले माइक प्रयास के चरण। कोई ऑडियो या टेक्स्ट नहीं रखा जाता।",
+    "description": "Runtime interface message voice.trace.hint"
+  },
+  "runtime_voice_trace_title": {
+    "message": "आवाज़ कैप्चर लॉग",
+    "description": "Runtime interface message voice.trace.title"
   },
   "runtime_voice_transcript_sent": {
     "message": "प्रतिलेख Hermes साइड पैनल पर भेजा गया:\n\n{transcript}",

@@ -12,6 +12,8 @@ const NATIVE_MESSAGE_KEYS = Object.freeze({
   extensionDescription: 'manifest.extension_description',
   openExtension: 'manifest.open_extension',
   openSidebar: 'manifest.open_sidebar',
+  commandFocusChat: 'manifest.command_focus_chat',
+  commandVoiceAsk: 'manifest.command_voice_ask',
 });
 
 function chromeMessageName(key) {

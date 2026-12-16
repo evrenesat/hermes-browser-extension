@@ -205,7 +205,19 @@ import {
   normalizeContextMenuRequest,
 } from './lib/context-menu-request.mjs';
 import { mountContextMenuEditor } from './lib/context-menu-editor-client.mjs';
-import { CONTEXT_MENU_REQUEST_CLAIM } from './lib/context-menu-controller.mjs';
+import { CONTEXT_MENU_CONFIG_GET, CONTEXT_MENU_REQUEST_CLAIM } from './lib/context-menu-controller.mjs';
+import {
+  CONTEXT_MENU_CONFIG_STORAGE_KEY,
+  CONTEXT_MENU_REQUEST_TTL_MS,
+  contextMenuUrlDigest,
+  normalizeContextMenuConfig,
+} from './lib/context-menu-config.mjs';
+import {
+  presetActionsFromConfig,
+  presetIndexForDigit,
+  presetIndexForKey,
+  presetRunPlan,
+} from './lib/action-presets.mjs';
 import {
   assertAssistModelSelectionAcknowledged,
   assistChatTurnOverride,
@@ -548,8 +560,13 @@ import {
   unionCachedModelCatalogs,
   } from './lib/model-discovery.mjs';
 import {
+  VOICE_CAPTURE_GUM_TIMEOUT_MS,
+  VOICE_CAPTURE_RESUME_INTERVAL_MS,
   VOICE_CAPTURE_SAMPLE_INTERVAL_MS,
+  VOICE_CAPTURE_SILENT_ESCALATE_MS,
   VOICE_CAPTURE_TIMESLICE_MS,
+  voiceAskDecision,
+  withVoiceTimeout,
   joinDictationTranscript,
   voiceCaptureDecision,
   voiceCaptureIsSignal,
@@ -559,6 +576,14 @@ import {
   formatVoiceElapsed,
   voiceLevelBarHeights,
 } from './lib/voice-capture.mjs';
+import { createVoiceTrace } from './lib/voice-trace.mjs';
+import {
+  PANEL_INTENTS,
+  PANEL_INTENT_MESSAGE,
+  PANEL_INTENT_STORAGE_KEY,
+  isFreshPanelIntent,
+  panelIntentStorageArea,
+} from './lib/panel-intent.mjs';
 import {
   WAKE_MESSAGES,
   WAKE_STORAGE_KEYS,
@@ -790,6 +815,9 @@ import {
   readAloudKeysMatch,
   readAloudRouteOrder,
   readableTextFromElement,
+  normalizeReadAloudScope,
+  openingForSpeech,
+  READ_ALOUD_SCOPES,
   requestGatewaySpeech,
   voiceRouteSummary,
 } from './lib/read-aloud.mjs';
@@ -926,8 +954,7 @@ const els = {
   connectStatus: $('#connectStatus'),
   connectApprovalSlot: $('#connectApprovalSlot'),
   onboardingFlow: $('#onboardingFlow'),
-  firstPromptChips: $('#firstPromptChips'),
-  firstPromptChip: $('#firstPromptChip'),
+  actionPresets: $('#actionPresets'),
   responseStyleChoices: $('#responseStyleChoices'),
   messageLayoutChoices: $('#messageLayoutChoices'),
   sessionMenuButton: $('#sessionMenuButton'),
@@ -1319,11 +1346,14 @@ const els = {
   wakeWordPhraseInput: $('#wakeWordPhraseInput'),
   wakeWordBrowserFallbackInput: $('#wakeWordBrowserFallbackInput'),
   wakeWordSpeakRepliesInput: $('#wakeWordSpeakRepliesInput'),
+  voiceSpeakRepliesInput: $('#voiceSpeakRepliesInput'),
+  voiceSpeakRepliesScopeInputs: Array.from(document.querySelectorAll('input[name="voiceSpeakRepliesScope"]')),
   wakeWordStatus: $('#wakeWordStatus'),
   profileSelect: $('#profileSelect'),
   refreshProfilesButton: $('#refreshProfilesButton'),
   profileStatus: $('#profileStatus'),
   compatibilityList: $('#compatibilityList'),
+  voiceTraceText: $('#voiceTraceText'),
   compatibilityStatus: $('#compatibilityStatus'),
   browserLimitsPanel: $('#browserLimitsPanel'),
   browserLimitsList: $('#browserLimitsList'),
@@ -1454,6 +1484,66 @@ let readAloudDashboardIdentity = '';
 // What the last dashboard probe found, kept apart from the capability ledger, which forgets probes whenever a socket reconnects.
 let readAloudDashboardProbe = null;
 let readAloudTurnWasRunning = false;
+// A question that came from the mic or the voice shortcut: its answer is read
+// aloud when the "Spoken answers" setting is on.
+let composerVoiceOrigin = false;
+let spokenTurnPending = false;
+let spokenTurnActive = false;
+let autoSpeechPlaying = false;
+
+function latestAssistantReply() {
+  const rows = els.messages?.querySelectorAll('.message-row[data-role="assistant"]') || [];
+  const node = rows[rows.length - 1] || null;
+  const record = [...messages].reverse().find((entry) => entry?.role === 'assistant') || null;
+  return { node, record };
+}
+
+// A finished turn keeps revealing its text for a moment; speak once it settles.
+const SPOKEN_REPLY_SETTLE_POLL_MS = 300;
+const SPOKEN_REPLY_SETTLE_MAX_MS = 8000;
+
+async function settledReplyText(node) {
+  const readNow = () => readableTextFromElement(node?.querySelector?.('.message-content'));
+  const deadline = Date.now() + SPOKEN_REPLY_SETTLE_MAX_MS;
+  let previous = readNow();
+  while (Date.now() < deadline) {
+    await new Promise((resolve) => setTimeout(resolve, SPOKEN_REPLY_SETTLE_POLL_MS));
+    const current = readNow();
+    if (current === previous) return current;
+    previous = current;
+  }
+  return previous;
+}
+
+async function speakLatestReply() {
+  if (settings.voiceSpeakReplies === false) return;
+  const { node, record } = latestAssistantReply();
+  const full = await settledReplyText(node);
+  const scope = normalizeReadAloudScope(settings.voiceSpeakRepliesScope);
+  const text = scope === READ_ALOUD_SCOPES.full ? full : openingForSpeech(full);
+  if (!record || !text) {
+    traceVoice('speak-skip', { reason: record ? 'no-text' : 'no-reply' });
+    return;
+  }
+  void refreshDashboardRoutes().catch(() => undefined);
+  const order = readAloudRouteOrder(readAloudAvailability());
+  if (!order.length) {
+    traceVoice('speak-skip', { reason: 'no-route' });
+    return;
+  }
+  traceVoice('speak', { scope, chars: text.length, route: order[0] });
+  autoSpeechPlaying = true;
+  const result = await readAloudPlayer.toggle(readAloudKey(record), text, { order });
+  if (result?.ok === false) traceVoice('speak-failed', { message: String(result.error || '').slice(0, 160) });
+}
+
+function stopAutoSpeech() {
+  if (!autoSpeechPlaying) return false;
+  autoSpeechPlaying = false;
+  if (readAloudPlayer.state().status === 'idle') return false;
+  readAloudPlayer.stop();
+  return true;
+}
 
 async function resolveReadAloudDashboard() {
   const baseUrl = await resolveDashboardMediaBaseUrl();
@@ -4521,6 +4611,7 @@ async function copySupportDiagnostics() {
       },
       capabilities: gatewayCapabilities,
       voiceOutput: voiceRouteSummary(readAloudAvailability()),
+      voiceTrace: voiceTrace.summary(),
       capabilityRows: (syncCapabilityRuntime(), capabilityRuntime.rows(gatewayCapabilities, { browserSpeechAvailable: Boolean(speechRecognitionConstructor()) })),
       selectedModel: currentSelectedModel() || {},
       contextScope,
@@ -7066,7 +7157,15 @@ function currentComposerDraftState() {
 
 function updateComposerBusyState() {
   const turnRunning = viewedSessionIsRunning();
-  if (turnRunning && !readAloudTurnWasRunning) readAloudPlayer.turnStarted();
+  if (turnRunning && !readAloudTurnWasRunning) {
+    readAloudPlayer.turnStarted();
+    spokenTurnActive = spokenTurnPending;
+    spokenTurnPending = false;
+  }
+  if (!turnRunning && readAloudTurnWasRunning && spokenTurnActive) {
+    spokenTurnActive = false;
+    void speakLatestReply().catch((error) => traceVoice('speak-failed', voiceTraceError(error)));
+  }
   readAloudTurnWasRunning = turnRunning;
   document.body.classList.toggle('turn-running', turnRunning);
   panelMessageThread?.refreshActions();
@@ -8156,6 +8255,22 @@ const VOICE_AUDIO_MIME_TYPES = Object.freeze([
 const MICROPHONE_PERMISSION_PAGE = 'request-permissions.html';
 const VOICE_DICTATION_PAGE = 'voice-dictation.html';
 const VOICE_DRAFT_STORAGE_KEY = 'hermesVoiceDraft';
+const voiceTrace = createVoiceTrace({ onChange: () => renderVoiceTracePanel() });
+let lastConsumedVoiceDraftTs = 0;
+
+function traceVoice(step, detail = {}) {
+  voiceTrace.record(step, detail);
+  console.info('[Hermes voice]', step, detail);
+}
+
+function renderVoiceTracePanel() {
+  if (!els.voiceTraceText) return;
+  els.voiceTraceText.textContent = voiceTrace.summary() || t('voice.trace.empty');
+}
+
+function voiceTraceError(error) {
+  return { name: error?.name || 'Error', status: error?.status || undefined, message: String(error?.message || error || '').slice(0, 160) };
+}
 const VOICE_DRAFT_MAX_AGE_MS = 10 * 60 * 1000;
 
 function speechRecognitionConstructor() {
@@ -8219,11 +8334,39 @@ async function openMicrophonePermissionPage() {
   window.open(url, '_blank', 'noopener,noreferrer');
 }
 
-async function openVoiceDictationPage(detail = 'Opening a Hermes Voice Dictation tab. Record there; the transcript will return to this composer automatically.') {
+async function findVoiceDictationTab() {
+  const base = browserApi?.runtime?.getURL?.(VOICE_DICTATION_PAGE);
+  if (!base || !browserApi?.tabs?.query) return null;
+  try {
+    const tabs = await browserApi.tabs.query({});
+    return tabs.find((tab) => String(tab?.url || '').startsWith(base)) || null;
+  } catch (error) {
+    console.warn('[Hermes Browser] Could not look for an open voice dictation tab:', error);
+    return null;
+  }
+}
+
+function voiceDictationPageUrl({ autostart = true, send = false } = {}) {
+  const base = browserApi?.runtime?.getURL?.(VOICE_DICTATION_PAGE) || VOICE_DICTATION_PAGE;
+  const params = new URLSearchParams();
+  if (autostart) params.set('autostart', '1');
+  if (send) params.set('send', '1');
+  const query = params.toString();
+  return query ? `${base}?${query}` : base;
+}
+
+async function openVoiceDictationPage(detail = 'Opening a Hermes Voice Dictation tab. Record there; the transcript will return to this composer automatically.', { autostart = true, send = voiceAskMode } = {}) {
   if (voiceDictationPageOpenPromise) return voiceDictationPageOpenPromise;
   const openPromise = (async () => {
     setStatus('warn', 'Opening voice dictation tab', detail);
-    const url = browserApi?.runtime?.getURL?.(VOICE_DICTATION_PAGE) || VOICE_DICTATION_PAGE;
+    const url = voiceDictationPageUrl({ autostart, send });
+    const existing = await findVoiceDictationTab();
+    traceVoice('fallback-tab', { autostart, send, reused: Boolean(existing) });
+    if (existing && browserApi?.tabs?.update) {
+      await browserApi.tabs.update(existing.id, { url, active: true });
+      await browserApi.windows?.update?.(existing.windowId, { focused: true })?.catch?.(() => {});
+      return true;
+    }
     if (browserApi?.tabs?.create) {
       try {
         await browserApi.tabs.create({ url, active: true });
@@ -8252,6 +8395,7 @@ async function openVoiceDictationPage(detail = 'Opening a Hermes Voice Dictation
 function insertExternalVoiceTranscript(transcript = '', source = 'voice dictation') {
   const spoken = String(transcript || '').trim();
   if (!spoken) return false;
+  composerVoiceOrigin = true;
   const current = els.input.value.trim();
   els.input.value = [current, spoken].filter(Boolean).join(current && spoken ? ' ' : '');
   els.input.setSelectionRange(els.input.value.length, els.input.value.length);
@@ -8265,13 +8409,19 @@ function insertExternalVoiceTranscript(transcript = '', source = 'voice dictatio
 
 async function consumeVoiceDraft(draft = null) {
   if (!draft?.transcript) return false;
+  if (draft.ts && Number(draft.ts) === lastConsumedVoiceDraftTs) return false;
   const age = Math.abs(Date.now() - Number(draft.ts || 0));
   if (!Number.isFinite(age) || age > VOICE_DRAFT_MAX_AGE_MS) {
     await browserApi?.storage?.local?.remove?.(VOICE_DRAFT_STORAGE_KEY);
     return false;
   }
   const inserted = insertExternalVoiceTranscript(draft.transcript, draft.source || 'voice dictation tab');
-  if (inserted) await browserApi?.storage?.local?.remove?.(VOICE_DRAFT_STORAGE_KEY);
+  if (inserted) {
+    lastConsumedVoiceDraftTs = Number(draft.ts) || 0;
+    traceVoice('tab-transcript', { chars: String(draft.transcript).length, source: String(draft.source || ''), send: draft.send === true });
+    await browserApi?.storage?.local?.remove?.(VOICE_DRAFT_STORAGE_KEY);
+    if (draft.send === true) submitVoiceQuestion('dictation-tab');
+  }
   return inserted;
 }
 
@@ -8305,16 +8455,41 @@ async function requestMicrophoneOriginPermissionViaPage(detail = 'Opening a temp
 
 async function ensureMicrophoneOriginPermission() {
   const state = await microphonePermissionState();
+  traceVoice('permission', { state });
   if (state === 'granted' || state === 'unknown') return true;
   const error = microphonePermissionError('Microphone access is blocked or pending for this extension origin. Use the Hermes Voice Dictation tab to grant/record from a visible extension page.');
   error.voiceDictationPageFallback = true;
   throw error;
 }
 
+function releaseLateMicrophoneStream(stream) {
+  stream?.getTracks?.().forEach((track) => track.stop());
+  traceVoice('gum-late', { released: true });
+}
+
 async function getMicrophoneStreamWithPermissionRetry() {
+  traceVoice('gum-start', { timeoutMs: VOICE_CAPTURE_GUM_TIMEOUT_MS });
   try {
-    return await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+    const stream = await withVoiceTimeout(
+      navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }),
+      VOICE_CAPTURE_GUM_TIMEOUT_MS,
+      { onLateValue: releaseLateMicrophoneStream },
+    );
+    const tracks = stream?.getAudioTracks?.() || [];
+    traceVoice('gum-ok', {
+      tracks: tracks.length,
+      muted: Boolean(tracks[0]?.muted),
+      readyState: tracks[0]?.readyState || '',
+      label: tracks[0]?.label ? 'yes' : 'no',
+    });
+    return stream;
   } catch (error) {
+    if (error?.name === 'TimeoutError') {
+      traceVoice('gum-timeout', { ms: VOICE_CAPTURE_GUM_TIMEOUT_MS });
+      error.voiceDictationPageFallback = true;
+    } else {
+      traceVoice('gum-error', voiceTraceError(error));
+    }
     if (isMicrophonePermissionError(error)) error.voiceDictationPageFallback = true;
     throw error;
   }
@@ -8813,6 +8988,7 @@ function prewarmLiveVoice() {
 
 function applyDictationTranscript(transcript = '') {
   const spoken = String(transcript || '').trim();
+  if (spoken) composerVoiceOrigin = true;
   els.input.value = [dictationBaseText, spoken].filter(Boolean).join(dictationBaseText && spoken ? ' ' : '');
   els.input.setSelectionRange(els.input.value.length, els.input.value.length);
   syncComposerFrame({ followCaret: true });
@@ -8886,6 +9062,7 @@ async function transcribeVoiceRecording(blob) {
     throw error;
   }
   const dataUrl = await blobToDataUrl(blob);
+  traceVoice('stt-request', { route: canUseApiTranscription ? 'api' : 'dashboard', bytes: Number(blob?.size) || 0 });
   if (canUseDashboardTranscription && !canUseApiTranscription) {
     // The Desktop dashboard lives on a discovered random loopback port; the
     // fixed 9119 constant is only the last-resort fallback.
@@ -8986,6 +9163,7 @@ function ensureSpeechRecognition() {
     const endedActiveSession = dictating;
     dictating = false;
     updateVoiceButtonState();
+    if (voiceAskMode && endedActiveSession && dictationFinalText && submitVoiceQuestion('web-speech')) return;
     if (endedActiveSession && !dictationFinalText) {
       setStatus('warn', 'No speech captured', 'Speech recognition ended without a transcript. If this browser blocks microphone capture in side panels, use the Hermes Voice Dictation tab.', { translateDetail: false });
     }
@@ -9011,6 +9189,7 @@ async function startWebSpeechDictation(detail = 'Speak to dictate into the Herme
       throw error;
     }
     recognition.start();
+    traceVoice('web-speech-start', { mode: preparation.mode });
     dictating = true;
     updateVoiceButtonState();
     armSpeechWatchdog();
@@ -9027,6 +9206,8 @@ async function startWebSpeechDictation(detail = 'Speak to dictate into the Herme
     return false;
   }
 }
+
+const VOICE_CAPTURE_AUDIO_CONTEXT_RECHECK_MS = 1000;
 
 async function startRecorderDictation() {
   // Tear down any previous capture session (stream, monitor interval, audio
@@ -9075,9 +9256,16 @@ async function startRecorderDictation() {
       analyser.connect(gain);
       gain.connect(audioContext.destination);
       session.analyser = analyser;
+      traceVoice('audio-context', { state: audioContext.state });
+      setTimeout(() => {
+        if (voiceCaptureSession === session) traceVoice('audio-context', { state: audioContext.state, afterMs: VOICE_CAPTURE_AUDIO_CONTEXT_RECHECK_MS });
+      }, VOICE_CAPTURE_AUDIO_CONTEXT_RECHECK_MS);
+    } else {
+      traceVoice('audio-context', { state: 'unavailable' });
     }
   } catch (error) {
     console.warn('Hermes voice capture monitor unavailable', error);
+    traceVoice('audio-context', { state: 'error', ...voiceTraceError(error) });
     session.analyser = null;
   }
 
@@ -9114,14 +9302,41 @@ function startVoiceCaptureSegment() {
   recorder.start(VOICE_CAPTURE_TIMESLICE_MS);
 }
 
+function resumeSuspendedVoiceContext(session, now) {
+  const context = session.audioContext;
+  if (!context || context.state !== 'suspended' || typeof context.resume !== 'function') return;
+  if (now - Number(session.lastResumeAttemptAt || 0) < VOICE_CAPTURE_RESUME_INTERVAL_MS) return;
+  session.lastResumeAttemptAt = now;
+  try {
+    const resuming = context.resume();
+    if (resuming?.catch) resuming.catch(() => {});
+  } catch {
+    /* recorded below once the meter is declared unavailable */
+  }
+}
+
+function noteVoiceMonitorUnavailable(session, now) {
+  if (session.monitorUnavailable || now - session.startedAt < VOICE_CAPTURE_SILENT_ESCALATE_MS) return;
+  session.monitorUnavailable = true;
+  traceVoice('monitor-unavailable', { analyser: Boolean(session.analyser), state: session.audioContext?.state || 'none' });
+  setStatus('ok', t('voice.monitor_unavailable.title'), t('voice.monitor_unavailable.detail'), { translateDetail: false });
+}
+
 function voiceCaptureTick() {
   const session = voiceCaptureSession;
   if (!session || session.stopRequested) return;
   const analyser = session.analyser;
+  const now = Date.now();
+  resumeSuspendedVoiceContext(session, now);
   const contextRunning = !session.audioContext || session.audioContext.state === 'running';
   // Without a usable monitor the stream cannot be judged; never invent an
-  // escalation (or a rotation) from missing measurements.
-  if (!analyser || !contextRunning) return;
+  // escalation (or a rotation) from missing measurements. Keep recording and
+  // let the second mic click transcribe.
+  if (!analyser || !contextRunning) {
+    noteVoiceMonitorUnavailable(session, now);
+    voiceAskTick(session, now, false);
+    return;
+  }
   let peak = 0;
   try {
     if (typeof analyser.getFloatTimeDomainData === 'function') {
@@ -9145,11 +9360,13 @@ function voiceCaptureTick() {
   const tickedAt = Date.now();
   session.level = peak;
   if (voiceCaptureIsSignal({ peak })) {
+    if (!session.everSawSignal) traceVoice('first-signal', { peak: Number(peak.toFixed(3)) });
     session.everSawSignal = true;
     session.segmentSawSpeech = true;
     session.lastSignalAt = tickedAt;
   }
   renderVoiceActivity();
+  if (voiceAskTick(session, tickedAt, true)) return;
   const action = voiceCaptureDecision({
     elapsedMs: tickedAt - session.startedAt,
     everSawSignal: session.everSawSignal,
@@ -9162,6 +9379,7 @@ function voiceCaptureTick() {
 function escalateSilentVoiceCapture() {
   const session = voiceCaptureSession;
   if (!session) return;
+  traceVoice('escalate', { reason: 'no-signal', afterMs: VOICE_CAPTURE_SILENT_ESCALATE_MS });
   session.stopRequested = true;
   session.escalated = true;
   dictating = false;
@@ -9193,10 +9411,15 @@ async function handleVoiceCaptureSegmentStop(recorder) {
   voiceRecorderChunks = [];
   const stopRequested = Boolean(session?.stopRequested);
   const isCurrent = () => Boolean(session) && voiceCaptureSession === session;
+  traceVoice('segment-stop', {
+    chunks: chunks.length,
+    bytes: chunks.reduce((total, chunk) => total + (Number(chunk?.size) || 0), 0),
+    mime: recordingType,
+  });
 
   const processSegment = async () => {
     if (!isCurrent()) return; // stale handler from a previous capture session
-    if (session.escalated) {
+    if (session.escalated || session.cancelled) {
       finishVoiceCaptureSession();
       return;
     }
@@ -9210,8 +9433,10 @@ async function handleVoiceCaptureSegmentStop(recorder) {
       updateVoiceButtonState();
       setStatus('ok', 'Transcribing', 'Analyzing what you said with Hermes speech-to-text.');
       const transcript = await transcribeVoiceRecording(new Blob(chunks, { type: recordingType }));
+      traceVoice('stt-response', { chars: String(transcript || '').length });
       if (!isCurrent()) return;
       if (!transcript) {
+        voiceAskMode = false;
         finishVoiceCaptureSession();
         setStatus('warn', 'No speech detected', 'Try recording again.');
         return;
@@ -9219,8 +9444,10 @@ async function handleVoiceCaptureSegmentStop(recorder) {
       dictationFinalText = joinDictationTranscript(dictationFinalText, transcript);
       applyDictationTranscript(dictationFinalText);
       finishVoiceCaptureSession();
+      if (voiceAskMode && submitVoiceQuestion('recorder')) return;
       setStatus('ok', 'Voice dictation ready', 'Transcript inserted into the composer.');
     } catch (error) {
+      traceVoice('stt-error', voiceTraceError(error));
       const current = isCurrent();
       if (current) finishVoiceCaptureSession();
       if (current && error?.fallbackToWebSpeech && await startWebSpeechDictation('Hermes transcription route is unavailable. Using browser speech fallback; speak again.')) return;
@@ -9297,6 +9524,8 @@ async function toggleVoiceDictation() {
 
   voiceTransitionInFlight = true;
   updateVoiceButtonState();
+  voiceTrace.clear();
+  traceVoice('start', { surface: 'dictation', browser: browserProduct?.id || browserProduct?.label || '' });
   try {
     dictationBaseText = els.input.value.trim();
     dictationFinalText = '';
@@ -9305,6 +9534,7 @@ async function toggleVoiceDictation() {
     // all. Try safe on-device/Chrome speech once, then open the visible page;
     // this is the important path for Comet side panels.
     if (!canRecordVoiceAudio()) {
+      traceVoice('route', { canRecord: false, browserSpeech: browserSpeechAvailable() });
       if (browserSpeechAvailable() && await startWebSpeechDictation('Hermes microphone capture is unavailable in this side panel.')) return;
       await openVoiceDictationPage('This side panel cannot capture microphone audio. Use the visible Hermes Voice Dictation tab to record and return the transcript here.');
       return;
@@ -9317,6 +9547,13 @@ async function toggleVoiceDictation() {
       canUseDashboardTranscription: await dashboardVoiceTranscriptionReachable(),
       browserSpeech: browserSpeechAvailable(),
     });
+    traceVoice('route', {
+      canRecord: true,
+      api: canUseHermesVoiceTranscription(),
+      dashboard: canUseLocalDashboardVoiceTranscription(),
+      browserSpeech: browserSpeechAvailable(),
+      chosen: captureRoute,
+    });
     if (captureRoute !== 'recorder') {
       if (captureRoute === 'web-speech'
         && await startWebSpeechDictation('Hermes transcription route is unavailable. Using browser speech fallback.')) return;
@@ -9328,6 +9565,7 @@ async function toggleVoiceDictation() {
       await startRecorderDictation();
     } catch (error) {
       console.warn('Hermes voice recorder unavailable', error);
+      traceVoice('recorder-failed', voiceTraceError(error));
       cleanupVoiceRecorder();
       dictating = false;
       updateVoiceButtonState();
@@ -18823,26 +19061,224 @@ function revealPanelAfterOnboarding() {
 
 function settlePanelAfterOnboarding() {
   document.body.classList.remove('onboarding-entering');
-  showFirstPrompt();
+  syncActionPresetsVisibility();
   els.input?.focus({ preventScroll: true });
 }
 
-// One suggested prompt after setup. It fills the composer; it never sends.
-function showFirstPrompt() {
-  if (!els.firstPromptChips || messages.length) return;
-  els.firstPromptChips.hidden = false;
+// ---- Actions strip ------------------------------------------------------------
+// The enabled right-click prompt actions, one keyboard stop above the composer.
+// It shows by itself on an empty chat; otherwise Tab from the composer reveals it.
+let actionPresetItems = [];
+let actionPresetsRevealed = false;
+let actionPresetIndex = 0;
+
+async function loadActionPresets() {
+  let config = null;
+  try {
+    const response = await browserApi.runtime.sendMessage({ type: CONTEXT_MENU_CONFIG_GET });
+    if (response?.ok && response.config) config = normalizeContextMenuConfig(response.config);
+  } catch (error) {
+    console.warn('[Hermes Browser] Actions strip could not load the right-click actions:', error);
+  }
+  if (!config) {
+    const stored = await browserApi.storage?.local?.get?.(CONTEXT_MENU_CONFIG_STORAGE_KEY).catch(() => null);
+    if (stored?.[CONTEXT_MENU_CONFIG_STORAGE_KEY]) config = normalizeContextMenuConfig(stored[CONTEXT_MENU_CONFIG_STORAGE_KEY]);
+  }
+  setActionPresetsFromConfig(config);
 }
 
-function hideFirstPrompt() {
-  if (els.firstPromptChips) els.firstPromptChips.hidden = true;
+function setActionPresetsFromConfig(config) {
+  actionPresetItems = config ? presetActionsFromConfig(config) : [];
+  actionPresetIndex = Math.min(actionPresetIndex, Math.max(0, actionPresetItems.length - 1));
+  renderActionPresets();
 }
 
-function useFirstPrompt() {
-  if (!els.input) return;
-  els.input.value = t('onboarding.preview.user');
-  els.input.dispatchEvent(new Event('input', { bubbles: true }));
-  hideFirstPrompt();
-  els.input.focus();
+function actionPresetTitle(preset) {
+  return preset.titleKey ? contextMenuEditorTranslate(preset.titleKey, preset.title) : preset.title;
+}
+
+function renderActionPresets() {
+  const strip = els.actionPresets;
+  if (!strip) return;
+  strip.replaceChildren();
+  actionPresetItems.forEach((preset, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'action-preset';
+    button.dataset.actionId = preset.id;
+    button.tabIndex = index === actionPresetIndex ? 0 : -1;
+    const title = actionPresetTitle(preset);
+    button.textContent = title;
+    button.title = index < 9 ? `${title} (${index + 1})` : title;
+    strip.appendChild(button);
+  });
+  syncActionPresetsVisibility();
+}
+
+function actionPresetsBlocked() {
+  return document.body.classList.contains('startup-active') || document.body.classList.contains('onboarding-active');
+}
+
+function chatIsEmptyForPresets() {
+  return !els.messages?.querySelector('.message-row') && !messages.length && !els.input?.value;
+}
+
+function syncActionPresetsVisibility() {
+  const strip = els.actionPresets;
+  if (!strip) return;
+  const visible = actionPresetItems.length > 0 && !actionPresetsBlocked() && (actionPresetsRevealed || chatIsEmptyForPresets());
+  strip.hidden = !visible;
+  strip.classList.toggle('revealed', actionPresetsRevealed);
+}
+
+function focusActionPreset(index) {
+  const buttons = [...(els.actionPresets?.querySelectorAll('.action-preset') || [])];
+  if (!buttons.length) return;
+  actionPresetIndex = Math.max(0, Math.min(index, buttons.length - 1));
+  buttons.forEach((button, position) => { button.tabIndex = position === actionPresetIndex ? 0 : -1; });
+  buttons[actionPresetIndex].focus();
+  buttons[actionPresetIndex].scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+}
+
+function revealActionPresets() {
+  actionPresetsRevealed = true;
+  syncActionPresetsVisibility();
+  focusActionPreset(actionPresetIndex);
+}
+
+function collapseActionPresets({ focusComposer = true } = {}) {
+  actionPresetsRevealed = false;
+  syncActionPresetsVisibility();
+  if (focusComposer) els.input?.focus();
+}
+
+async function actionPresetTargetTab() {
+  if (contextScope.mode === CONTEXT_SCOPE_MODES.PINNED_TAB && contextScope.pinnedTabId !== null) {
+    const pinned = await browserApi.tabs.get(Number(contextScope.pinnedTabId)).catch(() => null);
+    if (pinned) return pinned;
+  }
+  const [tab] = await browserApi.tabs.query({ active: true, currentWindow: true });
+  return tab || null;
+}
+
+async function selectedTextInTab(tabId) {
+  try {
+    const [result] = await browserApi.scripting.executeScript({
+      target: { tabId },
+      func: () => String(globalThis.getSelection?.() || ''),
+    });
+    return String(result?.result || '');
+  } catch (error) {
+    console.warn('[Hermes Browser] Could not read the page selection for an action:', error?.message || error);
+    return '';
+  }
+}
+
+async function runActionPreset(id) {
+  const preset = actionPresetItems.find((entry) => entry.id === id);
+  const tab = await actionPresetTargetTab();
+  if (!preset || !tab?.id || !tab.url) {
+    setStatus('warn', t('actions.failed.title'), t('actions.no_tab'), { translateDetail: false });
+    return false;
+  }
+  const composerText = els.input?.value || '';
+  const plan = presetRunPlan(preset, { selection: await selectedTextInTab(tab.id), composerText });
+  if (!plan.ok) {
+    setStatus('warn', t('actions.needs_selection.title'), t('actions.needs_selection.detail'), { translateDetail: false });
+    return false;
+  }
+  const now = Date.now();
+  const request = normalizeContextMenuRequest({
+    version: 1,
+    itemId: preset.id,
+    actionType: 'prompt',
+    prompt: plan.prompt,
+    route: 'current',
+    trigger: plan.trigger,
+    selection: plan.selection,
+    pageUrl: tab.url,
+    sourceUrlDigest: await contextMenuUrlDigest(tab.url),
+    tabId: tab.id,
+    windowId: tab.windowId,
+    frameId: 0,
+    createdAt: now,
+    expiresAt: now + CONTEXT_MENU_REQUEST_TTL_MS,
+  }, { now });
+  if (!request) {
+    setStatus('warn', t('actions.failed.title'), t('actions.no_tab'), { translateDetail: false });
+    return false;
+  }
+  if (plan.usedComposerText && els.input) {
+    els.input.value = '';
+    els.input.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  collapseActionPresets();
+  try {
+    await executeContextMenuRequest(request, 'current');
+    return true;
+  } catch (error) {
+    setStatus('warn', t('actions.failed.title'), error?.message || String(error), { translateDetail: false });
+    return false;
+  }
+}
+
+function shouldOpenActionPresetsFromComposer(event) {
+  return event.key === 'Tab'
+    && !event.shiftKey && !event.altKey && !event.metaKey && !event.ctrlKey && !event.isComposing
+    && els.skillMenu.hidden
+    && (!els.quickMoreMenu || els.quickMoreMenu.hidden)
+    && actionPresetItems.length > 0
+    && !actionPresetsBlocked();
+}
+
+function handleActionPresetsKeydown(event) {
+  const button = event.target.closest?.('.action-preset');
+  if (!button) return;
+  const count = actionPresetItems.length;
+  const moved = presetIndexForKey(event.key, actionPresetIndex, count);
+  if (moved !== null) {
+    event.preventDefault();
+    focusActionPreset(moved);
+    return;
+  }
+  const digit = presetIndexForDigit(event.key, count);
+  if (digit !== null) {
+    event.preventDefault();
+    void runActionPreset(actionPresetItems[digit].id);
+    return;
+  }
+  if (event.key === 'Escape' || (event.key === 'Tab' && event.shiftKey)) {
+    event.preventDefault();
+    collapseActionPresets();
+  }
+}
+
+function bindActionPresets() {
+  const strip = els.actionPresets;
+  if (!strip) return;
+  strip.addEventListener('click', (event) => {
+    const button = event.target.closest?.('.action-preset');
+    if (!button) return;
+    actionPresetIndex = [...strip.querySelectorAll('.action-preset')].indexOf(button);
+    void runActionPreset(button.dataset.actionId);
+  });
+  strip.addEventListener('keydown', handleActionPresetsKeydown);
+  strip.addEventListener('focusout', (event) => {
+    const next = event.relatedTarget;
+    if (actionPresetsRevealed && next !== els.input && !strip.contains(next)) collapseActionPresets({ focusComposer: false });
+  });
+  if (els.messages && typeof MutationObserver === 'function') {
+    new MutationObserver(syncActionPresetsVisibility).observe(els.messages, { childList: true });
+    new MutationObserver(syncActionPresetsVisibility).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
+  els.input?.addEventListener('input', syncActionPresetsVisibility);
+  browserApi.storage?.onChanged?.addListener?.((changes, areaName) => {
+    if (areaName && areaName !== 'local') return;
+    const next = changes?.[CONTEXT_MENU_CONFIG_STORAGE_KEY]?.newValue;
+    if (next) setActionPresetsFromConfig(normalizeContextMenuConfig(next));
+  });
+  subscribeLocale(() => renderActionPresets());
+  void loadActionPresets();
 }
 
 // Visual option cards, the same ones setup shows. They rebuild only when the
@@ -24727,6 +25163,9 @@ function syncSettingsForm() {
   if (els.wakeWordPhraseInput) els.wakeWordPhraseInput.value = settings.wakeWordPhrase || DEFAULT_SETTINGS.wakeWordPhrase;
   if (els.wakeWordBrowserFallbackInput) els.wakeWordBrowserFallbackInput.checked = settings.wakeWordBrowserFallback !== false;
   if (els.wakeWordSpeakRepliesInput) els.wakeWordSpeakRepliesInput.checked = settings.wakeWordSpeakReplies !== false;
+  if (els.voiceSpeakRepliesInput) els.voiceSpeakRepliesInput.checked = settings.voiceSpeakReplies !== false;
+  const replyScope = normalizeReadAloudScope(settings.voiceSpeakRepliesScope);
+  els.voiceSpeakRepliesScopeInputs.forEach((input) => { input.checked = input.value === replyScope; });
   if (els.gmailCaptureEnabledInput) els.gmailCaptureEnabledInput.checked = settings.gmailCaptureEnabled === true;
   if (els.gmailCaptureToggleTitle) els.gmailCaptureToggleTitle.textContent = translateUiText('Gmail thread context');
   if (els.gmailCaptureToggleHint) els.gmailCaptureToggleHint.textContent = translateUiText('Share the open Gmail thread with Hermes on every message. Stays on until disabled. Inbox lists, drafts and input values stay excluded.');
@@ -24851,6 +25290,8 @@ async function saveSettingsFromForm({ lockHeld = false } = {}) {
     wakeWordPreferNative: settings.wakeWordPreferNative !== false,
     wakeWordBrowserFallback: els.wakeWordBrowserFallbackInput ? els.wakeWordBrowserFallbackInput.checked : settings.wakeWordBrowserFallback !== false,
     wakeWordSpeakReplies: els.wakeWordSpeakRepliesInput ? els.wakeWordSpeakRepliesInput.checked : settings.wakeWordSpeakReplies !== false,
+    voiceSpeakReplies: els.voiceSpeakRepliesInput ? els.voiceSpeakRepliesInput.checked : settings.voiceSpeakReplies !== false,
+    voiceSpeakRepliesScope: normalizeReadAloudScope(els.voiceSpeakRepliesScopeInputs.find((input) => input.checked)?.value || settings.voiceSpeakRepliesScope),
     colorMode: normalizeColorMode(settings.colorMode),
     appearanceTheme: normalizedPanelThemeId(settings.appearanceTheme),
     appearanceSchemaVersion: 2,
@@ -29685,6 +30126,137 @@ async function handleContextMenuRouteChoice(event) {
   await executeContextMenuRequest(request, route);
 }
 
+let lastPanelIntentAt = 0;
+
+function focusComposerFromShortcut() {
+  try {
+    window.focus();
+  } catch {
+    /* some hosts refuse programmatic window focus; the element focus below still applies */
+  }
+  const input = els.input;
+  const target = input && !input.disabled && input.getClientRects().length
+    ? input
+    : document.querySelector('#startupScreen:not([hidden]) :is(input, textarea):not([disabled])');
+  if (!target) return false;
+  target.focus();
+  if (typeof target.setSelectionRange === 'function') {
+    const end = String(target.value || '').length;
+    target.setSelectionRange(end, end);
+  }
+  return true;
+}
+
+async function handlePanelIntent(value) {
+  const windowId = await sidePanelWindowId();
+  if (!isFreshPanelIntent(value, { windowId: windowId || null })) return false;
+  const createdAt = Number(value.createdAt) || 0;
+  if (createdAt && createdAt <= lastPanelIntentAt) return false;
+  lastPanelIntentAt = createdAt;
+  await Promise.resolve(panelIntentStorageArea(browserApi)?.remove?.(PANEL_INTENT_STORAGE_KEY)).catch(() => {});
+  if (value.intent === PANEL_INTENTS.voiceAsk) {
+    await startVoiceAsk();
+    return true;
+  }
+  return focusComposerFromShortcut();
+}
+
+async function consumePendingPanelIntent() {
+  const area = panelIntentStorageArea(browserApi);
+  if (!area?.get) return false;
+  const stored = await area.get(PANEL_INTENT_STORAGE_KEY);
+  return handlePanelIntent(stored?.[PANEL_INTENT_STORAGE_KEY]);
+}
+
+let voiceAskMode = false;
+
+function submitVoiceQuestion(reason) {
+  voiceAskMode = false;
+  if (!els.input?.value.trim()) return false;
+  composerVoiceOrigin = true;
+  traceVoice('ask-submit', { reason });
+  els.composer?.requestSubmit();
+  return true;
+}
+
+function cancelVoiceAsk(reason) {
+  traceVoice('ask-cancel', { reason });
+  voiceAskMode = false;
+  const session = voiceCaptureSession;
+  if (session) {
+    session.stopRequested = true;
+    session.cancelled = true;
+  }
+  dictating = false;
+  const recorder = voiceRecorder;
+  if (recorder && recorder.state !== 'inactive') {
+    try {
+      recorder.stop();
+    } catch {
+      /* the session is torn down below */
+    }
+  }
+  try {
+    speechRecognition?.abort?.();
+  } catch {
+    /* recognition already ended */
+  }
+  cleanupVoiceRecorder();
+  updateVoiceButtonState();
+  els.input.value = dictationBaseText || '';
+  syncComposerFrame({ followCaret: true });
+  const title = reason === 'no-speech' ? t('voice.ask.no_speech.title') : t('voice.ask.cancelled.title');
+  setStatus('ok', title, reason === 'no-speech' ? t('voice.ask.no_speech.detail') : '', { translateDetail: false });
+}
+
+/**
+ * The voice shortcut: open, listen, and send the question on a pause. A
+ * second press while listening sends at once.
+ */
+async function startVoiceAsk() {
+  stopAutoSpeech();
+  if (dictating) {
+    voiceAskMode = true;
+    traceVoice('ask-send', { reason: 'second-press' });
+    if (stopRecorderDictation()) return;
+    try {
+      speechRecognition?.stop?.();
+    } catch {
+      /* recognition already ended */
+    }
+    return;
+  }
+  focusComposerFromShortcut();
+  voiceAskMode = true;
+  await toggleVoiceDictation();
+  traceVoice('ask-start', { listening: dictating });
+  if (!dictating) {
+    voiceAskMode = false;
+    return;
+  }
+  setStatus('ok', t('voice.ask.listening.title'), t('voice.ask.listening.detail'), { translateDetail: false });
+}
+
+function voiceAskTick(session, now, monitorAvailable) {
+  if (!voiceAskMode) return false;
+  const decision = voiceAskDecision({
+    elapsedMs: now - session.startedAt,
+    sawSpeech: session.everSawSignal,
+    msSinceLastSignal: session.lastSignalAt ? now - session.lastSignalAt : 0,
+    monitorAvailable,
+  });
+  if (decision === 'send') {
+    traceVoice('ask-send', { reason: monitorAvailable ? 'pause' : 'time-limit' });
+    stopRecorderDictation();
+    return true;
+  }
+  if (decision === 'cancel-no-speech') {
+    cancelVoiceAsk('no-speech');
+    return true;
+  }
+  return false;
+}
+
 async function consumePendingContextMenuRequest() {
   if (!browserApi.runtime?.sendMessage) return false;
   const claim = await browserApi.runtime.sendMessage({
@@ -31196,27 +31768,29 @@ function bindEvents() {
   els.responseStyleChoices?.addEventListener('keydown', (event) => handleRadioCardKeydown(event, els.responseStyleChoices));
   els.messageLayoutChoices?.addEventListener('keydown', (event) => handleRadioCardKeydown(event, els.messageLayoutChoices));
   els.messages?.addEventListener('click', handleAdaptiveUiClick);
-  els.firstPromptChip?.addEventListener('click', useFirstPrompt);
-  els.firstPromptChips?.addEventListener('click', (event) => {
-    const prompt = event.target.closest?.('[data-prompt]')?.dataset.prompt;
-    if (!prompt || !els.input) return;
-    els.input.value = prompt;
-    els.input.dispatchEvent(new Event('input', { bubbles: true }));
-    hideFirstPrompt();
-    els.input.focus();
+  bindActionPresets();
+  els.composer?.addEventListener('submit', () => {
+    collapseActionPresets({ focusComposer: false });
+    spokenTurnPending = composerVoiceOrigin && settings.voiceSpeakReplies !== false;
+    composerVoiceOrigin = false;
+  }, { capture: true });
+  els.input?.addEventListener('input', () => {
+    if (!els.input.value) composerVoiceOrigin = false;
+    stopAutoSpeech();
   });
-  if (els.messages && els.firstPromptChips && typeof MutationObserver === 'function') {
-    const syncEmptyChips = () => {
-      const empty = !els.messages.querySelector('.message-row') && !messages.length;
-      const blocked = document.body.classList.contains('startup-active') || document.body.classList.contains('onboarding-active');
-      els.firstPromptChips.hidden = !empty || blocked || Boolean(els.input?.value);
-    };
-    new MutationObserver(syncEmptyChips).observe(els.messages, { childList: true });
-    new MutationObserver(syncEmptyChips).observe(document.body, { attributes: true, attributeFilter: ['class'] });
-    els.input?.addEventListener('input', syncEmptyChips);
-    syncEmptyChips();
-  }
-  els.composer?.addEventListener('submit', hideFirstPrompt, { capture: true });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || event.isComposing) return;
+    if (voiceAskMode && dictating) {
+      event.preventDefault();
+      event.stopPropagation();
+      cancelVoiceAsk('escape');
+      return;
+    }
+    if (stopAutoSpeech()) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }, true);
   bindConnectDialog();
   els.browserControlScopeInput?.addEventListener('change', () => {
     if (settings.browserControlEnabled === true) {
@@ -31498,6 +32072,11 @@ function bindEvents() {
         return;
       }
     }
+    if (shouldOpenActionPresetsFromComposer(event)) {
+      event.preventDefault();
+      revealActionPresets();
+      return;
+    }
     if (event.key === 'Escape' && !event.isComposing) {
       if (els.quickMoreMenu && !els.quickMoreMenu.hidden) {
         event.preventDefault();
@@ -31726,6 +32305,11 @@ function bindEvents() {
       sendResponse?.({ ok: true, accepted: true, surface: SURFACE_KINDS.SIDE_PANEL });
       return false;
     }
+    if (message?.type === PANEL_INTENT_MESSAGE) {
+      handlePanelIntent(message).catch((error) => console.warn('[Hermes Browser] Shortcut intent failed:', error));
+      sendResponse?.({ ok: true });
+      return false;
+    }
     if (message?.type === 'HERMES_VOICE_TRANSCRIPT') {
       consumeVoiceDraft(message).then((ok) => sendResponse?.({ ok })).catch((error) => sendResponse?.({ ok: false, error: error?.message || String(error) }));
       return true;
@@ -31935,6 +32519,7 @@ try {
   await consumePendingInlineDraftRequest();
   await consumePendingContextMenuRequest();
   await consumePendingOpenSessionRequest();
+  await consumePendingPanelIntent();
   await persistInlineSessionState();
 } catch (error) {
   console.warn('[Hermes Browser] Pending Browser handoff could not be restored:', error);
