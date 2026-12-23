@@ -1,0 +1,13 @@
+{
+  "summary": {
+    "en-US": "A simplified, calmer version of Hermes Browser Extension: a compact side panel for Hermes Agent, built for keyboard and voice."
+  },
+  "description": {
+    "en-US": "MyHermes is a simplified version of Hermes Browser Extension by Jon Komet. It connects a browser sidebar to your own Hermes Agent.\n\nWhat we are aiming for: a quiet, compact panel for everyday use on a desktop, where the conversation gets the space and everything works from the keyboard or by voice.\n\nHow it differs from the original:\n- One neutral theme with system fonts by default, instead of retro artwork and display type.\n- Smaller controls, a single composer box, and actions that stay out of the way until needed.\n- Settings you can search, with rarely used options under Advanced.\n- Setup is two steps: welcome, then connect.\n- Shortcuts to ask a question by typing or by voice, with answers read aloud.\n- An actions strip for running your own prompts on the page or selection.\n- Longer pages are read in full, and the panel says when text was cut.\n\nIt is a separate project, not an official release of the original, and does not try to stay compatible with it.\n\nSource: https://github.com/evrenesat/hermes-browser-extension"
+  },
+  "homepage": { "en-US": "https://github.com/evrenesat/hermes-browser-extension" },
+  "support_url": { "en-US": "https://github.com/evrenesat/hermes-browser-extension/issues" },
+  "version": {
+    "approval_notes": "Unlisted build. Built from the attached source with: npm ci && FIREFOX_BUILD_NUMBER=<last version part> npm run build:firefox. extension/content-extractor.js is concatenated from the modules in extension/lib by scripts/build-content-runtime.mjs."
+  }
+}

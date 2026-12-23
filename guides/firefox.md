@@ -1,4 +1,4 @@
-# Hermes Browser Extension on Firefox
+# MyHermes on Firefox
 
 Firefox runs the same extension as Chromium, in its own sidebar, with fewer powers. This guide says what works, what is limited and what is unavailable on each surface, why, and what to do instead. Settings > About & Diagnostics shows the Firefox limits inside the extension (**Firefox limits**), so you can read them before you start a task.
 

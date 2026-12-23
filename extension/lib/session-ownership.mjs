@@ -34,7 +34,7 @@ export function foreignSessionSourceLabel(session = {}) {
     api_server: 'API',
     cli: 'CLI',
     dashboard: 'Dashboard',
-    hermes_browser: 'Hermes Browser Extension',
+    hermes_browser: 'MyHermes',
     hermes_web: 'Hermes Web',
     webui: 'Hermes Web',
   };

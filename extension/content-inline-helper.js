@@ -83,7 +83,7 @@
   function logo(className) {
     const mark = make('span', className);
     mark.setAttribute('role', 'img');
-    mark.setAttribute('aria-label', translateUiText('Hermes Browser Extension'));
+    mark.setAttribute('aria-label', translateUiText('MyHermes'));
     mark.style.maskImage = `url("${logoUrl}")`;
     mark.style.webkitMaskImage = `url("${logoUrl}")`;
     return mark;
@@ -2054,7 +2054,7 @@
     const title = make('h2', 'route-title', 'Where should this session open?');
     const note = make('p', 'note', 'Open the retained Assist session in the extension side panel or in Hermes Web.');
     const options = [
-      { num: '01', surface: 'sidepanel', title: 'Browser Extension', detail: 'Open the exact session in the Hermes Browser Extension side panel.', recommended: true },
+      { num: '01', surface: 'sidepanel', title: 'Browser Extension', detail: 'Open the exact session in the MyHermes side panel.', recommended: true },
       { num: '02', surface: 'web', title: 'Hermes Web', detail: 'Open the Hermes Web app in a new browser tab.' },
     ].map((option) => {
       const routeButton = button(`route${option.recommended ? ' recommended' : ''}`, '');
@@ -2101,7 +2101,7 @@
     const reasons = {
       'needs-address': 'This connection is remote, so there is no address to try. Enter the Hermes Web address in Settings.',
       'invalid-address': 'The Hermes Web address in Settings is not a valid http or https address.',
-      'permission-denied': 'The browser did not allow the Hermes Browser Extension to reach this address:',
+      'permission-denied': 'The browser did not allow MyHermes to reach this address:',
       unreachable: 'Nothing answered at this address:',
     };
     const nodes = [
@@ -2132,7 +2132,7 @@
       make('p', 'note', hint === 'signed-in'
         ? 'Hermes Web opened, already signed in.'
         : hint === 'local-kept'
-          ? 'Hermes Web opened. On this computer, run hermes webapp once to sign in. After that, the Hermes Browser Extension keeps this browser signed in until you close it.'
+          ? 'Hermes Web opened. On this computer, run hermes webapp once to sign in. After that, MyHermes keeps this browser signed in until you close it.'
           : hint === 'local'
             ? 'Hermes Web opened. On this computer, run hermes webapp once to sign in. The tab stays signed in.'
             : 'Hermes Web opened. Sign in on that page with your dashboard account.'),
@@ -2225,7 +2225,7 @@
     launcher.setAttribute('aria-label', translateUiText('Open Hermes Assist'));
     panel.setAttribute('aria-label', translateUiText('Hermes Assist'));
     for (const mark of [launcher.querySelector('.launcher-logo'), brandWing]) {
-      mark?.setAttribute('aria-label', translateUiText('Hermes Browser Extension'));
+      mark?.setAttribute('aria-label', translateUiText('MyHermes'));
     }
     brandTitle.textContent = translateUiText('Hermes Assist');
     close.setAttribute('aria-label', translateUiText('Close Hermes Assist'));

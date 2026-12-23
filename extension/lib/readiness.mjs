@@ -156,7 +156,7 @@ export function deriveStartupView(state = initialStartupReadiness()) {
     phase: state.phase || 'boot',
     errored,
     title: state.ready
-      ? 'Hermes Browser ready'
+      ? 'MyHermes ready'
       : setupNeeded
         ? 'Connect to Hermes'
         : errored

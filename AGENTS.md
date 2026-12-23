@@ -1,4 +1,4 @@
-# Hermes Browser Extension (evrenesat hard fork)
+# MyHermes (hard fork of Hermes Browser Extension)
 
 Hard fork of `abundantbeing/hermes-browser-extension`. Public, MIT. We do not
 track upstream compatibility: settings, storage keys, themes and UI may change
@@ -32,6 +32,8 @@ See `docs/design/ui-revamp.md` for the design system and decisions.
 
 ## Working rules
 
+- Merging to `main` ships: it signs a new Firefox version that installed copies pick up by themselves. Work on a branch and merge through a green PR. See `ARCHITECTURE.md` for the release flow and for names that must not change.
+- User-visible text says MyHermes. Never change the Firefox add-on ID in `scripts/firefox-release.mjs`.
 - Build: `npm run build` (Chromium, `dist/`), `npm run build:firefox`.
 - Verify: `npm test` and `npm run check:js`. Many tests are source-shape
   tests over CSS/HTML; when a redesign intentionally changes a contract,

@@ -55,7 +55,7 @@ function buildInfo(overrides = {}) {
 // Constants: the releases fallback and the two windows are the contract.
 // ---------------------------------------------------------------------------
 test('the update flow pins the releases fallback and both windows', () => {
-  assert.equal(HBE_RELEASES_URL, 'https://github.com/abundantbeing/hermes-browser-extension/releases/latest');
+  assert.equal(HBE_RELEASES_URL, 'https://github.com/evrenesat/hermes-browser-extension/releases/latest');
   assert.equal(RELEASES_DOWNLOAD_LABEL, 'Download the latest release');
   assert.equal(RELOAD_NOW_LABEL, 'Reload now');
   assert.equal(UPDATE_AUTO_CHECK_INTERVAL_MS, 24 * 60 * 60 * 1000);
@@ -185,7 +185,8 @@ test('the install note names the local-checkout requirement instead of hiding it
   assert.match(available, /needs a local checkout of this repository/);
   assert.match(available, /Reload now/);
   assert.doesNotMatch(available, /computer-use/);
-  assert.match(updateInstallNoteText({ available: false }), /public Hermes Browser Extension repository/);
+  assert.match(updateInstallNoteText({ available: true, managed: true }), /Firefox installs MyHermes updates by itself/);
+  assert.match(updateInstallNoteText({ available: false }), /public MyHermes repository/);
 });
 
 // ---------------------------------------------------------------------------
@@ -213,7 +214,7 @@ test('the prepared update prompt keeps the dirty stop, the build, and the honest
 test('the prepared update prompt keeps its shape for an unverifiable count', () => {
   const prompt = buildUpdateAgentPrompt({ review: {} });
   assert.match(prompt, /reports new public commits available/);
-  assert.ok(prompt.startsWith('Update my Hermes Browser Extension from the official repository: https://github.com/abundantbeing/hermes-browser-extension'));
+  assert.ok(prompt.startsWith('Update MyHermes from the official repository: https://github.com/evrenesat/hermes-browser-extension'));
   assert.ok(prompt.includes('\n\n'), 'the prompt stays paragraph-separated');
 });
 
@@ -438,7 +439,7 @@ test('the side panel consumes the shared update-flow module instead of local cop
   }
   assert.doesNotMatch(
     sidepanelSource,
-    /'Update my Hermes Browser Extension from the official repository/,
+    /'Update MyHermes from the official repository/,
     'the prepared prompt must come from the module, not a local copy',
   );
   assert.doesNotMatch(sidepanelSource, /reload through computer-use/);
@@ -482,11 +483,11 @@ test('the update card and dialog expose the pending line, the reload button, and
   assert.match(sidepanelHtml, /id="updateReloadPending"[^>]*hidden/);
   assert.match(sidepanelHtml, /id="updateReloadPendingText"[^>]*>A newer build is on disk\. Reload to run it\.</);
   assert.match(sidepanelHtml, /id="reloadBuildButton"[^>]*>Reload now</);
-  assert.match(sidepanelHtml, /id="updateReleaseLink"[^>]*href="https:\/\/github\.com\/abundantbeing\/hermes-browser-extension\/releases\/latest"/);
+  assert.match(sidepanelHtml, /id="updateReleaseLink"[^>]*href="https:\/\/github\.com\/evrenesat\/hermes-browser-extension\/releases\/latest"/);
   assert.match(sidepanelHtml, /id="updateReleaseLink"[^>]*rel="noreferrer noopener"/);
   assert.match(sidepanelSource, /els\.updateReleaseLink\.href = HBE_RELEASES_URL/);
   assert.match(sidepanelSource, /els\.updateReloadPending\.hidden = false/);
-  assert.match(sidepanelSource, /updateInstallNoteText\(\{ available: Boolean\(review\.available\) \}\)/);
+  assert.match(sidepanelSource, /updateInstallNoteText\(\{ available: Boolean\(review\.available\), managed \}\)/);
   assert.match(sidepanelSource, /els\.reviewUpdateButton\.setAttribute\('data-update-action', emphasis\)/);
   assert.match(sidepanelSource, /renderUpdateActionEmphasis\(latestUpdateReview\)/);
   assert.match(sidepanelSource, /shouldAutoCheckUpdates\(\{ entry: cached \}\)/);

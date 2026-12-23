@@ -621,7 +621,7 @@ try {
   await applyVoiceTheme();
   await loadCapabilities();
   if (!loadedFromExtensionStorage) {
-    setStatus('Preview mode: load this page from the installed Hermes Browser Extension to use connected Hermes settings and voice dictation.');
+    setStatus('Preview mode: load this page from the installed MyHermes to use connected Hermes settings and voice dictation.');
   } else if (canUseHermesStt() || canUseLocalDashboardStt()) {
     setStatus('Voice mode: Hermes STT\n\nAudio is sent once to your local Hermes transcription endpoint when you stop recording.');
   } else if (canUseBrowserSpeechFallback()) {

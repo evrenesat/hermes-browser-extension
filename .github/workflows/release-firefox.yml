@@ -1,0 +1,63 @@
+name: Release Firefox
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-firefox
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      # AMO never accepts the same version twice. After a failed signing, start a new run instead of re-running.
+      FIREFOX_BUILD_NUMBER: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Test the local build
+        env:
+          FIREFOX_BUILD_NUMBER: ''
+        run: npm run build && npm run verify
+      - name: Build the release
+        run: npm run build:firefox && npm run lint:firefox
+      - name: Sign with Mozilla (unlisted)
+        env:
+          WEB_EXT_API_KEY: ${{ secrets.AMO_API_KEY }}
+          WEB_EXT_API_SECRET: ${{ secrets.AMO_API_SECRET }}
+        run: |
+          mkdir -p artifacts/signed
+          git archive --format=zip --output=artifacts/source.zip HEAD
+          npm run sign:firefox:unlisted
+      - name: Prepare release files
+        id: prepare
+        run: node scripts/prepare-firefox-release.mjs >> "$GITHUB_OUTPUT"
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.prepare.outputs.version }}
+        run: |
+          gh release create "v$VERSION" artifacts/release/* \
+            --target "$(git rev-parse HEAD)" \
+            --title "MyHermes $VERSION" \
+            --generate-notes \
+            --latest
+      - name: Check what Firefox will download
+        env:
+          VERSION: ${{ steps.prepare.outputs.version }}
+        run: |
+          node scripts/verify-firefox-release.mjs "$VERSION"
+          echo "MyHermes $VERSION is signed, published and verified." >> "$GITHUB_STEP_SUMMARY"

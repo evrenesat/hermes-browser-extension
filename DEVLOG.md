@@ -1,5 +1,14 @@
 # DEVLOG
 
+## 2026-12-23: MyHermes name and signed Firefox releases
+
+- The extension is now called MyHermes in every locale. Protocol markers, session titles and the plugin ID keep the upstream name (list in `ARCHITECTURE.md`).
+- New Firefox add-on ID `hermes-browser-extension@evrenesat.github.io`. The old one belongs to the upstream author on addons.mozilla.org, so we couldn't sign with it. Settings from the old ID don't carry over.
+- Every merge to `main` signs an unlisted build and publishes it as a GitHub release. Firefox updates from `updates.json` in the latest release.
+- The in-app update check now looks at this repo. Signed builds say that Firefox does the updating and hide "Update now".
+- The signed package leaves out the Rules fonts, which are licensed to the upstream project only. The CSS fallbacks apply.
+- Dropped the test and ignore rule that kept GitHub workflows out of the repo, and the listed-channel signing script.
+
 ## 2026-12-16 — Firefox quick ask for Ctrl+Shift+H, right-click turns on Firefox
 
 - Owner report: Ctrl+Shift+H still focused nothing in Firefox 160 (new sidebar, vertical tabs). Firefox source: `SidebarController.show()` fires `SidebarFocused` on the sidebar wrapper window, and the extension wrapper (`webext-panels.js`) has no handler, so an extension sidebar never takes focus; reproduced with `sidebar.revamp`.

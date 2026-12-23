@@ -17,7 +17,7 @@
  */
 
 /** Public repository. The in-place route needs a local checkout of it. */
-export const HBE_REPO_URL = 'https://github.com/abundantbeing/hermes-browser-extension';
+export const HBE_REPO_URL = 'https://github.com/evrenesat/hermes-browser-extension';
 
 /** Fallback download for anyone without a local checkout (and for the agent when it finds none). */
 export const HBE_RELEASES_URL = `${HBE_REPO_URL}/releases/latest`;
@@ -164,11 +164,17 @@ export function updateButtonEmphasis(review = null) {
   return review?.available ? 'primary' : '';
 }
 
+/** Release builds for Firefox carry an update_url; the browser installs their updates by itself. */
+export function browserManagesUpdates(manifest = null) {
+  return Boolean(manifest?.browser_specific_settings?.gecko?.update_url);
+}
+
 /** The dialog's install note. The in-place route is only honest for a local checkout. */
-export function updateInstallNoteText({ available = false } = {}) {
+export function updateInstallNoteText({ available = false, managed = false } = {}) {
+  if (managed) return 'Firefox installs MyHermes updates by itself. To get one now, open about:addons, then the gear menu, then Check for Updates.';
   return available
     ? 'Update now starts a guarded Hermes agent turn. The in-place route needs a local checkout of this repository on this machine, so it stops on local changes and never clones one: build dist/, then press Reload now to run the new build.'
-    : 'This check compares the loaded build metadata with the public Hermes Browser Extension repository.';
+    : 'This check compares the loaded build metadata with the public MyHermes repository.';
 }
 
 /**
@@ -183,9 +189,9 @@ export function buildUpdateAgentPrompt({ review = null } = {}) {
   const countLabel = counted === null ? 'new' : `${counted}`;
   const plural = counted === 1 ? '' : 's';
   return [
-    `Update my Hermes Browser Extension from the official repository: ${HBE_REPO_URL}`,
+    `Update MyHermes from the official repository: ${HBE_REPO_URL}`,
     `The extension update review reports ${countLabel} public commit${plural} available.`,
-    'First locate the existing Hermes Browser Extension checkout that this user intends to update. This in-place update needs a local checkout of the repository on this machine.',
+    'First locate the existing MyHermes (hermes-browser-extension) checkout that this user intends to update. This in-place update needs a local checkout of the repository on this machine.',
     `If no local checkout of this repository exists on this machine, stop and report that clearly with the download link ${HBE_RELEASES_URL}. Do not clone the repository, and do not install or update the extension any other way.`,
     'If the checkout has uncommitted changes, stop and report them. Do not discard, overwrite, commit, or push any local work.',
     'If it is clean, fetch and fast-forward the current branch from the official remote, install dependencies only if required, and run npm run build.',

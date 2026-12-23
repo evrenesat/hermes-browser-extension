@@ -83,7 +83,7 @@ const DEFAULT_CONTEXT_MENU_CONFIG = Object.freeze({
     }),
     Object.freeze({
       id: 'hermes-browser-open',
-      title: 'Open Hermes Browser',
+      title: 'Open MyHermes',
       titleKey: 'ui.open.hermes.browser',
       enabled: true,
       contexts: Object.freeze(['page', 'link', 'image', 'video', 'audio']),

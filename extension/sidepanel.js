@@ -139,6 +139,7 @@ import {
   shouldRefreshBuildIdentity,
   updateButtonEmphasis,
   updateCheckCacheEntry,
+  browserManagesUpdates,
   updateInstallNoteText,
 } from './lib/update-flow.mjs';
 import { resolveBotChatAcrossRoutes } from './lib/bot-canonical-session.mjs';
@@ -4219,7 +4220,7 @@ function hideOperationToast() {
   if (els.operationToast) els.operationToast.hidden = true;
 }
 
-function showOperationToast({ kind = 'ok', title = 'Hermes Browser', detail = '', duration = 5200 } = {}) {
+function showOperationToast({ kind = 'ok', title = 'MyHermes', detail = '', duration = 5200 } = {}) {
   if (!els.operationToast) return;
   hideOperationToast();
   els.operationToast.className = `operation-toast ${kind}`.trim();
@@ -6013,7 +6014,7 @@ async function initializeSessionForPanelOpen({ focus = false } = {}) {
   if (switchPending || shouldCreateFreshSessionOnOpen(settings)) {
     await beginHermesBrowserDraft({ title: makeBrowserSessionTitle(), focus });
     if (switchPending) markSavedConnectionSwitchSeen();
-    setStatus('ok', 'New Hermes Browser Extension draft', 'Saved when you send the first message.');
+    setStatus('ok', 'New MyHermes draft', 'Saved when you send the first message.');
     return;
   }
   await ensureSessionForActiveScope({ focus });
@@ -6657,10 +6658,12 @@ function renderUpdateDialog(review = { loading: true }) {
       els.updateChangeGroups.appendChild(section);
     }
   }
-  els.updateNowButton.hidden = !review.available;
+  const managed = browserManagesUpdates(runtimeManifest);
+  const canUpdateHere = Boolean(review.available) && !managed;
+  els.updateNowButton.hidden = !canUpdateHere;
   els.maybeLaterButton.textContent = translateUiText(review.available ? 'MAYBE LATER' : 'CLOSE');
-  els.updateInstallNote.textContent = translateUiText(updateInstallNoteText({ available: Boolean(review.available) }));
-  (review.available ? els.updateNowButton : els.maybeLaterButton)?.focus({ preventScroll: true });
+  els.updateInstallNote.textContent = translateUiText(updateInstallNoteText({ available: Boolean(review.available), managed }));
+  (canUpdateHere ? els.updateNowButton : els.maybeLaterButton)?.focus({ preventScroll: true });
 }
 
 function launchBrowserUpdateWithHermes() {
@@ -8189,7 +8192,7 @@ async function executeNativeBrowserCommand(parsedCommand) {
     return true;
   }
   if (action === 'command-help') {
-    addMessage('system', `Hermes Browser Extension commands\n\n${nativeCommandCatalogText('sidepanel')}`);
+    addMessage('system', `MyHermes commands\n\n${nativeCommandCatalogText('sidepanel')}`);
     return true;
   }
   if (action === 'session-list') {
@@ -8208,7 +8211,7 @@ async function executeNativeBrowserCommand(parsedCommand) {
       await persistBrowserIntroSeen();
       await beginHermesBrowserDraft();
       await loadSessions({ quiet: true });
-      setStatus('ok', 'New Hermes Browser Extension draft', 'Saved when you send the first message.');
+      setStatus('ok', 'New MyHermes draft', 'Saved when you send the first message.');
     }
     return true;
   }
@@ -9701,11 +9704,11 @@ function syncActiveSessionRuntimeFromList() {
 const TEXT_ATTACHMENT_LIMIT = 12_000;
 const IMAGE_ATTACHMENT_TOKEN_ESTIMATE = 1_200;
 const BROWSER_IMAGE_UPLOAD_ENDPOINT = '/api/browser-extension/uploads/images';
-const UPDATE_PACKAGE_URL = 'https://raw.githubusercontent.com/abundantbeing/hermes-browser-extension/main/package.json';
-const UPDATE_MAIN_COMMIT_URL = 'https://api.github.com/repos/abundantbeing/hermes-browser-extension/commits/main';
-const UPDATE_MAIN_TREE_URL = 'https://api.github.com/repos/abundantbeing/hermes-browser-extension/git/trees';
-const UPDATE_COMPARE_URL = 'https://api.github.com/repos/abundantbeing/hermes-browser-extension/compare';
-const REPO_URL = 'https://github.com/abundantbeing/hermes-browser-extension';
+const UPDATE_PACKAGE_URL = 'https://raw.githubusercontent.com/evrenesat/hermes-browser-extension/main/package.json';
+const UPDATE_MAIN_COMMIT_URL = 'https://api.github.com/repos/evrenesat/hermes-browser-extension/commits/main';
+const UPDATE_MAIN_TREE_URL = 'https://api.github.com/repos/evrenesat/hermes-browser-extension/git/trees';
+const UPDATE_COMPARE_URL = 'https://api.github.com/repos/evrenesat/hermes-browser-extension/compare';
+const REPO_URL = 'https://github.com/evrenesat/hermes-browser-extension';
 const runtimeManifest = browserApi?.runtime?.getManifest?.() || {};
 const CURRENT_EXTENSION_VERSION = normalizeExtensionVersion(runtimeManifest, els.versionLabel?.textContent);
 
@@ -10758,7 +10761,7 @@ async function pasteClipboardImage() {
     }
     throw new Error('Clipboard does not contain an image.');
   } catch (error) {
-    throw new Error(`${error?.message || String(error)} Try Ctrl+V in the message box; Hermes Browser Extension handles pasted image data directly from that paste event.`);
+    throw new Error(`${error?.message || String(error)} Try Ctrl+V in the message box; MyHermes handles pasted image data directly from that paste event.`);
   }
 }
 
@@ -15683,7 +15686,7 @@ async function createNewGroupChat() {
     type: 'group',
     displayName: roomName,
     title: `${members.length} members · new room`,
-    description: 'Created from Bot Mode in the Hermes Browser Extension.',
+    description: 'Created from Bot Mode in MyHermes.',
     members,
     image: newGroupPendingImage || null,
     canonical: { durableId: '', resolvedRuntimeId: '', status: 'missing', preview: '' },
@@ -24061,7 +24064,7 @@ async function offerLegacySessionRecovery({ sessionId, resendText, resendAttachm
       await beginHermesBrowserDraft();
       await loadSessions({ quiet: true });
       els.input?.focus?.({ preventScroll: true });
-      setStatus('ok', 'New Hermes Browser Extension draft', 'Saved when you send the first message.');
+      setStatus('ok', 'New MyHermes draft', 'Saved when you send the first message.');
       return true;
     } catch (error) {
       setStatus('error', 'Could not create session', error?.message || String(error), { translateDetail: false });
@@ -25618,7 +25621,7 @@ async function getPageContext(tab, options = {}) {
     return {
       ok: false,
       restricted: true,
-      reason: 'Hermes Browser Extension does not read browser internals, extension pages, or sensitive account/payment/password pages.',
+      reason: 'MyHermes does not read browser internals, extension pages, or sensitive account/payment/password pages.',
       text: '',
       selectedText: '',
       meta: {},
@@ -26466,7 +26469,7 @@ async function compactCurrentSessionContext({ automaticRecovery = false } = {}) 
     return { ok: false, reason: 'active-run' };
   }
   if (!settings.sessionId) {
-    if (!automaticRecovery) setStatus('warn', 'No active session', 'Open or create a Hermes Browser Extension session before compacting context.');
+    if (!automaticRecovery) setStatus('warn', 'No active session', 'Open or create a MyHermes session before compacting context.');
     return { ok: false, reason: 'no-session' };
   }
   // A session-authority dashboard has no session.compress; it compacts through
@@ -28587,7 +28590,7 @@ async function connectApiWithPairing() {
       const inPanel = showPairingApproval(pairingPayload);
       els.connectStatus.textContent = inPanel
         ? t('pairing.approve_below')
-        : translateUiText('Approval opened. Approve Hermes Browser Extension, then return here.');
+        : translateUiText('Approval opened. Approve MyHermes, then return here.');
       if (!inPanel) await openApprovalUrl(pairingPayload.approval_url);
       try {
         pairedToken = await pollPairing(pairingPayload.pairing_id);
@@ -28614,7 +28617,7 @@ async function connectApiWithPairing() {
     if (!connectionController.transition(generation, CONNECTION_STATES.READY, { gateway: 'hermes' })) return;
     els.connectStatus.textContent = translateUiText('Connected to Hermes. You can start chatting with page context.');
     markGatewayReachable(normalizeGatewayUrl(settings.gatewayUrl));
-    setStatus('ok', 'Hermes Browser Extension connected', normalizeGatewayUrl(settings.gatewayUrl));
+    setStatus('ok', 'MyHermes connected', normalizeGatewayUrl(settings.gatewayUrl));
     renderEmptyState();
   } catch (error) {
     const diagnostic = classifyGatewayError(error, {
@@ -29448,7 +29451,7 @@ ${streamError.message}`);
         return didSend;
       }
       if (error?.remoteDiagnostic && applyRemoteDiagnostic(error.remoteDiagnostic, { statusKind: 'error' })) {
-        addMessage('system', `Hermes Browser Extension setup issue: ${error.remoteDiagnostic.detail} Open Settings → Support diagnostics → Copy Diagnostics and paste the redacted report if you need help.`);
+        addMessage('system', `MyHermes setup issue: ${error.remoteDiagnostic.detail} Open Settings → Support diagnostics → Copy Diagnostics and paste the redacted report if you need help.`);
         return didSend;
       }
       const requestFailure = preGatewayChatFailureState(error)
@@ -29499,9 +29502,9 @@ ${streamError.message}`);
       const duplicateWarning = recoveryPlan.duplicateSendRisk
         ? ' Hermes may already have received this turn before the connection dropped, so sending the draft again could duplicate it.'
         : '';
-      addMessage('system', `Hermes Browser Extension warning: ${recoveryPlan.userMessage || diagnostic.userMessage}${duplicateWarning}`);
+      addMessage('system', `MyHermes warning: ${recoveryPlan.userMessage || diagnostic.userMessage}${duplicateWarning}`);
     } else {
-      addMessage('system', `Hermes Browser Extension error: ${error?.message || String(error)}`);
+      addMessage('system', `MyHermes error: ${error?.message || String(error)}`);
     }
   } finally {
     turnModelRoute = null;
@@ -30483,7 +30486,7 @@ async function testConnection() {
         if (!isConnected()) {
           setTestConnectionBusy(false);
           flashTestConnectionResult(false);
-          throw new Error('Pairing was not completed. Approve the Hermes Browser Extension\'s request in the opened tab, then test again.');
+          throw new Error('Pairing was not completed. Approve MyHermes\'s request in the opened tab, then test again.');
         }
         setTestConnectionBusy(false);
         flashTestConnectionResult(true);
@@ -31051,7 +31054,7 @@ function bindEvents() {
       await persistBrowserIntroSeen();
       await beginHermesBrowserDraft();
       await loadSessions({ quiet: true });
-      setStatus('ok', 'New Hermes Browser Extension draft', 'Saved when you send the first message.');
+      setStatus('ok', 'New MyHermes draft', 'Saved when you send the first message.');
     } catch (error) {
       setStatus('error', 'Could not create session', error?.message || String(error), { translateDetail: false });
     }
@@ -32393,7 +32396,7 @@ async function runPanelConnectionReadiness({ restoreSettings = false } = {}) {
               gateway: { connected: true, state: 'connected', url: dashboard.baseUrl, transport: 'dashboard-ws' },
             };
           }
-          const error = new Error('Add a Hermes API token or complete pairing to use the Hermes Browser Extension fully.');
+          const error = new Error('Add a Hermes API token or complete pairing to use MyHermes fully.');
           error.readinessStatus = 'unconfigured';
           throw error;
         }

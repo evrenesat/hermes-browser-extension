@@ -1,10 +1,10 @@
 {
   "extensionName": {
-    "message": "Hermes Browser Extension",
+    "message": "MyHermes",
     "description": "Hermes Browser extensionName"
   },
   "extensionShortName": {
-    "message": "Hermes Ext",
+    "message": "MyHermes",
     "description": "Hermes Browser extensionShortName"
   },
   "extensionDescription": {
@@ -12,11 +12,11 @@
     "description": "Hermes Browser extensionDescription"
   },
   "openExtension": {
-    "message": "Hermes Browser Extension खोलें",
+    "message": "MyHermes खोलें",
     "description": "Hermes Browser openExtension"
   },
   "openSidebar": {
-    "message": "Hermes Browser Extension साइडबार खोलें",
+    "message": "MyHermes साइडबार खोलें",
     "description": "Hermes Browser openSidebar"
   },
   "commandFocusChat": {
@@ -28,11 +28,11 @@
     "description": "Hermes Browser commandVoiceAsk"
   },
   "runtime_a11y_extension_controls": {
-    "message": "Hermes Browser Extension नियंत्रण",
+    "message": "MyHermes नियंत्रण",
     "description": "Runtime interface message a11y.extension_controls"
   },
   "runtime_a11y_extension_header": {
-    "message": "Hermes Browser Extension हेडर",
+    "message": "MyHermes हेडर",
     "description": "Runtime interface message a11y.extension_header"
   },
   "runtime_a11y_live_subagents": {
@@ -60,7 +60,7 @@
     "description": "Runtime interface message account.notice.failed"
   },
   "runtime_account_notice_no_permission": {
-    "message": "साइन-इन के लिए आपकी अनुमति चाहिए ताकि Hermes Browser Extension देख सके कि साइन-इन विंडो कहाँ समाप्त होती है। “साइन इन” फिर से चुनें और अनुमति दें।",
+    "message": "साइन-इन के लिए आपकी अनुमति चाहिए ताकि MyHermes देख सके कि साइन-इन विंडो कहाँ समाप्त होती है। “साइन इन” फिर से चुनें और अनुमति दें।",
     "description": "Runtime interface message account.notice.no_permission"
   },
   "runtime_account_notice_no_window": {
@@ -132,7 +132,7 @@
     "description": "Runtime interface message account.unavailable.no_origin"
   },
   "runtime_account_unavailable_not_gated": {
-    "message": "यह गेटवे इस कंप्यूटर पर खुला है और साइन-इन नहीं माँगता, इसलिए यहाँ इस्तेमाल करने के लिए कोई Hermes खाता नहीं है। प्रोजेक्ट के लिए इसके बजाय Hermes Browser Extension के साथ पेयरिंग या Hermes Web का अपना साइन-इन काम आता है।",
+    "message": "यह गेटवे इस कंप्यूटर पर खुला है और साइन-इन नहीं माँगता, इसलिए यहाँ इस्तेमाल करने के लिए कोई Hermes खाता नहीं है। प्रोजेक्ट के लिए इसके बजाय MyHermes के साथ पेयरिंग या Hermes Web का अपना साइन-इन काम आता है।",
     "description": "Runtime interface message account.unavailable.not_gated"
   },
   "runtime_account_unavailable_unreachable": {
@@ -1944,7 +1944,7 @@
     "description": "Runtime interface message capability.reason.not_advertised"
   },
   "runtime_capability_reason_not_advertised_plugin": {
-    "message": "इस गेटवे ने घोषित नहीं किया। Hermes Browser Extension यह नहीं बता सकता कि सहायक प्लगइन लोड है या नहीं, इसलिए इसका मतलब यह नहीं कि वह गायब है।",
+    "message": "इस गेटवे ने घोषित नहीं किया। MyHermes यह नहीं बता सकता कि सहायक प्लगइन लोड है या नहीं, इसलिए इसका मतलब यह नहीं कि वह गायब है।",
     "description": "Runtime interface message capability.reason.not_advertised_plugin"
   },
   "runtime_capability_reason_not_connected": {
@@ -2696,7 +2696,7 @@
     "description": "Runtime interface message diagnostic.remote_setup_title"
   },
   "runtime_diagnostic_remote_unclassified_detail": {
-    "message": "Hermes Browser Extension इस रिमोट गेटवे प्रतिक्रिया को वर्गीकृत नहीं कर सका।",
+    "message": "MyHermes इस रिमोट गेटवे प्रतिक्रिया को वर्गीकृत नहीं कर सका।",
     "description": "Runtime interface message diagnostic.remote_unclassified_detail"
   },
   "runtime_diagnostic_route_detail": {
@@ -2992,19 +2992,19 @@
     "description": "Runtime interface message manifest.extension_description"
   },
   "runtime_manifest_extension_name": {
-    "message": "Hermes Browser Extension",
+    "message": "MyHermes",
     "description": "Runtime interface message manifest.extension_name"
   },
   "runtime_manifest_extension_short_name": {
-    "message": "Hermes Ext",
+    "message": "MyHermes",
     "description": "Runtime interface message manifest.extension_short_name"
   },
   "runtime_manifest_open_extension": {
-    "message": "Hermes Browser Extension खोलें",
+    "message": "MyHermes खोलें",
     "description": "Runtime interface message manifest.open_extension"
   },
   "runtime_manifest_open_sidebar": {
-    "message": "Hermes Browser Extension साइडबार खोलें",
+    "message": "MyHermes साइडबार खोलें",
     "description": "Runtime interface message manifest.open_sidebar"
   },
   "runtime_marketplace_adjusted": {
@@ -3140,7 +3140,7 @@
     "description": "Runtime interface message onboarding.font.title"
   },
   "runtime_onboarding_language_body": {
-    "message": "Hermes Browser Extension इसे हर जगह इस्तेमाल करेगा। आप इसे बाद में सेटिंग्स में बदल सकते हैं।",
+    "message": "MyHermes इसे हर जगह इस्तेमाल करेगा। आप इसे बाद में सेटिंग्स में बदल सकते हैं।",
     "description": "Runtime interface message onboarding.language.body"
   },
   "runtime_onboarding_language_body_suggested": {
@@ -3216,7 +3216,7 @@
     "description": "Runtime interface message onboarding.theme.title"
   },
   "runtime_onboarding_welcome_body": {
-    "message": "Hermes Browser में आपका स्वागत है",
+    "message": "MyHermes में आपका स्वागत है",
     "description": "Runtime interface message onboarding.welcome.body"
   },
   "runtime_onboarding_welcome_greeting": {
@@ -3232,7 +3232,7 @@
     "description": "Runtime interface message onboarding.welcome.start"
   },
   "runtime_onboarding_welcome_title": {
-    "message": "Hermes Browser",
+    "message": "MyHermes",
     "description": "Runtime interface message onboarding.welcome.title"
   },
   "runtime_pairing_approve_below": {
@@ -3252,11 +3252,11 @@
     "description": "Runtime interface message pairing.open_tab"
   },
   "runtime_permissions_not_granted": {
-    "message": "माइक्रोफ़ोन की अनुमति नहीं दी गई थी.\n\n{error}\n\nमाइक्रोफ़ोन सेटिंग खोलें पर क्लिक करें, माइक्रोफ़ोन को Hermes Browser Extension के लिए अनुमति दें पर सेट करें, यहां वापस आएं और पुनः प्रयास करें।",
+    "message": "माइक्रोफ़ोन की अनुमति नहीं दी गई थी.\n\n{error}\n\nमाइक्रोफ़ोन सेटिंग खोलें पर क्लिक करें, माइक्रोफ़ोन को MyHermes के लिए अनुमति दें पर सेट करें, यहां वापस आएं और पुनः प्रयास करें।",
     "description": "Runtime interface message permissions.not_granted"
   },
   "runtime_permissions_state": {
-    "message": "माइक्रोफ़ोन अनुमति स्थिति: {state}. यदि आपका ब्राउज़र इसे अवरुद्ध दिखाता है, तो माइक्रोफ़ोन सेटिंग खोलें और माइक्रोफ़ोन को Hermes Browser Extension के लिए अनुमति दें पर सेट करें।",
+    "message": "माइक्रोफ़ोन अनुमति स्थिति: {state}. यदि आपका ब्राउज़र इसे अवरुद्ध दिखाता है, तो माइक्रोफ़ोन सेटिंग खोलें और माइक्रोफ़ोन को MyHermes के लिए अनुमति दें पर सेट करें।",
     "description": "Runtime interface message permissions.state"
   },
   "runtime_picker_pick_different": {
@@ -4056,11 +4056,11 @@
     "description": "Runtime interface message session.legacy_new_chat"
   },
   "runtime_session_legacy_source_fork": {
-    "message": "यह चैट Hermes Browser Extension के पुराने संस्करण ने शुरू की थी, और यह गेटवे अब इसमें नए संदेश स्वीकार नहीं करता। आपका संदेश नहीं भेजा गया। आप चैट की प्रति में आगे बढ़ सकते हैं।",
+    "message": "यह चैट MyHermes के पुराने संस्करण ने शुरू की थी, और यह गेटवे अब इसमें नए संदेश स्वीकार नहीं करता। आपका संदेश नहीं भेजा गया। आप चैट की प्रति में आगे बढ़ सकते हैं।",
     "description": "Runtime interface message session.legacy_source_fork"
   },
   "runtime_session_legacy_source_no_fork": {
-    "message": "यह चैट Hermes Browser Extension के पुराने संस्करण ने शुरू की थी, और यह गेटवे अब इसमें नए संदेश स्वीकार नहीं करता। इसकी प्रति यहाँ नहीं बन सकती, इसलिए आगे बढ़ने के लिए नई चैट शुरू करें। आपका संदेश अभी बॉक्स में है।",
+    "message": "यह चैट MyHermes के पुराने संस्करण ने शुरू की थी, और यह गेटवे अब इसमें नए संदेश स्वीकार नहीं करता। इसकी प्रति यहाँ नहीं बन सकती, इसलिए आगे बढ़ने के लिए नई चैट शुरू करें। आपका संदेश अभी बॉक्स में है।",
     "description": "Runtime interface message session.legacy_source_no_fork"
   },
   "runtime_session_long_shared_notice": {
@@ -4068,7 +4068,7 @@
     "description": "Runtime interface message session.long_shared_notice"
   },
   "runtime_session_new_extension_session": {
-    "message": "नया Hermes Browser Extension सत्र",
+    "message": "नया MyHermes सत्र",
     "description": "Runtime interface message session.new_extension_session"
   },
   "runtime_session_origin_refused": {
@@ -4164,7 +4164,7 @@
     "description": "Runtime interface message settings.categories.edited_hint"
   },
   "runtime_settings_categories_home_copy": {
-    "message": "Hermes Browser Extension जो कुछ कर सकता है, उपयोग के अनुसार समूहित।",
+    "message": "MyHermes जो कुछ कर सकता है, उपयोग के अनुसार समूहित।",
     "description": "Runtime interface message settings.categories.home_copy"
   },
   "runtime_settings_categories_home_title": {
@@ -4684,7 +4684,7 @@
     "description": "Runtime interface message ui.apply.to.field"
   },
   "runtime_ui_approval_opened_approve_hermes_browser_extension_then_return_here": {
-    "message": "अनुमोदन खोला गया. Hermes Browser Extension को स्वीकृत करें, फिर यहां वापस आएं।",
+    "message": "अनुमोदन खोला गया. MyHermes को स्वीकृत करें, फिर यहां वापस आएं।",
     "description": "Runtime interface message ui.approval.opened.approve.hermes.browser.extension.then.return.here"
   },
   "runtime_ui_approve": {
@@ -5132,7 +5132,7 @@
     "description": "Runtime interface message ui.chrome.can.suppress.microphone.prompts.inside.extension.side.pa.79f6cc35"
   },
   "runtime_ui_chromium_can_block_microphone_capture_inside_extension_side_pan_88bae971": {
-    "message": "कुछ ब्राउज़र एक्सटेंशन साइडबार के अंदर माइक्रोफ़ोन कैप्चर को ब्लॉक कर देते हैं। यह दृश्यमान एक्सटेंशन टैब उसी Hermes Browser Extension मूल से रिकॉर्ड करता है जब Hermes STT उपलब्ध होता है, या जब कनेक्टेड रनटाइम ऑडियो ट्रांसक्रिप्शन को उजागर नहीं करता है तो ब्राउज़र स्पीच फ़ॉलबैक का उपयोग करता है।",
+    "message": "कुछ ब्राउज़र एक्सटेंशन साइडबार के अंदर माइक्रोफ़ोन कैप्चर को ब्लॉक कर देते हैं। यह दृश्यमान एक्सटेंशन टैब उसी MyHermes मूल से रिकॉर्ड करता है जब Hermes STT उपलब्ध होता है, या जब कनेक्टेड रनटाइम ऑडियो ट्रांसक्रिप्शन को उजागर नहीं करता है तो ब्राउज़र स्पीच फ़ॉलबैक का उपयोग करता है।",
     "description": "Runtime interface message ui.chromium.can.block.microphone.capture.inside.extension.side.pan.88bae971"
   },
   "runtime_ui_circle_hidden": {
@@ -6336,35 +6336,35 @@
     "description": "Runtime interface message ui.hermes.assist.model"
   },
   "runtime_ui_hermes_browser": {
-    "message": "Hermes Browser",
+    "message": "MyHermes",
     "description": "Runtime interface message ui.hermes.browser"
   },
   "runtime_ui_hermes_browser_bb83b5a0": {
-    "message": "Hermes Browser",
+    "message": "MyHermes",
     "description": "Runtime interface message ui.hermes.browser.bb83b5a0"
   },
   "runtime_ui_hermes_browser_extension": {
-    "message": "Hermes Browser Extension",
+    "message": "MyHermes",
     "description": "Runtime interface message ui.hermes.browser.extension"
   },
   "runtime_ui_hermes_browser_extension_connected": {
-    "message": "Hermes Browser Extension कनेक्ट हो गया",
+    "message": "MyHermes कनेक्ट हो गया",
     "description": "Runtime interface message ui.hermes.browser.extension.connected"
   },
   "runtime_ui_hermes_browser_extension_conversation": {
-    "message": "Hermes Browser Extension बातचीत",
+    "message": "MyHermes बातचीत",
     "description": "Runtime interface message ui.hermes.browser.extension.conversation"
   },
   "runtime_ui_hermes_browser_intro": {
-    "message": "Hermes Browser परिचय",
+    "message": "MyHermes परिचय",
     "description": "Runtime interface message ui.hermes.browser.intro"
   },
   "runtime_ui_hermes_browser_local_sidecar": {
-    "message": "Hermes Browser स्थानीय साइडकार",
+    "message": "MyHermes स्थानीय साइडकार",
     "description": "Runtime interface message ui.hermes.browser.local.sidecar"
   },
   "runtime_ui_hermes_browser_update_channel": {
-    "message": "Hermes Browser / अद्यतन चैनल",
+    "message": "MyHermes / अद्यतन चैनल",
     "description": "Runtime interface message ui.hermes.browser.update.channel"
   },
   "runtime_ui_hermes_chat_actions": {
@@ -6912,11 +6912,11 @@
     "description": "Runtime interface message ui.microphone"
   },
   "runtime_ui_microphone_access_is_already_enabled_for_hermes_browser_extension": {
-    "message": "Hermes Browser Extension के लिए माइक्रोफ़ोन एक्सेस पहले से ही सक्षम है।",
+    "message": "MyHermes के लिए माइक्रोफ़ोन एक्सेस पहले से ही सक्षम है।",
     "description": "Runtime interface message ui.microphone.access.is.already.enabled.for.hermes.browser.extension"
   },
   "runtime_ui_microphone_access_is_blocked_for_hermes_browser": {
-    "message": "Hermes Browser Extension के लिए माइक्रोफ़ोन पहुंच अवरुद्ध है।",
+    "message": "MyHermes के लिए माइक्रोफ़ोन पहुंच अवरुद्ध है।",
     "description": "Runtime interface message ui.microphone.access.is.blocked.for.hermes.browser"
   },
   "runtime_ui_microphone_access_is_enabled_return_to_the_hermes_side_panel_an_2839c056": {
@@ -7024,11 +7024,11 @@
     "description": "Runtime interface message ui.new.chat"
   },
   "runtime_ui_new_hermes_browser_extension_draft": {
-    "message": "नया Hermes Browser Extension ड्राफ्ट",
+    "message": "नया MyHermes ड्राफ्ट",
     "description": "Runtime interface message ui.new.hermes.browser.extension.draft"
   },
   "runtime_ui_new_hermes_browser_extension_session": {
-    "message": "नया Hermes Browser Extension सत्र",
+    "message": "नया MyHermes सत्र",
     "description": "Runtime interface message ui.new.hermes.browser.extension.session"
   },
   "runtime_ui_new_session": {
@@ -7080,7 +7080,7 @@
     "description": "Runtime interface message ui.no.audio.is.saved.by.this.page.in.hermes.stt.mode.audio.is.sent.df9cdcdc"
   },
   "runtime_ui_no_audio_is_saved_here_the_permission_only_lets_hermes_browser_e6a9c0e1": {
-    "message": "यहां कोई ऑडियो सेव नहीं है। अनुमति केवल Hermes Browser Extension को आपकी आवाज़ रिकॉर्ड करने देती है जब आप माइक बटन पर क्लिक करते हैं।",
+    "message": "यहां कोई ऑडियो सेव नहीं है। अनुमति केवल MyHermes को आपकी आवाज़ रिकॉर्ड करने देती है जब आप माइक बटन पर क्लिक करते हैं।",
     "description": "Runtime interface message ui.no.audio.is.saved.here.the.permission.only.lets.hermes.browser.e6a9c0e1"
   },
   "runtime_ui_no_browser_context_attached": {
@@ -7244,15 +7244,15 @@
     "description": "Runtime interface message ui.open.hermes.assist"
   },
   "runtime_ui_open_hermes_browser": {
-    "message": "Hermes Browser खोलें",
+    "message": "MyHermes खोलें",
     "description": "Runtime interface message ui.open.hermes.browser"
   },
   "runtime_ui_open_hermes_browser_always_opens_the_side_panel_only_selection_0b8dac3c": {
-    "message": "Hermes Browser खोलने से हमेशा साइड पैनल ही खुलता है। चयन क्रियाएँ रूटिंग के तुरंत बाद शुरू हो जाती हैं।",
+    "message": "MyHermes खोलने से हमेशा साइड पैनल ही खुलता है। चयन क्रियाएँ रूटिंग के तुरंत बाद शुरू हो जाती हैं।",
     "description": "Runtime interface message ui.open.hermes.browser.always.opens.the.side.panel.only.selection.0b8dac3c"
   },
   "runtime_ui_open_hermes_browser_uses_the_side_panel_only_selection_tasks_st_4f56df05": {
-    "message": "ओपन Hermes Browser केवल साइड पैनल का उपयोग करता है। रूटिंग के बाद चयन कार्य स्वचालित रूप से प्रारंभ हो जाते हैं।",
+    "message": "ओपन MyHermes केवल साइड पैनल का उपयोग करता है। रूटिंग के बाद चयन कार्य स्वचालित रूप से प्रारंभ हो जाते हैं।",
     "description": "Runtime interface message ui.open.hermes.browser.uses.the.side.panel.only.selection.tasks.st.4f56df05"
   },
   "runtime_ui_open_hermes_session": {
@@ -7276,7 +7276,7 @@
     "description": "Runtime interface message ui.open.navigation"
   },
   "runtime_ui_open_or_create_a_hermes_browser_extension_session_before_compac_4c0fdd2e": {
-    "message": "संदर्भ को संक्षिप्त करने से पहले एक Hermes Browser Extension सत्र खोलें या बनाएं।",
+    "message": "संदर्भ को संक्षिप्त करने से पहले एक MyHermes सत्र खोलें या बनाएं।",
     "description": "Runtime interface message ui.open.or.create.a.hermes.browser.extension.session.before.compac.4c0fdd2e"
   },
   "runtime_ui_open_quick_commands": {
@@ -7304,11 +7304,11 @@
     "description": "Runtime interface message ui.open.the.exact.session.in.the.full.hermes.web.workspace"
   },
   "runtime_ui_open_the_exact_session_in_the_hermes_browser_side_panel": {
-    "message": "Hermes Browser Extension साइड पैनल में सटीक सत्र खोलें।",
+    "message": "MyHermes साइड पैनल में सटीक सत्र खोलें।",
     "description": "Runtime interface message ui.open.the.exact.session.in.the.hermes.browser.side.panel"
   },
   "runtime_ui_open_the_hermes_extension_side_panel_from_your_browser_toolbar": {
-    "message": "अपने ब्राउज़र टूलबार से Hermes Browser Extension साइड पैनल खोलें।",
+    "message": "अपने ब्राउज़र टूलबार से MyHermes साइड पैनल खोलें।",
     "description": "Runtime interface message ui.open.the.hermes.extension.side.panel.from.your.browser.toolbar"
   },
   "runtime_ui_open_the_retained_assist_session_in_the_browser_side_panel_or_i_cac0449c": {
@@ -7504,7 +7504,7 @@
     "description": "Runtime interface message ui.preview.copy.only"
   },
   "runtime_ui_preview_mode_load_this_page_from_the_installed_hermes_browser_e_37e5a6d5": {
-    "message": "पूर्वावलोकन मोड: कनेक्टेड Hermes सेटिंग्स और वॉयस डिक्टेशन का उपयोग करने के लिए इस पेज को इंस्टॉल किए गए Hermes Browser Extension से लोड करें।",
+    "message": "पूर्वावलोकन मोड: कनेक्टेड Hermes सेटिंग्स और वॉयस डिक्टेशन का उपयोग करने के लिए इस पेज को इंस्टॉल किए गए MyHermes से लोड करें।",
     "description": "Runtime interface message ui.preview.mode.load.this.page.from.the.installed.hermes.browser.e.37e5a6d5"
   },
   "runtime_ui_previous": {
@@ -8820,7 +8820,7 @@
     "description": "Runtime interface message ui.use.the.active.tab.s.current.session.create.a.new.browser.sessi.83e1cfd3"
   },
   "runtime_ui_use_the_same_palette_and_chrome_language_as_hermes_browser": {
-    "message": "Hermes Browser Extension के समान पैलेट और क्रोम भाषा का उपयोग करें।",
+    "message": "MyHermes के समान पैलेट और क्रोम भाषा का उपयोग करें।",
     "description": "Runtime interface message ui.use.the.same.palette.and.chrome.language.as.hermes.browser"
   },
   "runtime_ui_use_this_when_a_remote_dashboard_url_bearer_token_or_cors_origi_9956db87": {
@@ -9144,7 +9144,7 @@
     "description": "Runtime interface message voice.monitor_unavailable.title"
   },
   "runtime_voice_permission_blocked": {
-    "message": "Hermes Browser Extension के लिए माइक्रोफ़ोन अनुमति अवरुद्ध है।\n\nमाइक्रोफ़ोन सेटिंग खोलें पर क्लिक करें, माइक्रोफ़ोन को इस एक्सटेंशन के लिए अनुमति दें पर सेट करें, यहां वापस लौटें, फिर दोबारा डिक्टेशन प्रारंभ करें पर क्लिक करें।\n\n{error}",
+    "message": "MyHermes के लिए माइक्रोफ़ोन अनुमति अवरुद्ध है।\n\nमाइक्रोफ़ोन सेटिंग खोलें पर क्लिक करें, माइक्रोफ़ोन को इस एक्सटेंशन के लिए अनुमति दें पर सेट करें, यहां वापस लौटें, फिर दोबारा डिक्टेशन प्रारंभ करें पर क्लिक करें।\n\n{error}",
     "description": "Runtime interface message voice.permission_blocked"
   },
   "runtime_voice_remember_hint": {
@@ -9260,7 +9260,7 @@
     "description": "Runtime interface message webapp.hint_local"
   },
   "runtime_webapp_hint_local_kept": {
-    "message": "Hermes Web खुल गया। इस कंप्यूटर पर साइन इन करने के लिए एक बार hermes webapp चलाएँ। इसके बाद Hermes Browser Extension इस ब्राउज़र को बंद करने तक साइन इन रखता है।",
+    "message": "Hermes Web खुल गया। इस कंप्यूटर पर साइन इन करने के लिए एक बार hermes webapp चलाएँ। इसके बाद MyHermes इस ब्राउज़र को बंद करने तक साइन इन रखता है।",
     "description": "Runtime interface message webapp.hint_local_kept"
   },
   "runtime_webapp_hint_signed_in": {
@@ -9268,7 +9268,7 @@
     "description": "Runtime interface message webapp.hint_signed_in"
   },
   "runtime_webapp_keep_signed_in_hint": {
-    "message": "जो Hermes, Hermes Browser Extension के साथ पेयरिंग करता है, उस पर Hermes Web, प्रोजेक्ट और बॉट प्रोफ़ाइल आपके लिए साइन इन हो जाते हैं, कुछ चलाने की ज़रूरत नहीं। वरना एक बार hermes webapp चलाने के बाद पैनल इस ब्राउज़र का Hermes Web साइन-इन ब्राउज़र बंद करने तक रखता है। hermes webapp --sign-out इसे खत्म करता है।",
+    "message": "जो Hermes, MyHermes के साथ पेयरिंग करता है, उस पर Hermes Web, प्रोजेक्ट और बॉट प्रोफ़ाइल आपके लिए साइन इन हो जाते हैं, कुछ चलाने की ज़रूरत नहीं। वरना एक बार hermes webapp चलाने के बाद पैनल इस ब्राउज़र का Hermes Web साइन-इन ब्राउज़र बंद करने तक रखता है। hermes webapp --sign-out इसे खत्म करता है।",
     "description": "Runtime interface message webapp.keep_signed_in_hint"
   },
   "runtime_webapp_keep_signed_in_label": {
@@ -9320,7 +9320,7 @@
     "description": "Runtime interface message webapp.reason_needs_address"
   },
   "runtime_webapp_reason_permission": {
-    "message": "ब्राउज़र ने Hermes Browser Extension को इस पते तक पहुँचने की अनुमति नहीं दी:",
+    "message": "ब्राउज़र ने MyHermes को इस पते तक पहुँचने की अनुमति नहीं दी:",
     "description": "Runtime interface message webapp.reason_permission"
   },
   "runtime_webapp_reason_unreachable": {

@@ -6,13 +6,13 @@
   "type": "module",
   "author": "Jon Komet",
   "license": "MIT",
-  "homepage": "https://github.com/abundantbeing/hermes-browser-extension#readme",
+  "homepage": "https://github.com/evrenesat/hermes-browser-extension#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/abundantbeing/hermes-browser-extension.git"
+    "url": "https://github.com/evrenesat/hermes-browser-extension.git"
   },
   "bugs": {
-    "url": "https://github.com/abundantbeing/hermes-browser-extension/issues"
+    "url": "https://github.com/evrenesat/hermes-browser-extension/issues"
   },
   "scripts": {
     "pretest": "npm run build:firefox",
@@ -38,8 +38,7 @@
     "build": "node scripts/build.mjs",
     "build:firefox": "node scripts/build-firefox.mjs",
     "lint:firefox": "web-ext lint --self-hosted --source-dir dist/firefox",
-    "sign:firefox": "web-ext sign --channel=listed --source-dir dist/firefox --artifacts-dir artifacts",
-    "sign:firefox:unlisted": "web-ext sign --channel=unlisted --source-dir dist/firefox --artifacts-dir artifacts",
+    "sign:firefox:unlisted": "web-ext sign --channel=unlisted --source-dir dist/firefox --artifacts-dir artifacts/signed --amo-metadata amo-metadata.json --upload-source-code artifacts/source.zip",
     "setup:windows": "node scripts/windows-setup.mjs",
     "setup:windows:dry-run": "node scripts/windows-setup.mjs --dry-run --json",
     "package": "npm run build && npm run build:firefox && node scripts/package.mjs",
