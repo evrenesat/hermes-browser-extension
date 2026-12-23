@@ -12,7 +12,7 @@ export const BROWSER_CONTEXT_TURN_BUDGETS = Object.freeze({
   humanInputChars: 6_000,
   instructionTransformChars: 6_000,
   responseStyleChars: 6_000,
-  pageTextChars: 30_000,
+  pageTextChars: 40_000,
   selectedTextChars: 6_000,
   transcriptChars: 6_000,
   attachmentTextChars: 4_000,
@@ -31,7 +31,14 @@ export const BROWSER_CONTEXT_TURN_BUDGETS = Object.freeze({
   maxStructuredItems: 12,
   maxStructuredKeys: 12,
   maxStructuredDepth: 5,
+  captureIdChars: 64,
+  captureChunkChars: 24_000,
 });
+
+// Canonical bound for the full-page capture text the extractor may hand the
+// panel alongside the clamped page text. The extractor bundle duplicates this
+// number (the two bundles cannot import each other); keep them in sync.
+export const BROWSER_CONTEXT_CAPTURE_MAX_CHARS = 512_000;
 
 export const BROWSER_CONTEXT_PROTOCOL_SECURITY = Object.freeze({
   untrustedUiRendering: 'All Browser Context Protocol strings are untrusted UI data; render them with textContent or a narrowly reviewed escaping renderer at every UI sink.',
@@ -184,7 +191,7 @@ export function summarizeTabs(tabs = [], maxTabs = DEFAULT_BROWSER_CONTEXT_PROTO
 
 export function contextCharLimit(depth = 'normal') {
   if (depth === 'minimal') return 4_000;
-  if (depth === 'full') return 30_000;
+  if (depth === 'full') return 40_000;
   return 12_000;
 }
 
@@ -200,6 +207,7 @@ function normalizeExtractionMetadata(pageContext = {}) {
   const confidenceValue = Number(source?.confidence);
   const wordCountValue = Number(source?.wordCount);
   const redactionCountValue = Number(source?.redactionCount);
+  const originalCharsValue = Number(source?.originalChars);
   if (!schema && !version && !method) return null;
   return {
     schema,
@@ -209,6 +217,9 @@ function normalizeExtractionMetadata(pageContext = {}) {
     wordCount: Number.isFinite(wordCountValue) ? Math.max(0, Math.floor(wordCountValue)) : 0,
     truncated: Boolean(source?.truncated),
     redactionCount: Number.isFinite(redactionCountValue) ? Math.max(0, Math.floor(redactionCountValue)) : 0,
+    // Present only when the extractor reported the pre-clamp length; omitted
+    // otherwise so fixtures without it keep their exact metadata shape.
+    ...(Number.isFinite(originalCharsValue) && originalCharsValue > 0 ? { originalChars: Math.floor(originalCharsValue) } : {}),
   };
 }
 
@@ -335,9 +346,45 @@ function normalizeAttachment(attachment = {}) {
   };
 }
 
+// Capture chunking: the extractor may hand the panel the full processed page
+// text (captureText) alongside plugin-issued capture metadata. The delivered
+// page text is derived as the exact head of that same processed string, so
+// chunk offsets line up by construction. captureText itself never enters the
+// serialized envelope; it travels to the companion plugin through its own
+// upload route.
+// Code-point counts keep the capture block's numbers aligned with the
+// companion plugin's Python-side string indexing (JS .length counts UTF-16
+// units, which diverges on astral characters like emoji).
+function codePointLength(value = '') {
+  let count = 0;
+  for (let index = 0; index < value.length; index += 1) {
+    if (value.codePointAt(index) > 0xffff) index += 1;
+    count += 1;
+  }
+  return count;
+}
+
+function normalizeCaptureBlock(pageContext = {}, captureProcessed = '', normalLimit = 0) {
+  const id = String(pageContext?.capture?.id || '');
+  if (!captureProcessed || captureProcessed.length <= normalLimit || !id) return null;
+  return {
+    id: id.slice(0, BROWSER_CONTEXT_TURN_BUDGETS.captureIdChars),
+    totalChars: codePointLength(captureProcessed),
+    deliveredChars: codePointLength(captureProcessed.slice(0, normalLimit)),
+    chunkChars: BROWSER_CONTEXT_TURN_BUDGETS.captureChunkChars,
+  };
+}
+
 function normalizeProtocolPageContext(pageContext = {}, settings = DEFAULT_BROWSER_CONTEXT_PROTOCOL_SETTINGS) {
   const mergedSettings = protocolSettings(settings);
   const normalLimit = contextCharLimit(mergedSettings.contextDepth);
+  const captureTextRaw = mergedSettings.includePageText ? String(pageContext?.captureText || '') : '';
+  // captureText arrives already normalize+redacted from the extractor (one
+  // shared pipeline, so offsets match the stored capture 1:1); the protocol
+  // treats it as final and only bounds it.
+  const captureProcessed = captureTextRaw
+    ? captureTextRaw.slice(0, BROWSER_CONTEXT_CAPTURE_MAX_CHARS)
+    : '';
   return {
     restricted: Boolean(pageContext?.restricted),
     reason: String(pageContext?.reason || ''),
@@ -345,12 +392,15 @@ function normalizeProtocolPageContext(pageContext = {}, settings = DEFAULT_BROWS
       ? clampText(redactSensitiveText(normalizeReadableWhitespace(pageContext?.selectedText || '')), 12_000)
       : '',
     text: mergedSettings.includePageText
-      ? clampText(redactSensitiveText(normalizeReadableWhitespace(pageContext?.text || '')), normalLimit)
+      ? (captureProcessed
+        ? clampText(captureProcessed, normalLimit)
+        : clampText(redactSensitiveText(normalizeReadableWhitespace(pageContext?.text || '')), normalLimit))
       : '',
     youtubeTranscript: pageContext?.youtubeTranscript?.ok
       ? clampText(formatYoutubeTranscript(pageContext.youtubeTranscript, normalLimit), normalLimit)
       : (pageContext?.youtubeTranscript || pageContext?.transcript || ''),
-    extraction: { ...normalizeExtractionMetadata(pageContext), truncated: Boolean(normalizeExtractionMetadata(pageContext)?.truncated) || (mergedSettings.includePageText && String(pageContext?.text || '').length > normalLimit) },
+    extraction: { ...normalizeExtractionMetadata(pageContext), truncated: Boolean(normalizeExtractionMetadata(pageContext)?.truncated) || (mergedSettings.includePageText && (String(pageContext?.text || '').length > normalLimit || captureProcessed.length > normalLimit)) },
+    capture: normalizeCaptureBlock(pageContext, captureProcessed, normalLimit),
     siteAdapter: normalizeSiteAdapterMetadata(pageContext),
     meta: {
       description: String(pageContext?.meta?.description || ''),
@@ -422,7 +472,7 @@ export function browserContextPayloadHash({ activeTab = {}, selectedTabs = [], p
       ? clampText(redactSensitiveText(normalizeReadableWhitespace(pageContext?.selectedText || '')), 12_000)
       : '',
     pageText: mergedSettings.includePageText
-      ? clampText(redactSensitiveText(normalizeReadableWhitespace(pageContext?.text || '')), 20_000)
+      ? clampText(redactSensitiveText(normalizeReadableWhitespace(pageContext?.text || '')), contextCharLimit(mergedSettings.contextDepth))
       : '',
     youtubeTranscript: pageContext?.youtubeTranscript?.ok
       ? clampText(formatYoutubeTranscript(pageContext.youtubeTranscript, 20_000), 20_000)
@@ -631,6 +681,15 @@ export function buildBrowserContextReceipt({ context = {}, attachments = [], set
       value: `${countRedactions(context)}`,
     },
   );
+  if (extraction?.truncated && settings.includePageText !== false) {
+    const delivered = String(pageContext.text || '').length;
+    const original = Number(extraction.originalChars) || 0;
+    const omitted = original > delivered ? original - delivered : null;
+    items.push({
+      label: 'Page text truncated',
+      value: omitted == null ? 'yes — omitted amount unknown' : `${omitted.toLocaleString('en-US')} chars omitted`,
+    });
+  }
   return { title: 'What Hermes saw', items };
 }
 
@@ -679,6 +738,20 @@ function boundedStructuredValue(value, state, source, depth = 0) {
     output[key] = boundedStructuredValue(value[key], state, `${source}.${key}`, depth + 1);
   }
   return output;
+}
+
+// Extractor-level clamping happens before the envelope, so the budget state
+// never saw it and the receipt could claim a clean turn over a cut page.
+// Count what the extractor reported dropping (originalChars) or, when absent,
+// how far the raw text visibly exceeded the normalized page text.
+function recordExtractorPageTextTruncation(rawPageContext = {}, normalizedPage = {}, state) {
+  const extraction = normalizedPage?.extraction || {};
+  if (!extraction.truncated) return;
+  const delivered = String(normalizedPage?.text || '').length;
+  const original = Number(extraction.originalChars) || 0;
+  const rawLength = String(rawPageContext?.text || '').length;
+  const omitted = original > delivered ? original - delivered : Math.max(0, rawLength - delivered);
+  if (omitted > 0) recordTruncation(state, 'browser.page_text_extractor', omitted);
 }
 
 function recordBoundedSourceText(state, source, value, limit) {
@@ -833,6 +906,12 @@ function budgetBrowserPayload(payload, state) {
       text: boundedText(page.text || '', BROWSER_CONTEXT_TURN_BUDGETS.pageTextChars, state, 'browser.page_text'),
       youtubeTranscript: boundedText(transcript, BROWSER_CONTEXT_TURN_BUDGETS.transcriptChars, state, 'browser.transcript'),
       extraction: boundedStructuredValue(page.extraction || null, state, 'browser.extraction'),
+      capture: page.capture ? {
+        id: boundedText(page.capture.id || '', BROWSER_CONTEXT_TURN_BUDGETS.captureIdChars, state, 'browser.capture_id'),
+        totalChars: Number.isFinite(Number(page.capture.totalChars)) ? Math.max(0, Math.floor(Number(page.capture.totalChars))) : 0,
+        deliveredChars: Number.isFinite(Number(page.capture.deliveredChars)) ? Math.max(0, Math.floor(Number(page.capture.deliveredChars))) : 0,
+        chunkChars: Number.isFinite(Number(page.capture.chunkChars)) ? Math.max(0, Math.floor(Number(page.capture.chunkChars))) : 0,
+      } : null,
       siteAdapter: boundedStructuredValue(page.siteAdapter || null, state, 'browser.site_adapter'),
       meta: {
         description: boundedText(page.meta?.description || '', 800, state, 'browser.description'),
@@ -882,7 +961,9 @@ function browserContextForTurn({ activeTab, tabs, selectedTabs, pageContext, con
   }
   recordMetadataNormalizationTruncation(pageContext, state);
   const payload = buildBrowserContextPayload({ activeTab, tabs, selectedTabs, pageContext, contextScope, attachments: [], settings });
-  return { delivery: 'full', payload: budgetBrowserPayload(payload, state) };
+  const budgetedPayload = budgetBrowserPayload(payload, state);
+  recordExtractorPageTextTruncation(pageContext, budgetedPayload.pageContext, state);
+  return { delivery: 'full', payload: budgetedPayload };
 }
 
 // The page view prepared for the turn's first action. Text arrives already
@@ -984,6 +1065,10 @@ function reduceEnvelopeToSerializedBudget(envelope, state) {
     }
     page[key] = prior.slice(0, low);
     if (key === 'text' && page.extraction) page.extraction.truncated = true;
+    // A reducer cut changes how much page text the envelope actually carries;
+    // capture.deliveredChars must track it or the notice's resume offset
+    // points past a gap the model never received.
+    if (key === 'text' && page.capture) page.capture.deliveredChars = codePointLength(prior.slice(0, low));
     recordTruncation(state, source, prior.length - low);
   }
   if (size() > BROWSER_CONTEXT_TURN_BUDGETS.totalSerializedChars && page?.meta) {

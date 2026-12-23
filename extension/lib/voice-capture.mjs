@@ -16,6 +16,15 @@ export const VOICE_CAPTURE_PEAK_THRESHOLD = 0.015;
 export const VOICE_CAPTURE_SILENT_ESCALATE_MS = 6000;
 export const VOICE_CAPTURE_SILENCE_AFTER_SPEECH_MS = 1200;
 export const VOICE_CAPTURE_MAX_SEGMENT_MS = 30000;
+// A microphone request inside a Firefox sidebar can wait forever because the
+// browser has nowhere to show its prompt. Past this, treat it as blocked.
+export const VOICE_CAPTURE_GUM_TIMEOUT_MS = 5000;
+// Voice ask (Alt+Shift+H): a pause this long after speech sends the question;
+// no speech at all for VOICE_ASK_NO_SPEECH_MS cancels it.
+export const VOICE_ASK_END_SILENCE_MS = 1500;
+export const VOICE_ASK_NO_SPEECH_MS = 5000;
+// How often a suspended AudioContext may be asked to resume.
+export const VOICE_CAPTURE_RESUME_INTERVAL_MS = 1000;
 
 export function voiceCapturePeak(samples) {
   if (!samples || typeof samples.length !== 'number') return 0;
@@ -76,4 +85,54 @@ export function voiceDictationCaptureRoute({
   if (!canRecord) return browserSpeech ? 'web-speech' : 'voice-page';
   if (canUseApiTranscription || canUseDashboardTranscription) return 'recorder';
   return browserSpeech ? 'web-speech' : 'voice-page';
+}
+
+export function voiceTimeoutError(label, ms) {
+  const error = new Error(`${label} did not answer within ${ms} ms`);
+  error.name = 'TimeoutError';
+  return error;
+}
+
+/**
+ * Race a promise against a timer. When the promise settles after the timer
+ * fired, `onLateValue` receives the value so the caller can release it (for
+ * example stop the tracks of a microphone stream nobody is waiting for).
+ */
+export function withVoiceTimeout(promise, ms, { label = 'getUserMedia', onLateValue = null } = {}) {
+  return new Promise((resolve, reject) => {
+    let timedOut = false;
+    const timer = setTimeout(() => {
+      timedOut = true;
+      reject(voiceTimeoutError(label, ms));
+    }, ms);
+    Promise.resolve(promise).then((value) => {
+      if (timedOut) {
+        if (typeof onLateValue === 'function') onLateValue(value);
+        return;
+      }
+      clearTimeout(timer);
+      resolve(value);
+    }, (error) => {
+      if (timedOut) return;
+      clearTimeout(timer);
+      reject(error);
+    });
+  });
+}
+
+/**
+ * What a voice question should do on this tick. Without a level meter the
+ * pause cannot be heard, so only the hard time limit (or a second key press)
+ * ends it.
+ */
+export function voiceAskDecision({
+  elapsedMs = 0,
+  sawSpeech = false,
+  msSinceLastSignal = 0,
+  monitorAvailable = true,
+} = {}) {
+  if (Number(elapsedMs) >= VOICE_CAPTURE_MAX_SEGMENT_MS) return sawSpeech || !monitorAvailable ? 'send' : 'cancel-no-speech';
+  if (!monitorAvailable) return 'continue';
+  if (!sawSpeech) return Number(elapsedMs) >= VOICE_ASK_NO_SPEECH_MS ? 'cancel-no-speech' : 'continue';
+  return Number(msSinceLastSignal) >= VOICE_ASK_END_SILENCE_MS ? 'send' : 'continue';
 }

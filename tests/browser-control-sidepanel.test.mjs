@@ -87,7 +87,14 @@ test('Hermes Control never switches the tab on its own: status refresh is read-o
   const handlerStart = source.indexOf('async function showBrowserControlTab()');
   const handlerEnd = source.indexOf('\n}\n', handlerStart) + 3;
   assert.ok(handlerStart > 0 && handlerEnd > handlerStart, 'the Show tab handler is present');
-  const moves = [...source.matchAll(/\b(?:tabs|windows)\.update\(/g)].map((match) => match.index);
+  // The mic click may bring the user's own open dictation tab forward; that is
+  // not Hermes Control acting, so it is excluded by name.
+  const voiceTabStart = source.indexOf('async function openVoiceDictationPage(');
+  const voiceTabEnd = source.indexOf('\nfunction insertExternalVoiceTranscript', voiceTabStart);
+  assert.ok(voiceTabStart > 0 && voiceTabEnd > voiceTabStart, 'the dictation-tab opener is present');
+  const moves = [...source.matchAll(/\b(?:tabs|windows)\.update\(/g)]
+    .map((match) => match.index)
+    .filter((index) => index < voiceTabStart || index > voiceTabEnd);
   assert.equal(moves.length, 2, 'the panel has exactly one tab move and one window focus');
   for (const index of moves) {
     assert.ok(index > handlerStart && index < handlerEnd, `a tab or window update at ${index} sits outside the Show tab handler`);
@@ -165,7 +172,7 @@ test('Hermes Control shows its status as a light in the title row, after the hea
 
 test('Phase 6 approval reason remains fully readable in narrow Browser panels', () => {
   assert.match(css, /\.browser-control-strip-copy span\s*\{[^}]*white-space:\s*normal[^}]*overflow-wrap:\s*anywhere/s);
-  assert.match(css, /@media \(max-width:\s*560px\)[\s\S]*?\.browser-control-strip\s*\{[^}]*grid-template-columns:\s*32px minmax\(0,\s*1fr\)[^}]*\}[^}]*\.[\s\S]*?grid-column:\s*2/s);
+  assert.match(css, /@media \(max-width:\s*560px\)[\s\S]*?\.browser-control-strip\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)[^}]*\}[^}]*\.[\s\S]*?grid-column:\s*1/s);
 });
 
 test('local document approval does not leak attach failures as uncaught rejections', () => {

@@ -14,6 +14,12 @@ export const READ_ALOUD_ROUTES = Object.freeze({ gateway: 'gateway', browser: 'b
 export const GATEWAY_SPEAK_PATH = '/api/audio/speak';
 export const BROWSER_CHUNK_CHARS = 180;
 export const GATEWAY_CHUNK_CHARS = 1200;
+// "Opening only" reads the first paragraph of a reply, capped here.
+export const READ_ALOUD_OPENING_MAX_CHARS = 400;
+// A first paragraph this short is a heading or a one-word lead-in ("Sure."),
+// so the paragraph after it is read too.
+export const READ_ALOUD_HEADING_MAX_CHARS = 40;
+export const READ_ALOUD_SCOPES = Object.freeze({ opening: 'opening', full: 'full' });
 
 // ---- What a reply says ---------------------------------------------------------
 
@@ -761,4 +767,47 @@ export function createReadAloudPlayer({ gateway = null, browser = null, onChange
     turnStarted() { if (state.status !== READ_ALOUD_STATUS.idle) stop(); },
     chatChanged() { if (state.status !== READ_ALOUD_STATUS.idle) stop(); },
   };
+}
+
+// Latin-style stops need a following space or quote; CJK stops end a sentence on their own.
+const SENTENCE_END = /[.!?؟।](?=[\s"'”’)\]]|$)|[。！？]/gu;
+
+function readAloudParagraphs(text) {
+  const normalized = String(text || '').replace(/\r\n?/g, '\n').trim();
+  if (!normalized) return [];
+  const blocks = normalized.split(/\n\s*\n/).map((block) => block.trim()).filter(Boolean);
+  return blocks.length > 1 ? blocks : normalized.split('\n').map((line) => line.trim()).filter(Boolean);
+}
+
+function endsLikeSentence(text) {
+  return /[.!?。！？؟।]["'”’)\]]*$/u.test(String(text).trim());
+}
+
+function cutAtSentence(text, maxChars) {
+  if (text.length <= maxChars) return text;
+  const head = text.slice(0, maxChars);
+  let lastEnd = -1;
+  for (const match of head.matchAll(SENTENCE_END)) lastEnd = match.index + match[0].length;
+  if (lastEnd > 0) return head.slice(0, lastEnd).trim();
+  const lastSpace = head.lastIndexOf(' ');
+  return `${(lastSpace > 0 ? head.slice(0, lastSpace) : head).trim()}…`;
+}
+
+/**
+ * The opening of a reply for "read the opening only": its first paragraph,
+ * plus the next one when the first is only a short heading or lead-in, cut at
+ * a sentence end before `maxChars`.
+ */
+export function openingForSpeech(text, { maxChars = READ_ALOUD_OPENING_MAX_CHARS } = {}) {
+  const paragraphs = readAloudParagraphs(text);
+  if (!paragraphs.length) return '';
+  let opening = paragraphs[0];
+  if (opening.length < READ_ALOUD_HEADING_MAX_CHARS && paragraphs[1]) {
+    opening = `${opening}${endsLikeSentence(opening) ? ' ' : '. '}${paragraphs[1]}`;
+  }
+  return cutAtSentence(opening, maxChars);
+}
+
+export function normalizeReadAloudScope(value) {
+  return value === READ_ALOUD_SCOPES.full ? READ_ALOUD_SCOPES.full : READ_ALOUD_SCOPES.opening;
 }

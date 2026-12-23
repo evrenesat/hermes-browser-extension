@@ -19,6 +19,14 @@
     "message": "Ouvrir la barre latérale de Hermes Browser Extension",
     "description": "Hermes Browser openSidebar"
   },
+  "commandFocusChat": {
+    "message": "Ouvrir Hermes et placer le curseur dans le chat",
+    "description": "Hermes Browser commandFocusChat"
+  },
+  "commandVoiceAsk": {
+    "message": "Interroger Hermes à la voix sur cette page",
+    "description": "Hermes Browser commandVoiceAsk"
+  },
   "runtime_a11y_extension_controls": {
     "message": "commandes de Hermes Browser Extension",
     "description": "Runtime interface message a11y.extension_controls"
@@ -130,6 +138,34 @@
   "runtime_account_unavailable_unreachable": {
     "message": "Impossible de joindre cette passerelle pour vérifier la connexion.",
     "description": "Runtime interface message account.unavailable.unreachable"
+  },
+  "runtime_actions_default_summarize_page": {
+    "message": "Résumer cette page",
+    "description": "Runtime interface message actions.default.summarize_page"
+  },
+  "runtime_actions_failed_title": {
+    "message": "L’action ne s’est pas lancée",
+    "description": "Runtime interface message actions.failed.title"
+  },
+  "runtime_actions_needs_selection_detail": {
+    "message": "Cette action agit sur le texte sélectionné. Sélectionnez du texte sur la page, puis relancez-la.",
+    "description": "Runtime interface message actions.needs_selection.detail"
+  },
+  "runtime_actions_needs_selection_title": {
+    "message": "Sélectionnez d’abord du texte",
+    "description": "Runtime interface message actions.needs_selection.title"
+  },
+  "runtime_actions_no_tab": {
+    "message": "Hermes n’a trouvé aucune page web dans cette fenêtre pour lancer l’action.",
+    "description": "Runtime interface message actions.no_tab"
+  },
+  "runtime_actions_settings_strip_hint": {
+    "message": "Dans le chat, appuyez sur Tab pour atteindre ces actions au clavier. Les flèches choisissent, Entrée lance, Échap revient.",
+    "description": "Runtime interface message actions.settings.strip_hint"
+  },
+  "runtime_actions_strip_label": {
+    "message": "Actions",
+    "description": "Runtime interface message actions.strip.label"
   },
   "runtime_addconn_add": {
     "message": "Ajouter la connexion",
@@ -1316,7 +1352,7 @@
     "description": "Runtime interface message browser_control.help_stop"
   },
   "runtime_browser_control_kicker": {
-    "message": "HERMES CONTROL",
+    "message": "Hermes Control",
     "description": "Runtime interface message browser_control.kicker"
   },
   "runtime_browser_control_local_document_detail": {
@@ -2052,7 +2088,7 @@
     "description": "Runtime interface message clarify.expired"
   },
   "runtime_clarify_kicker": {
-    "message": "QUESTION FROM HERMES",
+    "message": "Question from Hermes",
     "description": "Runtime interface message clarify.kicker"
   },
   "runtime_clarify_multi_hint": {
@@ -2262,6 +2298,26 @@
   "runtime_composer_restore_held_draft": {
     "message": "Restaurer le brouillon",
     "description": "Runtime interface message composer.restore_held_draft"
+  },
+  "runtime_composer_tip_attach": {
+    "message": "Attach files, images or a URL (drag and drop works too)",
+    "description": "Runtime interface message composer.tip.attach"
+  },
+  "runtime_composer_tip_commands": {
+    "message": "Quick commands (type / in the message box)",
+    "description": "Runtime interface message composer.tip.commands"
+  },
+  "runtime_composer_tip_mic": {
+    "message": "Dictate with your microphone",
+    "description": "Runtime interface message composer.tip.mic"
+  },
+  "runtime_composer_tip_model": {
+    "message": "Model and reasoning options",
+    "description": "Runtime interface message composer.tip.model"
+  },
+  "runtime_composer_tip_send": {
+    "message": "Send (Enter)",
+    "description": "Runtime interface message composer.tip.send"
   },
   "runtime_connect_approve_or_paste": {
     "message": "Approuver l’appairage lorsqu’il est disponible ou coller",
@@ -2923,6 +2979,14 @@
     "message": "Utilisation de {count} outils",
     "description": "Runtime interface message live_tools.using_count"
   },
+  "runtime_manifest_command_focus_chat": {
+    "message": "Ouvrir Hermes et placer le curseur dans le chat",
+    "description": "Runtime interface message manifest.command_focus_chat"
+  },
+  "runtime_manifest_command_voice_ask": {
+    "message": "Interroger Hermes à la voix sur cette page",
+    "description": "Runtime interface message manifest.command_voice_ask"
+  },
   "runtime_manifest_extension_description": {
     "message": "Panneau latéral natif du navigateur pour Hermes Agent. Connecte le contexte web à votre environnement d’exécution Hermes local ou distant.",
     "description": "Runtime interface message manifest.extension_description"
@@ -3051,6 +3115,18 @@
     "message": "Se connecter à Hermes",
     "description": "Runtime interface message onboarding.connect.title"
   },
+  "runtime_onboarding_connect_url_invalid": {
+    "message": "Enter an address like http://127.0.0.1:8642.",
+    "description": "Runtime interface message onboarding.connect.url_invalid"
+  },
+  "runtime_onboarding_connect_url_label": {
+    "message": "Gateway address",
+    "description": "Runtime interface message onboarding.connect.url_label"
+  },
+  "runtime_onboarding_connect_url_scheme": {
+    "message": "The address must start with http:// or https://.",
+    "description": "Runtime interface message onboarding.connect.url_scheme"
+  },
   "runtime_onboarding_first_prompt": {
     "message": "Essayez une première requête",
     "description": "Runtime interface message onboarding.first_prompt"
@@ -3140,7 +3216,7 @@
     "description": "Runtime interface message onboarding.theme.title"
   },
   "runtime_onboarding_welcome_body": {
-    "message": "Configurons-le ensemble. Cela prend environ une minute.",
+    "message": "Bienvenue dans Hermes Browser",
     "description": "Runtime interface message onboarding.welcome.body"
   },
   "runtime_onboarding_welcome_greeting": {
@@ -3152,11 +3228,11 @@
     "description": "Runtime interface message onboarding.welcome.skip"
   },
   "runtime_onboarding_welcome_start": {
-    "message": "Commencer",
+    "message": "Se connecter à Hermes",
     "description": "Runtime interface message onboarding.welcome.start"
   },
   "runtime_onboarding_welcome_title": {
-    "message": "Bienvenue dans Hermes Browser",
+    "message": "Hermes Browser",
     "description": "Runtime interface message onboarding.welcome.title"
   },
   "runtime_pairing_approve_below": {
@@ -3799,6 +3875,18 @@
     "message": "Les projets ont besoin de la connexion à Hermes Web. Ouvrez Hermes Web une fois (lancez hermes webapp), puis réessayez.",
     "description": "Runtime interface message projects.unavailable.webapp_sign_in"
   },
+  "runtime_quick_ask_hint": {
+    "message": "Entrée envoie. Tab mène aux actions ; une action utilise votre texte comme consigne en plus. Échap ferme.",
+    "description": "Runtime interface message quick_ask.hint"
+  },
+  "runtime_quick_ask_placeholder": {
+    "message": "Posez une question sur cette page…",
+    "description": "Runtime interface message quick_ask.placeholder"
+  },
+  "runtime_quick_ask_title": {
+    "message": "Demander à Hermes",
+    "description": "Runtime interface message quick_ask.title"
+  },
   "runtime_read_aloud_failed": {
     "message": "Impossible de lire cette réponse à voix haute",
     "description": "Runtime interface message read_aloud.failed"
@@ -3980,7 +4068,7 @@
     "description": "Runtime interface message session.long_shared_notice"
   },
   "runtime_session_new_extension_session": {
-    "message": "＋ Nouvelle session Hermes Browser Extension",
+    "message": "Nouvelle session Hermes Browser Extension",
     "description": "Runtime interface message session.new_extension_session"
   },
   "runtime_session_origin_refused": {
@@ -4003,6 +4091,10 @@
     "message": "Modèle : {model}",
     "description": "Runtime interface message session.row_model"
   },
+  "runtime_settings_advanced": {
+    "message": "Advanced",
+    "description": "Runtime interface message settings.advanced"
+  },
   "runtime_settings_back_to_top": {
     "message": "Haut de page",
     "description": "Runtime interface message settings.back_to_top"
@@ -4014,6 +4106,14 @@
   "runtime_settings_categories_about_title": {
     "message": "À propos & diagnostics",
     "description": "Runtime interface message settings.categories.about.title"
+  },
+  "runtime_settings_categories_actions_summary": {
+    "message": "Actions du clic droit et la barre d’actions au clavier.",
+    "description": "Runtime interface message settings.categories.actions.summary"
+  },
+  "runtime_settings_categories_actions_title": {
+    "message": "Actions et prompts",
+    "description": "Runtime interface message settings.categories.actions.title"
   },
   "runtime_settings_categories_agents_summary": {
     "message": "Liste des agents, discussions Bot et tâches planifiées.",
@@ -4138,6 +4238,10 @@
   "runtime_settings_language_label": {
     "message": "Langue",
     "description": "Runtime interface message settings.language.label"
+  },
+  "runtime_settings_learn_more": {
+    "message": "Learn more",
+    "description": "Runtime interface message settings.learn_more"
   },
   "runtime_settings_local_api_setup_hint": {
     "message": "Serveur d’API local (par défaut : http://127.0.0.1:8642). Collez sa clé ci-dessous.",
@@ -4270,6 +4374,26 @@
   "runtime_settings_save_sources_invalid": {
     "message": "Ces adresses de sources de modèles ne sont pas valides : {sources}",
     "description": "Runtime interface message settings.save.sources_invalid"
+  },
+  "runtime_settings_search_none": {
+    "message": "No matching settings",
+    "description": "Runtime interface message settings.search_none"
+  },
+  "runtime_settings_search_placeholder": {
+    "message": "Search settings",
+    "description": "Runtime interface message settings.search_placeholder"
+  },
+  "runtime_settings_search_results": {
+    "message": "Search results",
+    "description": "Runtime interface message settings.search_results"
+  },
+  "runtime_settings_show_less": {
+    "message": "Show less",
+    "description": "Runtime interface message settings.show_less"
+  },
+  "runtime_settings_test_connection": {
+    "message": "Test connection",
+    "description": "Runtime interface message settings.test_connection"
   },
   "runtime_settings_transcript_auto": {
     "message": "Automatique",
@@ -4600,7 +4724,7 @@
     "description": "Runtime interface message ui.ask.hermes"
   },
   "runtime_ui_ask_hermes_36d55d5a": {
-    "message": "DEMANDER À HERMES",
+    "message": "Demander à Hermes",
     "description": "Runtime interface message ui.ask.hermes.36d55d5a"
   },
   "runtime_ui_ask_hermes_about_the_active_page_context": {
@@ -5032,7 +5156,7 @@
     "description": "Runtime interface message ui.clear.comments"
   },
   "runtime_ui_clear_picked_element": {
-    "message": "✕ Effacer l'élément sélectionné",
+    "message": "Effacer l'élément sélectionné",
     "description": "Runtime interface message ui.clear.picked.element"
   },
   "runtime_ui_clear_stored_token": {
@@ -5216,7 +5340,7 @@
     "description": "Runtime interface message ui.composer.ask_hermes"
   },
   "runtime_ui_composer_ask_hermes_label": {
-    "message": "DEMANDER À HERMES",
+    "message": "Demander à Hermes",
     "description": "Runtime interface message ui.composer.ask_hermes_label"
   },
   "runtime_ui_composer_bot_running": {
@@ -5367,6 +5491,10 @@
     "message": "Add action",
     "description": "Runtime interface message ui.context.menu.editor.add"
   },
+  "runtime_ui_context_menu_editor_back": {
+    "message": "Toutes les actions",
+    "description": "Runtime interface message ui.context.menu.editor.back"
+  },
   "runtime_ui_context_menu_editor_collapse": {
     "message": "Close action editor",
     "description": "Runtime interface message ui.context.menu.editor.collapse"
@@ -5431,6 +5559,10 @@
     "message": "Edit action",
     "description": "Runtime interface message ui.context.menu.editor.expand"
   },
+  "runtime_ui_context_menu_editor_list_hint": {
+    "message": "Entrée ouvre une action. Alt+Haut et Alt+Bas changent l’ordre.",
+    "description": "Runtime interface message ui.context.menu.editor.list.hint"
+  },
   "runtime_ui_context_menu_editor_move_down": {
     "message": "Move down",
     "description": "Runtime interface message ui.context.menu.editor.move.down"
@@ -5458,6 +5590,10 @@
   "runtime_ui_context_menu_editor_remove": {
     "message": "Remove action",
     "description": "Runtime interface message ui.context.menu.editor.remove"
+  },
+  "runtime_ui_context_menu_editor_remove_confirm": {
+    "message": "Cliquez à nouveau pour supprimer",
+    "description": "Runtime interface message ui.context.menu.editor.remove.confirm"
   },
   "runtime_ui_context_menu_editor_restore": {
     "message": "Restore defaults",
@@ -5832,7 +5968,7 @@
     "description": "Runtime interface message ui.edit.message"
   },
   "runtime_ui_edit_models": {
-    "message": "⚙ Modifier les modèles...",
+    "message": "Modifier les modèles...",
     "description": "Runtime interface message ui.edit.models"
   },
   "runtime_ui_edit_models_in_hermes_desktop": {
@@ -6016,7 +6152,7 @@
     "description": "Runtime interface message ui.file"
   },
   "runtime_ui_files": {
-    "message": "▧ Fichiers...",
+    "message": "Fichiers...",
     "description": "Runtime interface message ui.files"
   },
   "runtime_ui_files_453f0471": {
@@ -6052,7 +6188,7 @@
     "description": "Runtime interface message ui.focused.draft"
   },
   "runtime_ui_folder": {
-    "message": "▰ Dossier...",
+    "message": "Dossier...",
     "description": "Runtime interface message ui.folder"
   },
   "runtime_ui_folder_30baa249": {
@@ -6204,11 +6340,11 @@
     "description": "Runtime interface message ui.hermes.browser"
   },
   "runtime_ui_hermes_browser_bb83b5a0": {
-    "message": "HERMES BROWSER",
+    "message": "Hermes Browser",
     "description": "Runtime interface message ui.hermes.browser.bb83b5a0"
   },
   "runtime_ui_hermes_browser_extension": {
-    "message": "HERMES BROWSER EXTENSION",
+    "message": "Hermes Browser Extension",
     "description": "Runtime interface message ui.hermes.browser.extension"
   },
   "runtime_ui_hermes_browser_extension_connected": {
@@ -6228,7 +6364,7 @@
     "description": "Runtime interface message ui.hermes.browser.local.sidecar"
   },
   "runtime_ui_hermes_browser_update_channel": {
-    "message": "HERMES BROWSER / CHAÎNE DE MISE À JOUR",
+    "message": "Hermes Browser / chaîne de mise à jour",
     "description": "Runtime interface message ui.hermes.browser.update.channel"
   },
   "runtime_ui_hermes_chat_actions": {
@@ -6408,7 +6544,7 @@
     "description": "Runtime interface message ui.hermes.web"
   },
   "runtime_ui_hermes_web_3336aa2f": {
-    "message": "HERMES WEB",
+    "message": "Hermes Web",
     "description": "Runtime interface message ui.hermes.web.3336aa2f"
   },
   "runtime_ui_hermes_web_could_not_start": {
@@ -6420,7 +6556,7 @@
     "description": "Runtime interface message ui.hermes.web.home"
   },
   "runtime_ui_hermes_web_ready": {
-    "message": "HERMES WEB // PRÊT",
+    "message": "Hermes Web · ready",
     "description": "Runtime interface message ui.hermes.web.ready"
   },
   "runtime_ui_hermes_web_settings": {
@@ -6512,7 +6648,7 @@
     "description": "Runtime interface message ui.image.stayed.inline.only"
   },
   "runtime_ui_images": {
-    "message": "▧ Images...",
+    "message": "Images...",
     "description": "Runtime interface message ui.images"
   },
   "runtime_ui_images_09e871c9": {
@@ -6615,6 +6751,10 @@
     "message": "Clé",
     "description": "Runtime interface message ui.key"
   },
+  "runtime_ui_key_points": {
+    "message": "Key points",
+    "description": "Runtime interface message ui.key.points"
+  },
   "runtime_ui_label": {
     "message": "Étiquette",
     "description": "Runtime interface message ui.label"
@@ -6702,10 +6842,6 @@
   "runtime_ui_local_setup_keep_hermes_gateway_api_server_running_on_this_machine": {
     "message": "Configuration locale : laissez le serveur Hermes Gateway/API fonctionner sur cette machine.",
     "description": "Runtime interface message ui.local.setup.keep.hermes.gateway.api.server.running.on.this.machine"
-  },
-  "runtime_ui_local_sidecar_chrome_panel": {
-    "message": "SIDE-CAR LOCAL / PANNEAU CHROMÉ",
-    "description": "Runtime interface message ui.local.sidecar.chrome.panel"
   },
   "runtime_ui_longer": {
     "message": "Plus long",
@@ -7276,7 +7412,7 @@
     "description": "Runtime interface message ui.paste.a.gateway.api.key.or.reconnect.when.you.are.ready"
   },
   "runtime_ui_paste_image": {
-    "message": "▣ Coller une image",
+    "message": "Coller une image",
     "description": "Runtime interface message ui.paste.image"
   },
   "runtime_ui_paste_this_into_the_hermes_api_server_environment_on_the_remote_machine": {
@@ -7308,7 +7444,7 @@
     "description": "Runtime interface message ui.pick.an.element"
   },
   "runtime_ui_pick_page_element": {
-    "message": "◈ Sélectionner un élément de page",
+    "message": "Sélectionner un élément de page",
     "description": "Runtime interface message ui.pick.page.element"
   },
   "runtime_ui_picked_element_cleared": {
@@ -7318,6 +7454,14 @@
   "runtime_ui_pinned_tab_closed": {
     "message": "Onglet épinglé fermé",
     "description": "Runtime interface message ui.pinned.tab.closed"
+  },
+  "runtime_ui_playful_thinking_indicator": {
+    "message": "Playful thinking indicator",
+    "description": "Runtime interface message ui.playful.thinking.indicator"
+  },
+  "runtime_ui_playful_thinking_indicator_hint": {
+    "message": "Show animated faces while Hermes thinks, instead of a quiet label.",
+    "description": "Runtime interface message ui.playful.thinking.indicator.hint"
   },
   "runtime_ui_policy": {
     "message": "Politique",
@@ -7424,7 +7568,7 @@
     "description": "Runtime interface message ui.prompt.snippet"
   },
   "runtime_ui_prompt_snippets": {
-    "message": "▤ Extraits d’invite...",
+    "message": "Extraits d’invite...",
     "description": "Runtime interface message ui.prompt.snippets"
   },
   "runtime_ui_property": {
@@ -8364,7 +8508,7 @@
     "description": "Runtime interface message ui.tab"
   },
   "runtime_ui_tab_screenshot": {
-    "message": "▣ Tab screenshot",
+    "message": "Tab screenshot",
     "description": "Runtime interface message ui.tab.screenshot"
   },
   "runtime_ui_tabs": {
@@ -8648,7 +8792,7 @@
     "description": "Runtime interface message ui.upload"
   },
   "runtime_ui_url": {
-    "message": "↗ URL...",
+    "message": "URL...",
     "description": "Runtime interface message ui.url"
   },
   "runtime_ui_url_0e2d9b07": {
@@ -8855,10 +8999,6 @@
     "message": "Sections de l'interface utilisateur Web",
     "description": "Runtime interface message ui.web.ui.sections"
   },
-  "runtime_ui_what_hermes_saw": {
-    "message": "CE QUE HERMES A VU",
-    "description": "Runtime interface message ui.what.hermes.saw"
-  },
   "runtime_ui_what_should_we_work_on": {
     "message": "Sur quoi devrions-nous travailler ?",
     "description": "Runtime interface message ui.what.should.we.work.on"
@@ -8955,6 +9095,26 @@
     "message": "Pas de copie locale du dépôt sur cette machine ?",
     "description": "Runtime interface message update.no_local_checkout"
   },
+  "runtime_voice_ask_cancelled_title": {
+    "message": "Question vocale annulée",
+    "description": "Runtime interface message voice.ask.cancelled.title"
+  },
+  "runtime_voice_ask_listening_detail": {
+    "message": "Posez votre question sur cette page. Une pause l’envoie ; Échap annule.",
+    "description": "Runtime interface message voice.ask.listening.detail"
+  },
+  "runtime_voice_ask_listening_title": {
+    "message": "À l’écoute",
+    "description": "Runtime interface message voice.ask.listening.title"
+  },
+  "runtime_voice_ask_no_speech_detail": {
+    "message": "Appuyez de nouveau sur le raccourci vocal et parlez dans les secondes qui suivent. Le journal de capture vocale dans Réglages > À propos montre ce qu’a fait le micro.",
+    "description": "Runtime interface message voice.ask.no_speech.detail"
+  },
+  "runtime_voice_ask_no_speech_title": {
+    "message": "Rien entendu",
+    "description": "Runtime interface message voice.ask.no_speech.title"
+  },
   "runtime_voice_browser_preview": {
     "message": "Mode vocal : solution de secours de reconnaissance vocale du navigateur\n\n{preview}",
     "description": "Runtime interface message voice.browser.preview"
@@ -8975,9 +9135,57 @@
     "message": "Impossible de capturer l’audio du microphone.",
     "description": "Runtime interface message voice.capture_error"
   },
+  "runtime_voice_monitor_unavailable_detail": {
+    "message": "L’indicateur de niveau n’est pas disponible dans ce panneau latéral. Cliquez à nouveau sur le micro pour arrêter et transcrire.",
+    "description": "Runtime interface message voice.monitor_unavailable.detail"
+  },
+  "runtime_voice_monitor_unavailable_title": {
+    "message": "Enregistrement",
+    "description": "Runtime interface message voice.monitor_unavailable.title"
+  },
   "runtime_voice_permission_blocked": {
     "message": "L'autorisation du microphone est bloquée pour Hermes Browser Extension.\n\nCliquez sur Ouvrir les paramètres du microphone, définissez le microphone sur Autoriser pour cette extension, revenez ici, puis cliquez à nouveau sur Démarrer la dictée.\n\n{error}",
     "description": "Runtime interface message voice.permission_blocked"
+  },
+  "runtime_voice_remember_hint": {
+    "message": "Dans Firefox, cochez « Se souvenir de cette décision » quand c’est demandé. Le micro du panneau latéral fonctionnera directement la prochaine fois.",
+    "description": "Runtime interface message voice.remember_hint"
+  },
+  "runtime_voice_reply_copy": {
+    "message": "Quand vous posez une question à la voix, avec Alt+Shift+H ou le micro, Hermes lit la réponse à voix haute.",
+    "description": "Runtime interface message voice.reply.copy"
+  },
+  "runtime_voice_reply_enable": {
+    "message": "Lire les réponses à voix haute quand je pose la question à la voix",
+    "description": "Runtime interface message voice.reply.enable"
+  },
+  "runtime_voice_reply_enable_hint": {
+    "message": "Utilise la voix de Hermes si le tableau de bord en a une, sinon celle du navigateur.",
+    "description": "Runtime interface message voice.reply.enable_hint"
+  },
+  "runtime_voice_reply_scope": {
+    "message": "Ce qui est lu",
+    "description": "Runtime interface message voice.reply.scope"
+  },
+  "runtime_voice_reply_scope_full": {
+    "message": "Réponse entière",
+    "description": "Runtime interface message voice.reply.scope_full"
+  },
+  "runtime_voice_reply_scope_full_hint": {
+    "message": "Tout sauf le code, les outils et la réflexion.",
+    "description": "Runtime interface message voice.reply.scope_full_hint"
+  },
+  "runtime_voice_reply_scope_opening": {
+    "message": "Début seulement",
+    "description": "Runtime interface message voice.reply.scope_opening"
+  },
+  "runtime_voice_reply_scope_opening_hint": {
+    "message": "Le premier paragraphe de la réponse.",
+    "description": "Runtime interface message voice.reply.scope_opening_hint"
+  },
+  "runtime_voice_reply_title": {
+    "message": "Réponses vocales",
+    "description": "Runtime interface message voice.reply.title"
   },
   "runtime_voice_settings_load_failed": {
     "message": "Impossible de charger les paramètres de l'extension.\n\n{error}",
@@ -8990,6 +9198,18 @@
   "runtime_voice_start_failed": {
     "message": "Impossible de démarrer la dictée vocale.\n\n{error}",
     "description": "Runtime interface message voice.start_failed"
+  },
+  "runtime_voice_trace_empty": {
+    "message": "Aucune tentative vocale pour l’instant.",
+    "description": "Runtime interface message voice.trace.empty"
+  },
+  "runtime_voice_trace_hint": {
+    "message": "Étapes de la dernière tentative de micro dans ce panneau. Aucun audio ni texte n’est conservé.",
+    "description": "Runtime interface message voice.trace.hint"
+  },
+  "runtime_voice_trace_title": {
+    "message": "Journal de capture vocale",
+    "description": "Runtime interface message voice.trace.title"
   },
   "runtime_voice_transcript_sent": {
     "message": "Transcription envoyée au panneau latéral Hermes :\n\n{transcript}",

@@ -25,6 +25,15 @@ import {
   sanitizeInlineDraftResult,
 } from './lib/inline-draft-policy.mjs';
 import { CONTEXT_CONSENT_STORAGE_KEY } from './lib/context-consent.mjs';
+import {
+  PANEL_INTENT_MESSAGE,
+  PANEL_INTENT_STORAGE_KEY,
+  QUICK_ASK_CLOSE_MESSAGE,
+  QUICK_ASK_PORT_NAME,
+  isPanelIntentCommand,
+  makePanelIntent,
+  panelIntentStorageArea,
+} from './lib/panel-intent.mjs';
 import { gateInlineDraftRequestContext } from './lib/inline-draft-consent.mjs';
 import { createHermesClient } from './lib/hermes-client.mjs';
 import { isLocalGatewayConnection, openHermesWebapp } from './lib/hermes-webapp.mjs';
@@ -1077,6 +1086,81 @@ function handleActionClick(tab) {
   return openHermesPanelFromGesture(tab);
 }
 browserApi.action.onClicked.addListener(handleActionClick);
+// Keyboard commands open the panel first, inside the listener and before any
+// await (the only moment the browser counts the key press as user input), then
+// leave the panel an intent: focus the chat box, or start a voice question.
+// open() never closes an open panel, unlike the toolbar button's toggle().
+// Firefox never gives an extension sidebar keyboard focus when it opens, but
+// it does focus a toolbar popup. Ctrl+Shift+H opens the quick-ask popup there.
+const QUICK_ASK_PAGE = 'quick-ask.html';
+let quickAskPort = null;
+
+browserApi.runtime.onConnect?.addListener?.((port) => {
+  if (port?.name !== QUICK_ASK_PORT_NAME) return;
+  quickAskPort = port;
+  port.onDisconnect.addListener(() => {
+    if (quickAskPort === port) quickAskPort = null;
+  });
+});
+
+// Second press while the popup shows: close the popup and the sidebar, the
+// way the old sidebar toggle closed it. close() runs before any await so
+// Firefox still counts the key press as user input.
+function closeQuickAskAndSidebar() {
+  const port = quickAskPort;
+  if (!port) return null;
+  quickAskPort = null;
+  try {
+    Promise.resolve(browserApi.sidebarAction?.close?.()).catch(() => {});
+  } catch (error) {
+    console.warn('[Hermes Browser] Shortcut could not close the sidebar:', error);
+  }
+  try {
+    port.postMessage({ type: QUICK_ASK_CLOSE_MESSAGE });
+  } catch {
+    /* the popup is already gone */
+  }
+  return Promise.resolve(true);
+}
+
+function openQuickAskPopup() {
+  const action = browserApi.action;
+  if (browserApi.sidePanel || !browserApi.sidebarAction || typeof action?.openPopup !== 'function' || typeof action?.setPopup !== 'function') return null;
+  try {
+    Promise.resolve(browserApi.sidebarAction.open()).catch(() => {});
+    action.setPopup({ popup: QUICK_ASK_PAGE });
+    const opening = action.openPopup();
+    return Promise.resolve(opening)
+      .catch((error) => {
+        console.warn('[Hermes Browser] Quick ask popup could not open:', error);
+        return false;
+      })
+      .finally(() => action.setPopup({ popup: '' }));
+  } catch (error) {
+    console.warn('[Hermes Browser] Quick ask popup could not open:', error);
+    action.setPopup({ popup: '' });
+    return null;
+  }
+}
+
+function handlePanelCommand(command, tab) {
+  if (!isPanelIntentCommand(command)) return undefined;
+  if (command === 'focus-chat') {
+    const closed = closeQuickAskAndSidebar();
+    if (closed) return closed;
+    const popup = openQuickAskPopup();
+    if (popup) return popup;
+  }
+  const opening = Promise.resolve(openHermesPanelFromGesture(tab)).catch((error) => {
+    console.warn('[Hermes Browser] Shortcut could not open the panel:', error);
+    return false;
+  });
+  const intent = makePanelIntent(command, { windowId: tab?.windowId });
+  const stored = Promise.resolve(panelIntentStorageArea(browserApi)?.set?.({ [PANEL_INTENT_STORAGE_KEY]: intent }))
+    .catch((error) => console.warn('[Hermes Browser] Shortcut intent could not be stored:', error));
+  return Promise.all([opening, stored]).then(() => browserApi.runtime.sendMessage({ type: PANEL_INTENT_MESSAGE, ...intent }).catch(() => undefined));
+}
+browserApi.commands?.onCommand?.addListener?.(handlePanelCommand);
 browserApi.contextMenus?.onClicked?.addListener?.((info, tab) => {
   return contextMenuController.handleClick(info, tab)
     .catch((error) => console.warn('[Hermes Browser] Context menu action failed:', error));

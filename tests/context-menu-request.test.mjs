@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
+import { contextMenuUrlDigest } from '../extension/lib/context-menu-config.mjs';
 import {
   buildContextMenuTurn,
   contextMenuRequestMatchesTab,
@@ -45,9 +46,10 @@ test('selection turns pin the clicked tab and attach selection without page-body
   assert.equal(turn.humanInput, 'Inspect this.');
   assert.deepEqual(turn.attachments, []);
   assert.equal(turn.capturePage, false);
-  assert.deepEqual(turn.context.activeTab, tab);
-  assert.deepEqual(turn.context.tabs, [tab]);
-  assert.deepEqual(turn.context.selectedTabs, [tab]);
+  const plainTab = { ...tab, active: false, pinned: false, audible: false };
+  assert.deepEqual(turn.context.activeTab, plainTab);
+  assert.deepEqual(turn.context.tabs, [plainTab]);
+  assert.deepEqual(turn.context.selectedTabs, [plainTab]);
   assert.deepEqual(turn.context.contextScope, {
     mode: 'pinned-tab',
     pinnedTabId: 17,
@@ -114,4 +116,23 @@ test('request target verification fails closed when the clicked tab, window, or 
   assert.equal(await contextMenuRequestMatchesTab(baseRequest, { ...tab, url: 'https://example.com/article?view=changed#top' }), false);
   assert.equal(await contextMenuRequestMatchesTab(baseRequest, { ...tab, id: 18 }), false);
   assert.equal(await contextMenuRequestMatchesTab(baseRequest, { ...tab, windowId: 10 }), false);
+});
+
+test('a Firefox tab with fields the context protocol refuses becomes a plain tab', async () => {
+  const pageUrl = 'https://example.com/article';
+  const request = {
+    version: 1, itemId: 'summarize', actionType: 'prompt', prompt: 'Summarize this page:', route: 'current', trigger: 'page',
+    selection: '', pageUrl, sourceUrlDigest: await contextMenuUrlDigest(pageUrl), tabId: 4, windowId: 2, frameId: 0,
+    createdAt: Date.now(), expiresAt: Date.now() + 60_000,
+  };
+  const firefoxTab = {
+    id: 4, windowId: 2, url: pageUrl, title: 'Article', active: true, pinned: false, audible: false,
+    sharingState: { camera: false, microphone: false, screen: undefined }, cookieStoreId: 'firefox-default', isInReaderMode: false,
+  };
+  const turn = await buildContextMenuTurn({ request, tab: firefoxTab });
+  assert.equal(turn.context.activeTab.sharingState, undefined);
+  assert.equal(turn.context.activeTab.windowId, 2);
+  assert.equal(turn.context.activeTab.url, pageUrl);
+  assert.doesNotThrow(() => JSON.stringify(turn.context.activeTab));
+  for (const value of Object.values(turn.context.activeTab)) assert.notEqual(value, undefined);
 });

@@ -549,8 +549,8 @@ test('background serializes concurrent lifecycle context-menu configuration', as
     assert.equal(typeof harness.startupHandler, 'function');
     await Promise.all([harness.installedHandler(), harness.startupHandler()]);
     assert.equal(harness.contextMenuRemoveAllCalls, 1, 'concurrent lifecycle events must share one configuration attempt');
-    assert.equal(harness.contextMenuCreateCalls.length, 7, 'one root and six child menus must be created exactly once');
-    assert.equal(new Set(harness.contextMenuCreateCalls.map((item) => item.id)).size, 7);
+    assert.equal(harness.contextMenuCreateCalls.length, 8, 'one root and seven child menus must be created exactly once');
+    assert.equal(new Set(harness.contextMenuCreateCalls.map((item) => item.id)).size, 8);
   } finally {
     globalThis.chrome = originalChrome;
   }
@@ -570,7 +570,7 @@ test('background retries context-menu configuration after a failed removal', asy
     await assert.rejects(harness.installedHandler(), /context menu removal failed/);
     await harness.startupHandler();
     assert.equal(harness.contextMenuRemoveAllCalls, 2, 'a failed attempt must not poison later lifecycle retries');
-    assert.equal(harness.contextMenuCreateCalls.length, 7);
+    assert.equal(harness.contextMenuCreateCalls.length, 8);
   } finally {
     globalThis.chrome = originalChrome;
   }

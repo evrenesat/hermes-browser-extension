@@ -1,5 +1,5 @@
 /* Generated from extension/lib/content-extraction-core.mjs, extension/lib/appearance-themes.mjs, extension/lib/site-adapters.mjs, extension/lib/inline-draft-policy.mjs, extension/lib/appearance-preferences.mjs, extension/lib/inline-assist-look.mjs, extension/lib/overlay-scrollbar.mjs, extension/lib/page-annotation-content.mjs. Do not edit directly. */
-/* extension/lib/content-extraction-core.mjs · SHA-256 62d0b33e7f417d7a */
+/* extension/lib/content-extraction-core.mjs · SHA-256 4052775b32a7ced3 */
 (function hermesContentExtractorRuntime(hermesGlobal) {
   'use strict';
 
@@ -740,6 +740,10 @@ function extractPageContent(document, options = {}) {
   // controlled by the site. All extracted strings must be treated as
   // attacker-controlled and escaped/sanitized before any DOM rendering.
   const maxTextChars = boundedInteger(options.maxTextChars, DEFAULT_MAX_TEXT_CHARS, 16, 200_000);
+  // Capture chunking: bounded full text for the companion plugin's capture
+  // upload. Computed only when requested (0 = disabled) and only when the
+  // page text was actually cut.
+  const maxCaptureChars = boundedInteger(options.maxCaptureChars, 0, 0, 2_000_000);
   const defaultEnvelopeChars = Math.max(DEFAULT_MAX_ENVELOPE_CHARS, maxTextChars + 12_000);
   const maxEnvelopeChars = boundedInteger(options.maxEnvelopeChars, defaultEnvelopeChars, 4_000, 220_000);
   const maxStructureChars = Math.min(
@@ -810,11 +814,20 @@ function extractPageContent(document, options = {}) {
       selected: best ? { tag: best.tag, hint: best.hint, score: best.score } : null,
     };
   }
-  return enforceExtractionEnvelopeBudget(result, maxEnvelopeChars);
+  const budgeted = enforceExtractionEnvelopeBudget(result, maxEnvelopeChars);
+  if (maxCaptureChars > 0 && clamped.truncated) {
+    const captureFull = normalizeReadableWhitespace(redactedText.text);
+    const captureText = captureFull.slice(0, maxCaptureChars);
+    if (captureText.length > clamped.text.length) {
+      budgeted.capture = { text: captureText, clipped: captureFull.length > maxCaptureChars };
+    }
+  }
+  return budgeted;
 }
 
 function collectPageContext(document, options = {}) {
   const maxTextChars = boundedInteger(options.maxTextChars, DEFAULT_MAX_TEXT_CHARS, 16, 200_000);
+  const maxCaptureChars = boundedInteger(options.maxCaptureChars, 0, 0, 2_000_000);
   const maxSelectedTextChars = boundedInteger(options.maxSelectedTextChars, Math.min(maxTextChars, 8_000), 16, 20_000);
   const defaultEnvelopeChars = Math.max(DEFAULT_MAX_ENVELOPE_CHARS, maxTextChars + 12_000);
   const maxEnvelopeChars = boundedInteger(options.maxEnvelopeChars, defaultEnvelopeChars, 4_000, 220_000);
@@ -823,6 +836,7 @@ function collectPageContext(document, options = {}) {
   const extraction = extractPageContent(document, {
     maxTextChars,
     maxEnvelopeChars,
+    maxCaptureChars,
     debug: Boolean(options.debug),
   });
   const metadata = extraction.metadata || {};
@@ -849,6 +863,7 @@ function collectPageContext(document, options = {}) {
         method: extraction.method,
         confidence: extraction.confidence,
         wordCount: extraction.content?.wordCount || 0,
+        originalChars: Math.max(0, Math.floor(Number(extraction.content?.originalChars) || 0)),
         truncated: Boolean(extraction.content?.truncated),
         redactionCount: (extraction.privacy?.redactionCount || 0) + selected.count,
       },
@@ -856,7 +871,13 @@ function collectPageContext(document, options = {}) {
     extraction: extractionBridgeSummary(extraction),
     capturedAt: extraction.capturedAt || new Date().toISOString(),
   };
-  return enforceContextBudget(context, maxContextChars);
+  const budgeted = enforceContextBudget(context, maxContextChars);
+  if (extraction.capture?.text && extraction.capture.text.length > budgeted.text.length) {
+    budgeted.captureText = extraction.capture.text;
+    budgeted.captureTotalChars = extraction.capture.text.length;
+    budgeted.captureClipped = Boolean(extraction.capture.clipped);
+  }
+  return budgeted;
 }
 
 const CONTENT_EXTRACTION_API = Object.freeze({
@@ -872,11 +893,18 @@ const CONTENT_EXTRACTION_API = Object.freeze({
   hermesGlobal.HermesContentExtractor = CONTENT_EXTRACTION_API;
 })(globalThis);
 
-/* extension/lib/appearance-themes.mjs · SHA-256 668c0366c68e7abe */
+/* extension/lib/appearance-themes.mjs · SHA-256 c8380c9ac2d30c63 */
 (function hermesAppearanceRuntime(hermesGlobal) {
   'use strict';
 
 const APPEARANCE_THEMES = Object.freeze([
+  {
+    value: 'calm',
+    name: 'Calm',
+    description: 'Neutral graphite and paper with a quiet blue accent',
+    preview: { bg: '#1b1b1e', panel: '#232327', text: '#e7e7ea', muted: '#9b9ba4', accent: '#7c93ff' },
+    previewLight: { bg: '#ffffff', panel: '#f6f6f8', text: '#1c1c21', muted: '#6a6a75', accent: '#3a5ad9' },
+  },
   {
     value: 'nous',
     name: 'Nous',
@@ -964,6 +992,10 @@ const APPEARANCE_THEMES = Object.freeze([
 ]);
 
 const INLINE_ASSIST_THEME_TOKENS = Object.freeze({
+  calm: Object.freeze({
+    dark: Object.freeze({ surface: '#1b1b1e', panel: '#232327', ink: '#e7e7ea', fg: '#e7e7ea', accent: '#7c93ff', primary: '#3a5ad9' }),
+    light: Object.freeze({ surface: '#ffffff', panel: '#f6f6f8', ink: '#1c1c21', fg: '#1c1c21', accent: '#3a5ad9', primary: '#3a5ad9' }),
+  }),
   nous: Object.freeze({
     dark: Object.freeze({ surface: '#082f67', panel: '#0a3572', ink: '#edf4ff', fg: '#f4f8ff', accent: '#8bb7ff', primary: '#0505e8' }),
     light: Object.freeze({ surface: '#0505e8', panel: '#ffffff', ink: '#0505e8', fg: '#f8faff', accent: '#dbe6ff', primary: '#0505e8' }),
@@ -1020,8 +1052,8 @@ function themePreviewForMode(theme, mode = DEFAULT_COLOR_MODE) {
   return (mode === 'light' && theme?.previewLight) || theme?.preview || {};
 }
 
-const DEFAULT_APPEARANCE_THEME = 'nous';
-const DEFAULT_COLOR_MODE = 'dark';
+const DEFAULT_APPEARANCE_THEME = 'calm';
+const DEFAULT_COLOR_MODE = 'system';
 const COLOR_MODES = Object.freeze(['light', 'dark', 'system']);
 
 function normalizeAppearanceTheme(value = DEFAULT_APPEARANCE_THEME) {
@@ -1060,6 +1092,20 @@ const APPEARANCE_RUNTIME_API = Object.freeze({
   resolveColorMode,
   resolveInlineAssistTheme,
 });
+
+// One-time move of an existing install onto the calm look. The fork changed
+// the defaults; installs that stored the old ones would otherwise keep the
+// retro theme and display font on the new layout. Runs once per install.
+const CALM_UI_MIGRATION_VERSION = 1;
+const RETRO_FONT_PROFILES = new Set(['signature', 'collapse']);
+
+function migrateToCalmAppearance(settings) {
+  if (!settings || typeof settings !== 'object') return { settings, changed: false };
+  if (Number(settings.calmUiMigration) >= CALM_UI_MIGRATION_VERSION) return { settings, changed: false };
+  const next = { ...settings, calmUiMigration: CALM_UI_MIGRATION_VERSION, appearanceTheme: DEFAULT_APPEARANCE_THEME };
+  if (!settings.fontProfile || RETRO_FONT_PROFILES.has(settings.fontProfile)) next.fontProfile = 'system-sans';
+  return { settings: next, changed: true };
+}
 
   hermesGlobal.HermesAppearance = APPEARANCE_RUNTIME_API;
 })(globalThis);
@@ -3341,7 +3387,7 @@ const INLINE_DRAFT_API = Object.freeze({
   hermesGlobal.HermesInlineDraft = INLINE_DRAFT_API;
 })(globalThis);
 
-/* extension/lib/appearance-preferences.mjs · SHA-256 6a50d76677377924 */
+/* extension/lib/appearance-preferences.mjs · SHA-256 2617b6065bf295ea */
 (function hermesAppearancePreferencesRuntime(hermesGlobal) {
   'use strict';
 
@@ -3384,9 +3430,9 @@ const FONT_PROFILES = Object.freeze([
   'custom-local',
 ]);
 
-const FONT_PROFILE_DEFAULT = 'signature';
+const FONT_PROFILE_DEFAULT = 'system-sans';
 
-const SYSTEM_SANS_STACK = '-apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif';
+const SYSTEM_SANS_STACK = '-apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif';
 const HIGH_LEGIBILITY_STACK = 'Verdana, Tahoma, Arial, sans-serif';
 const MONO_STACK = 'var(--hermes-font-mono)';
 const PROFILE_STACKS = Object.freeze({
@@ -4155,7 +4201,7 @@ const OVERLAY_SCROLLBAR_API = Object.freeze({
   hermesGlobal.HermesOverlayScrollbar = OVERLAY_SCROLLBAR_API;
 })(globalThis);
 
-/* extension/lib/page-annotation-content.mjs · SHA-256 b97ab46ad11b8032 */
+/* extension/lib/page-annotation-content.mjs · SHA-256 eddb825bc423cdb8 */
 (function hermesPageAnnotationRuntime(hermesGlobal) {
   'use strict';
 
@@ -4586,7 +4632,7 @@ function hidePageCommentCard(document) {
 }
 
 function resolvePageCommentCardTheme(settings = {}) {
-  const theme = String(settings.appearanceTheme || 'nous').toLowerCase();
+  const theme = String(settings.appearanceTheme || 'calm').toLowerCase();
   const mode = String(settings.colorMode || 'dark').toLowerCase() === 'light' ? 'light' : 'dark';
   if (theme === 'mono' && mode === 'dark') {
     return { bg: '#171717', field: '#111111', fg: '#f1f1f1', muted: 'rgba(241,241,241,0.62)', border: 'rgba(229,229,229,0.44)', primary: '#e5e5e5', primaryFg: '#111111', font: 'ui-sans-serif, system-ui, sans-serif' };

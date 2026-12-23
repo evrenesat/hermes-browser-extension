@@ -58,6 +58,14 @@ const DEFAULT_CONTEXT_MENU_CONFIG = Object.freeze({
       action: Object.freeze({ type: CONTEXT_MENU_ACTION_TYPES.PROMPT, prompt: 'Explain this selected text clearly:' }),
     }),
     Object.freeze({
+      id: 'hermes-browser-summarize-page',
+      title: 'Summarize this page',
+      titleKey: 'actions.default.summarize_page',
+      enabled: true,
+      contexts: Object.freeze(['page']),
+      action: Object.freeze({ type: CONTEXT_MENU_ACTION_TYPES.PROMPT, prompt: 'Summarize this page in a few clear paragraphs. Call out the main purpose, key points and conclusions.' }),
+    }),
+    Object.freeze({
       id: 'hermes-browser-improve-editable',
       title: 'Improve selected text',
       titleKey: 'ui.improve.selected.text',

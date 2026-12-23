@@ -342,9 +342,16 @@ export const BROWSER_CAPABILITY_ROWS = Object.freeze([
   row(
     'menus.sidebar-shortcut',
     'menus',
-    'Sidebar shortcut: Ctrl+Shift+H',
-    cell(S.UNAVAILABLE, C.BROWSER_API, 'Chromium has no sidebar command, so the manifest entry registers nothing there.', 'Use Alt+H.', K.RUN),
-    cell(S.SUPPORTED, C.BROWSER_API, 'Ctrl+Shift+H (Command+Shift+H on macOS) opens the sidebar.', '', K.RUN),
+    'Chat shortcut: Ctrl+Shift+H',
+    cell(S.SUPPORTED, C.BROWSER_API, 'Ctrl+Shift+H (Command+Shift+H on macOS) opens the side panel and puts the cursor in the chat box. Change it on the browser extension shortcuts page.', '', K.RUN),
+    cell(S.SUPPORTED, C.BROWSER_API, 'Ctrl+Shift+H (Command+Shift+H on macOS) opens a quick-ask popup with the cursor in it, because Firefox never gives an extension sidebar keyboard focus. Enter sends to the sidebar chat; Tab reaches the actions.', '', K.RUN),
+  ),
+  row(
+    'menus.voice-shortcut',
+    'menus',
+    'Voice question shortcut: Alt+Shift+H',
+    cell(S.SUPPORTED, C.BROWSER_API, 'Alt+Shift+H opens the side panel and starts listening; a pause sends the question.'),
+    cell(S.SUPPORTED, C.BROWSER_API, 'Alt+Shift+H opens the sidebar and starts listening; a pause sends the question. The first time, Firefox asks for the mic in a Hermes tab.'),
   ),
 ]);
 

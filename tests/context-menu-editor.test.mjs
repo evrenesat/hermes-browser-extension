@@ -2,186 +2,205 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parseHTML } from 'linkedom';
 
-import { cloneDefaultContextMenuConfig as defaultContextMenuConfig } from '../extension/lib/context-menu-config.mjs';
-import { createContextMenuEditor } from '../extension/lib/context-menu-editor.mjs';
+import {
+  applyContextMenuConfigMutation,
+  cloneDefaultContextMenuConfig as defaultContextMenuConfig,
+} from '../extension/lib/context-menu-config.mjs';
+import { CONTEXT_MENU_PROMPT_ROWS, createContextMenuEditor } from '../extension/lib/context-menu-editor.mjs';
+
+const ASK = 'hermes-browser-ask-selection';
+const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 function harness({
   translate = (_key, fallback) => fallback,
-  mutate = async () => defaultContextMenuConfig(),
+  mutate = null,
 } = {}) {
   const { document, Event } = parseHTML('<!doctype html><html><body><div id="editor"></div></body></html>');
   const mutations = [];
+  let config = defaultContextMenuConfig();
   const editor = createContextMenuEditor({
     root: document.getElementById('editor'),
-    config: defaultContextMenuConfig(),
+    config,
     translate,
     createId: () => 'custom-action',
     mutate: async (mutation) => {
       mutations.push(mutation);
-      return mutate(mutation);
+      if (mutate) return mutate(mutation);
+      config = applyContextMenuConfigMutation(config, mutation);
+      return config;
     },
   });
-  return { document, Event, editor, mutations };
+  const $ = (selector) => document.querySelector(selector);
+  const $$ = (selector) => [...document.querySelectorAll(selector)];
+  const click = (node) => node.dispatchEvent(new Event('click'));
+  const change = (node, value) => {
+    if (value !== undefined) node.value = value;
+    node.dispatchEvent(new Event('change'));
+  };
+  const key = (node, init) => {
+    const event = new Event('keydown', { bubbles: true, cancelable: true });
+    Object.assign(event, init);
+    node.dispatchEvent(event);
+    return event;
+  };
+  return { document, Event, editor, mutations, $, $$, click, change, key };
 }
 
-test('shared editor renders aligned Hermes switches, icon controls, and context cards', () => {
-  const { document } = harness();
-  const cards = document.querySelectorAll('.context-menu-editor-card');
-  assert.equal(cards.length, 6);
-  assert.equal(document.querySelectorAll('.context-menu-editor-card-toggle').length, 6);
-  assert.equal(document.querySelectorAll('.context-menu-editor-card-body:not([hidden])').length, 1);
-  assert.equal(cards[1].querySelector('.context-menu-editor-controls').hidden, true);
-  const first = cards[0];
-  assert.ok(first.querySelector('.context-menu-editor-card-header > .context-menu-enabled-control.hermes-switch'));
-  assert.ok(first.querySelector('.hermes-switch-input[type="checkbox"]'));
-  assert.equal(first.querySelectorAll('.context-menu-icon-button').length, 3);
-  assert.equal(first.querySelectorAll('.context-menu-context-option').length, 7);
-  for (const option of first.querySelectorAll('.context-menu-context-option')) {
-    assert.ok(option.matches('label'));
-    assert.ok(option.querySelector('.context-menu-context-input[type="checkbox"]'));
-    assert.ok(option.querySelector('.context-menu-context-label'));
-  }
-  assert.ok(document.querySelector('.context-menu-editor-add.button-secondary'));
-  assert.ok(document.querySelector('.context-menu-editor-restore.button-ghost'));
+test('the list shows one compact row per action with title, contexts and a switch', () => {
+  const { $$ } = harness();
+  const rows = $$('.context-menu-editor-row');
+  assert.equal(rows.length, defaultContextMenuConfig().items.length);
+  const first = rows[0];
+  assert.equal(first.dataset.itemId, ASK);
+  assert.equal(first.querySelector('.context-menu-editor-row-title').textContent, 'Ask Hermes about this selection');
+  assert.equal(first.querySelector('.context-menu-editor-row-meta').textContent, 'Selection');
+  assert.ok(first.querySelector('.hermes-switch-input[data-field="enabled"]'));
+  assert.equal(first.querySelector('[data-field="title"]'), null, 'no form fields in the list');
+  const inline = rows.find((row) => row.dataset.itemId === 'hermes-browser-improve-editable');
+  assert.match(inline.querySelector('.context-menu-editor-row-meta').textContent, /^Improve inline · Editable field$/);
 });
 
-test('shared editor emits targeted mutations instead of whole-settings snapshots', async () => {
-  const { document, Event, mutations } = harness();
-  const title = document.querySelector('[data-item-id="hermes-browser-ask-selection"] [data-field="title"]');
-  title.value = 'Ask Roxas';
-  title.dispatchEvent(new Event('change'));
-  await new Promise((resolve) => setTimeout(resolve, 0));
-  assert.deepEqual(mutations[0], {
-    type: 'update',
-    id: 'hermes-browser-ask-selection',
-    patch: { title: 'Ask Roxas', titleKey: '' },
-  });
+test('opening a row shows one full-width form with a large prompt box and context chips', () => {
+  const { $, $$, click } = harness();
+  click($(`[data-item-id="${ASK}"] .context-menu-editor-row-open`));
+  const detail = $('.context-menu-editor-detail');
+  assert.equal(detail.dataset.itemId, ASK);
+  assert.equal($$('.context-menu-editor-row').length, 0, 'the list is replaced, not stacked');
+  assert.equal($('[data-field="title"]').value, 'Ask Hermes about this selection');
+  assert.equal($('[data-field="prompt"]').rows, CONTEXT_MENU_PROMPT_ROWS);
+  assert.equal($('.context-menu-editor-counter').textContent, `${$('[data-field="prompt"]').value.length} / 2000`);
+  const chips = $$('.context-menu-context-chip');
+  assert.equal(chips.length, 7);
+  assert.deepEqual(chips.filter((chip) => chip.getAttribute('aria-pressed') === 'true').map((chip) => chip.dataset.context), ['selection']);
+  click($('.context-menu-editor-back'));
+  assert.ok($('.context-menu-editor-list'), 'back returns to the list');
 });
 
-test('shared editor blocks empty prompt updates with a row-level localized error', async () => {
-  const { document, Event, mutations } = harness();
-  const prompt = document.querySelector('[data-item-id="hermes-browser-ask-selection"] [data-field="prompt"]');
-  prompt.value = '   ';
-  prompt.dispatchEvent(new Event('change'));
-  await new Promise((resolve) => setTimeout(resolve, 0));
+test('fields save targeted mutations, never whole-settings snapshots', async () => {
+  const { $, click, change, mutations } = harness();
+  click($(`[data-item-id="${ASK}"] .context-menu-editor-row-open`));
+  change($('[data-field="title"]'), 'Ask quickly');
+  await settle();
+  change($('[data-field="prompt"]'), 'Explain this briefly:');
+  await settle();
+  click($('.context-menu-context-chip[data-context="page"]'));
+  await settle();
+  assert.deepEqual(mutations, [
+    { type: 'update', id: ASK, patch: { title: 'Ask quickly', titleKey: '' } },
+    { type: 'update', id: ASK, patch: { action: { type: 'prompt', prompt: 'Explain this briefly:' } } },
+    { type: 'update', id: ASK, patch: { contexts: ['selection', 'page'] } },
+  ]);
+  assert.equal($('.context-menu-editor-detail').dataset.itemId, ASK, 'stays on the open action after saving');
+  assert.equal($('.context-menu-context-chip[data-context="page"]').getAttribute('aria-pressed'), 'true');
+});
+
+test('empty title or prompt and an empty context set are refused with a visible error', async () => {
+  const { $, click, change, mutations } = harness();
+  click($(`[data-item-id="${ASK}"] .context-menu-editor-row-open`));
+  change($('[data-field="prompt"]'), '   ');
+  await settle();
+  assert.equal($('.context-menu-editor-error').hidden, false);
+  assert.match($('.context-menu-editor-error').textContent, /Prompt is required/);
+  click($('.context-menu-context-chip[data-context="selection"]'));
+  await settle();
+  assert.match($('.context-menu-editor-error').textContent, /Choose at least one context/);
   assert.equal(mutations.length, 0);
-  const error = document.querySelector('[data-item-id="hermes-browser-ask-selection"] .context-menu-editor-error');
-  assert.equal(error.hidden, false);
-  assert.match(error.textContent, /Prompt is required/);
 });
 
-test('shared editor keeps context validation visible and restores the last valid selection', async () => {
-  const { document, Event, mutations } = harness();
-  const card = document.querySelector('[data-item-id="hermes-browser-ask-selection"]');
-  const contexts = card.querySelectorAll('.context-menu-context-input');
-  const previousSelection = Array.from(contexts).filter((context) => context.checked).map((context) => context.value);
-  for (const context of contexts) context.checked = false;
-  contexts[0].dispatchEvent(new Event('change', { bubbles: true }));
-  await new Promise((resolve) => setTimeout(resolve, 0));
+test('inline actions only allow the editable context', () => {
+  const { $, $$, click } = harness();
+  click($('[data-item-id="hermes-browser-improve-editable"] .context-menu-editor-row-open'));
+  const enabled = $$('.context-menu-context-chip').filter((chip) => !chip.disabled).map((chip) => chip.dataset.context);
+  assert.deepEqual(enabled, ['editable']);
+  assert.equal($('.context-menu-editor-prompt-field').hidden, true);
+});
 
+test('row switches and Alt+arrow keys save without opening the action', async () => {
+  const { $, change, key, mutations } = harness();
+  change($(`[data-item-id="${ASK}"] .hermes-switch-input`), undefined);
+  await settle();
+  const second = $('[data-item-id="hermes-browser-summarize-selection"] .context-menu-editor-row-open');
+  key(second, { key: 'ArrowUp', altKey: true });
+  await settle();
+  const first = $(".context-menu-editor-row .context-menu-editor-row-open");
+  const ignored = key(first, { key: 'ArrowUp', altKey: true });
+  await settle();
+  assert.equal(ignored.defaultPrevented, true);
+  assert.deepEqual(mutations, [
+    { type: 'update', id: ASK, patch: { enabled: true } },
+    { type: 'move', id: 'hermes-browser-summarize-selection', offset: -1 },
+  ]);
+  assert.equal($('.context-menu-editor-row').dataset.itemId, 'hermes-browser-summarize-selection');
+});
+
+test('move buttons emit the controller offset contract', async () => {
+  const { $, click, mutations } = harness();
+  const row = $(`[data-item-id="${ASK}"]`);
+  const [up, down] = row.querySelectorAll('.context-menu-icon-button');
+  assert.equal(up.disabled, true, 'the first row cannot move up');
+  click(down);
+  await settle();
+  assert.deepEqual(mutations, [{ type: 'move', id: ASK, offset: 1 }]);
+});
+
+test('delete needs a second click and then returns to the list', async () => {
+  const { $, click, mutations, editor } = harness();
+  click($(`[data-item-id="${ASK}"] .context-menu-editor-row-open`));
+  click($('.context-menu-editor-delete'));
   assert.equal(mutations.length, 0);
-  const error = card.querySelector('.context-menu-editor-error');
-  assert.equal(error.hidden, false);
-  assert.match(error.textContent, /Choose at least one context/);
-  assert.deepEqual(
-    Array.from(contexts).filter((context) => context.checked).map((context) => context.value),
-    previousSelection,
-  );
+  assert.match($('.context-menu-editor-delete').textContent, /Click again to delete/);
+  click($('.context-menu-editor-delete'));
+  await settle();
+  assert.deepEqual(mutations, [{ type: 'remove', id: ASK }]);
+  assert.ok($('.context-menu-editor-list'));
+  assert.equal($(`[data-item-id="${ASK}"]`), null);
+  editor.destroy();
 });
 
-test('shared editor rerenders application-owned copy when the locale changes', () => {
-  const { document, editor } = harness();
-  editor.setTranslator((key, fallback) => ({
-    'ui.context.menu.editor.add': '添加操作',
-    'ui.context.menu.editor.restore': '恢复默认值',
-    'ui.context.menu.editor.enabled': '已启用',
-  }[key] || fallback));
-  assert.equal(document.querySelector('.context-menu-editor-add').textContent, '添加操作');
-  assert.equal(document.querySelector('.context-menu-editor-restore').textContent, '恢复默认值');
-  assert.equal(document.querySelector('.context-menu-enabled-label').textContent, '已启用');
+test('Add action creates the item and opens it', async () => {
+  const { $, click, mutations } = harness();
+  click($('.context-menu-editor-add'));
+  await settle();
+  assert.equal(mutations[0].type, 'add');
+  assert.equal(mutations[0].item.id, 'custom-action');
+  assert.equal($('.context-menu-editor-detail').dataset.itemId, 'custom-action');
+  assert.equal($('[data-field="title"]').value, 'New action');
 });
 
-test('shared editor preserves an intentional empty configuration and offers recovery actions', () => {
-  const { document, editor } = harness();
-  editor.setConfig({ version: 1, revision: 9, items: [] });
-  assert.equal(document.querySelectorAll('.context-menu-editor-card').length, 0);
-  assert.equal(document.querySelector('.context-menu-editor-empty').hidden, false);
-  assert.ok(document.querySelector('.context-menu-editor-add'));
-  assert.ok(document.querySelector('.context-menu-editor-restore'));
-});
-
-test('shared editor keeps only one action expanded at a time', () => {
-  const { document, Event } = harness();
-  const toggles = document.querySelectorAll('.context-menu-editor-card-toggle');
-  toggles[1].dispatchEvent(new Event('click'));
-  const bodies = document.querySelectorAll('.context-menu-editor-card-body');
-  assert.equal(bodies[0].hidden, true);
-  assert.equal(bodies[1].hidden, false);
-  assert.equal(document.querySelectorAll('.context-menu-editor-card-body:not([hidden])').length, 1);
-});
-
-test('shared editor move controls emit the controller offset contract', async () => {
-  const { document, Event, mutations } = harness();
-  document.querySelector('[data-item-id="hermes-browser-ask-selection"] .context-menu-icon-button:not(:disabled)')
-    .dispatchEvent(new Event('click'));
-  await new Promise((resolve) => setTimeout(resolve, 0));
-  assert.deepEqual(mutations[0], {
-    type: 'move',
-    id: 'hermes-browser-ask-selection',
-    offset: 1,
-  });
-});
-
-test('shared editor clears a failed-save banner as soon as the user retries', async () => {
-  let attempt = 0;
-  let finishRetry;
-  const retry = new Promise((resolve) => { finishRetry = resolve; });
-  const { document, Event } = harness({
+test('a failed save shows the reason and clears when the user tries again', async () => {
+  let fail = true;
+  const { $, click, change } = harness({
     mutate: async () => {
-      attempt += 1;
-      if (attempt === 1) throw new Error('Context-menu settings could not be saved.');
-      return retry;
+      if (fail) throw new Error('Browser menu permission was revoked.');
+      return defaultContextMenuConfig();
     },
   });
-
-  let title = document.querySelector('[data-item-id="hermes-browser-ask-selection"] [data-field="title"]');
-  title.value = 'First failed title';
-  title.dispatchEvent(new Event('change'));
-  await new Promise((resolve) => setTimeout(resolve, 0));
-
-  let status = document.querySelector('.context-menu-editor-status');
-  assert.equal(status.hidden, false);
-  assert.ok(status.classList.contains('error'));
-
-  title = document.querySelector('[data-item-id="hermes-browser-ask-selection"] [data-field="title"]');
-  title.value = 'Retry title';
-  title.dispatchEvent(new Event('change'));
-  status = document.querySelector('.context-menu-editor-status');
-  assert.equal(status.hidden, true, 'the stale failure must clear before the retry completes');
-
-  finishRetry(defaultContextMenuConfig());
-  await new Promise((resolve) => setTimeout(resolve, 0));
-  assert.equal(document.querySelector('.context-menu-editor-status').classList.contains('error'), false);
+  click($(`[data-item-id="${ASK}"] .context-menu-editor-row-open`));
+  change($('[data-field="title"]'), 'Rejected');
+  await settle();
+  assert.equal($('.context-menu-editor-status.error').hidden, false);
+  assert.match($('.context-menu-editor-status').textContent, /permission was revoked/);
+  fail = false;
+  change($('[data-field="title"]'), 'Accepted');
+  await settle();
+  assert.equal($('.context-menu-editor-status.error'), null);
+  click($('.context-menu-editor-back'));
+  assert.equal($('.context-menu-editor-status').hidden, true, 'navigation clears the banner');
 });
 
-test('shared editor clears a failed-save banner on row navigation and external config sync', async () => {
-  const { document, Event, editor } = harness({
-    mutate: async () => { throw new Error('Context-menu settings could not be saved.'); },
-  });
-  let title = document.querySelector('[data-item-id="hermes-browser-ask-selection"] [data-field="title"]');
-  title.value = 'Rejected title';
-  title.dispatchEvent(new Event('change'));
-  await new Promise((resolve) => setTimeout(resolve, 0));
+test('external config sync keeps the open action and refreshes its fields', () => {
+  const { $, click, editor } = harness();
+  click($(`[data-item-id="${ASK}"] .context-menu-editor-row-open`));
+  const next = applyContextMenuConfigMutation(defaultContextMenuConfig(), { type: 'update', id: ASK, patch: { title: 'Changed elsewhere', titleKey: '' } });
+  editor.setConfig(next);
+  assert.equal($('[data-field="title"]').value, 'Changed elsewhere');
+  editor.setConfig(applyContextMenuConfigMutation(next, { type: 'remove', id: ASK }));
+  assert.ok($('.context-menu-editor-list'), 'a removed open action falls back to the list');
+});
 
-  document.querySelectorAll('.context-menu-editor-card-toggle')[1].dispatchEvent(new Event('click'));
-  assert.equal(document.querySelector('.context-menu-editor-status').hidden, true);
-
-  title = document.querySelector('[data-item-id="hermes-browser-summarize-selection"] [data-field="title"]');
-  title.value = 'Another rejected title';
-  title.dispatchEvent(new Event('change'));
-  await new Promise((resolve) => setTimeout(resolve, 0));
-  assert.equal(document.querySelector('.context-menu-editor-status').hidden, false);
-
-  editor.setConfig(defaultContextMenuConfig());
-  assert.equal(document.querySelector('.context-menu-editor-status').hidden, true);
+test('application-owned copy follows the locale', () => {
+  const { $, editor } = harness();
+  editor.setTranslator((key, fallback) => (key === 'ui.ask.hermes.about.this.selection' ? 'Hermes fragen' : key === 'ui.context.menu.editor.add' ? 'Aktion hinzufügen' : fallback));
+  assert.equal($(`[data-item-id="${ASK}"] .context-menu-editor-row-title`).textContent, 'Hermes fragen');
+  assert.equal($('.context-menu-editor-add').textContent, 'Aktion hinzufügen');
 });

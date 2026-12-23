@@ -11,6 +11,7 @@ export const SETTINGS_PANES = Object.freeze([
   'sessions',
   'permissions',
   'assist',
+  'actions',
   'voice',
   'about',
 ]);

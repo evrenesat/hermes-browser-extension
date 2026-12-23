@@ -446,3 +446,216 @@ test('page text cannot close the untrusted-context block or forge a user request
   assert.match(prompt, /USER_REQUEST_START\nSummarize this\nUSER_REQUEST_END/);
   assert.match(prompt, /UNTRUSTED_BROWSER_CONTEXT_END$/);
 });
+test('full-depth page text uses the envelope page-text budget and reports extractor truncation', () => {
+  const originalChars = 45_000;
+  const envelope = buildBrowserTurnEnvelope({
+    humanInput: 'why?',
+    activeTab: { id: 7, title: 'Thread', url: 'https://old.reddit.com/r/LocalLLaMA/comments/abc/' },
+    tabs: [{ id: 7, active: true, title: 'Thread', url: 'https://old.reddit.com/r/LocalLLaMA/comments/abc/' }],
+    pageContext: {
+      text: 'x'.repeat(originalChars),
+      meta: {
+        extraction: {
+          schema: 'hermes.browser.extraction.v1',
+          version: '1.0.0',
+          method: 'candidate-reader',
+          confidence: 0.98,
+          wordCount: 7_500,
+          truncated: true,
+          redactionCount: 0,
+          originalChars,
+        },
+      },
+    },
+    settings: { ...BASE_SETTINGS, contextDepth: 'full' },
+  });
+  const page = envelope.browser_context.payload.pageContext;
+  assert.equal(page.text.length, BROWSER_CONTEXT_TURN_BUDGETS.pageTextChars);
+  assert.equal(page.extraction.truncated, true);
+  assert.equal(page.extraction.originalChars, originalChars);
+  assert.equal(envelope.source_receipt.truncation.any, true);
+  assert.equal(
+    envelope.source_receipt.truncation.sources['browser.page_text_extractor'],
+    originalChars - BROWSER_CONTEXT_TURN_BUDGETS.pageTextChars,
+  );
+  assert.ok(envelope.source_receipt.budgets.serialized_chars <= BROWSER_CONTEXT_TURN_BUDGETS.totalSerializedChars);
+});
+
+test('page-text truncation stays visible in the What Hermes saw receipt', () => {
+  const receipt = buildBrowserContextReceipt({
+    context: {
+      contextScope: { mode: 'follow-active' },
+      activeTab: { id: 7, title: 'Thread', url: 'https://old.reddit.com/r/LocalLLaMA/comments/abc/' },
+      pageContext: {
+        text: 'y'.repeat(40_000),
+        extraction: {
+          schema: 'hermes.browser.extraction.v1',
+          version: '1.0.0',
+          method: 'candidate-reader',
+          confidence: 0.98,
+          wordCount: 7_500,
+          truncated: true,
+          redactionCount: 0,
+          originalChars: 45_000,
+        },
+      },
+      tabs: [],
+    },
+    attachments: [],
+    settings: { includePageText: true, includeSelectedText: false },
+  });
+  const item = receipt.items.find((row) => row.label === 'Page text truncated');
+  assert.ok(item, 'receipt should surface page-text truncation');
+  assert.match(item.value, /5,000 chars omitted/);
+});test('capture block: full capture text derives the delivered head and never serializes', () => {
+  const captureText = 'z'.repeat(45_000);
+  const envelope = buildBrowserTurnEnvelope({
+    humanInput: 'summarize the whole thread',
+    activeTab: { id: 7, title: 'Thread', url: 'https://old.reddit.com/r/LocalLLaMA/comments/abc/' },
+    tabs: [{ id: 7, active: true, title: 'Thread', url: 'https://old.reddit.com/r/LocalLLaMA/comments/abc/' }],
+    pageContext: {
+      text: 'z'.repeat(40_000) + ' [truncated]',
+      captureText,
+      capture: { id: 'ca' + 'p'.repeat(30), totalChars: 45_000, deliveredChars: 40_000, chunkChars: 24_000 },
+      meta: {
+        extraction: {
+          schema: 'hermes.browser.extraction.v1',
+          version: '1.0.0',
+          method: 'candidate-reader',
+          confidence: 0.98,
+          wordCount: 7_500,
+          truncated: true,
+          redactionCount: 0,
+          originalChars: 45_000,
+        },
+      },
+    },
+    settings: { ...BASE_SETTINGS, contextDepth: 'full' },
+  });
+  const page = envelope.browser_context.payload.pageContext;
+  assert.equal(page.text, 'z'.repeat(40_000));
+  assert.deepEqual(page.capture, {
+    id: 'ca' + 'p'.repeat(30),
+    totalChars: 45_000,
+    deliveredChars: 40_000,
+    chunkChars: 24_000,
+  });
+  assert.doesNotMatch(JSON.stringify(envelope), /captureText/);
+  assert.ok(envelope.source_receipt.budgets.serialized_chars <= BROWSER_CONTEXT_TURN_BUDGETS.totalSerializedChars);
+});
+
+test('capture block: no block when the page fits or the id is missing', () => {
+  const short = {
+    humanInput: 'hi',
+    activeTab: { id: 7, title: 'Page', url: 'https://example.com/' },
+    pageContext: { text: 'short page', captureText: 'short page', capture: { id: 'cap123', totalChars: 10, deliveredChars: 10, chunkChars: 24_000 } },
+    settings: { ...BASE_SETTINGS, contextDepth: 'full' },
+  };
+  const fitted = buildBrowserTurnEnvelope(short);
+  assert.equal(fitted.browser_context.payload.pageContext.capture, null);
+  assert.equal(fitted.browser_context.payload.pageContext.text, 'short page');
+
+  const noId = buildBrowserTurnEnvelope({
+    ...short,
+    pageContext: { text: 'q'.repeat(45_000), captureText: 'q'.repeat(45_000) },
+  });
+  assert.equal(noId.browser_context.payload.pageContext.capture, null);
+});
+
+test('capture block: excluded from the payload hash', () => {
+  const base = {
+    activeTab: { id: 1, title: 'Thread', url: 'https://old.reddit.com/r/LocalLLaMA/comments/abc/' },
+    selectedTabs: [],
+    pageContext: { text: 'w'.repeat(45_000), captureText: 'w'.repeat(45_000) },
+    settings: { ...BASE_SETTINGS, contextDepth: 'full' },
+  };
+  const withId = browserContextPayloadHash({
+    ...base,
+    pageContext: { ...base.pageContext, capture: { id: 'capture-one', totalChars: 45_000, deliveredChars: 40_000, chunkChars: 24_000 } },
+  });
+  const withOtherId = browserContextPayloadHash({
+    ...base,
+    pageContext: { ...base.pageContext, capture: { id: 'capture-two', totalChars: 45_000, deliveredChars: 40_000, chunkChars: 24_000 } },
+  });
+  const without = browserContextPayloadHash(base);
+  assert.equal(withId, withOtherId);
+  assert.equal(withId, without);
+});
+
+test('capture block: oversized capture text is bounded and long ids clamp', () => {
+  const envelope = buildBrowserTurnEnvelope({
+    humanInput: 'hi',
+    activeTab: { id: 7, title: 'Page', url: 'https://example.com/' },
+    pageContext: {
+      text: 'k'.repeat(45_000),
+      captureText: 'k'.repeat(600_000),
+      capture: { id: 'x'.repeat(200), totalChars: 600_000, deliveredChars: 40_000, chunkChars: 24_000 },
+    },
+    settings: { ...BASE_SETTINGS, contextDepth: 'full' },
+  });
+  const page = envelope.browser_context.payload.pageContext;
+  assert.equal(page.capture.id, 'x'.repeat(64));
+  assert.equal(page.capture.totalChars, 512_000);
+  assert.equal(page.text, 'k'.repeat(40_000));
+  assert.ok(envelope.source_receipt.budgets.serialized_chars <= BROWSER_CONTEXT_TURN_BUDGETS.totalSerializedChars);
+});test('capture block: the envelope reducer keeps deliveredChars in sync when it cuts the page text', () => {
+  const envelope = buildBrowserTurnEnvelope({
+    humanInput: 'y'.repeat(6_000),
+    activeTab: { id: 7, title: 'Thread', url: 'https://old.reddit.com/r/LocalLLaMA/comments/abc/' },
+    tabs: [{ id: 7, active: true, title: 'Thread', url: 'https://old.reddit.com/r/LocalLLaMA/comments/abc/' }],
+    pageContext: {
+      text: 'z'.repeat(45_000),
+      captureText: 'z'.repeat(45_000),
+      selectedText: 's'.repeat(6_000),
+      youtubeTranscript: 't'.repeat(6_000),
+      capture: { id: 'c'.repeat(32), totalChars: 45_000, deliveredChars: 40_000, chunkChars: 24_000 },
+    },
+    settings: { ...BASE_SETTINGS, contextDepth: 'full' },
+  });
+  const page = envelope.browser_context.payload.pageContext;
+  // With a max human input the serialized envelope overflows the 48k budget;
+  // the reducer cuts the page text and the capture block must track the cut.
+  const delivered = page.text.length;
+  assert.ok(delivered < 40_000, 'the reducer actually cut the page text');
+  assert.equal(page.capture.deliveredChars, delivered);
+  assert.ok(envelope.source_receipt.truncation.any);
+  assert.ok(envelope.source_receipt.budgets.serialized_chars <= BROWSER_CONTEXT_TURN_BUDGETS.totalSerializedChars);
+});
+
+test('capture block: astral characters count as one char so plugin offsets stay aligned', () => {
+  // 40,000 emoji are 80,000 UTF-16 units; the block numbers must be code points.
+  const emoji = String.fromCodePoint(0x1f600).repeat(40_000);
+  const envelope = buildBrowserTurnEnvelope({
+    humanInput: 'hi',
+    activeTab: { id: 7, title: 'Page', url: 'https://example.com/' },
+    pageContext: {
+      text: emoji.slice(0, 40_000),
+      captureText: emoji,
+      capture: { id: 'd'.repeat(32) },
+    },
+    settings: { ...BASE_SETTINGS, contextDepth: 'full' },
+  });
+  const page = envelope.browser_context.payload.pageContext;
+  assert.equal(page.capture.totalChars, 40_000);
+  assert.equal(page.capture.deliveredChars, 20_000, 'the delivered head is 40k UTF-16 units = 20k code points');
+});
+
+test('optional tools: a plugin missing only browser_get_capture_chunk stays ready', async () => {
+  const { parseCompanionStatusPayload } = await import('../extension/lib/companion-plugin-status.mjs');
+  const parsed = parseCompanionStatusPayload({
+    object: 'hermes.browser_companion.status',
+    plugin: 'hermes-browser-extension',
+    version: '0.4.0',
+    tools: ['browser_clear_context', 'browser_context_journal', 'browser_context_status', 'browser_control_status', 'browser_event_log', 'browser_get_context', 'browser_text_utility'],
+    routes: [],
+  });
+  assert.deepEqual(parsed.missing, [], 'the capture tool is optional, not missing');
+  const parsedRequired = parseCompanionStatusPayload({
+    object: 'hermes.browser_companion.status',
+    plugin: 'hermes-browser-extension',
+    version: '0.4.0',
+    tools: ['browser_clear_context', 'browser_context_journal', 'browser_context_status', 'browser_control_status', 'browser_event_log', 'browser_text_utility'],
+    routes: [],
+  });
+  assert.deepEqual(parsedRequired.missing, ['browser_get_context'], 'a required tool still counts as missing');
+});
