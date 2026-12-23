@@ -335,7 +335,7 @@ test('gatewayFailureRecoveryPlan keeps a provably undelivered draft safe to rese
 test('the gateway failure turn branch restores the unsent draft and shows sanitized copy', () => {
   const branchStart = sidepanelSource.indexOf("const recoveryPlan = gatewayFailureRecoveryPlan(");
   assert.ok(branchStart > 0, 'the gateway failure branch must consult the recovery plan');
-  const branchEnd = sidepanelSource.indexOf('Hermes Browser Extension error:', branchStart);
+  const branchEnd = sidepanelSource.indexOf('MyHermes error:', branchStart);
   const branch = sidepanelSource.slice(branchStart, branchEnd);
 
   assert.match(branch, /recoveryPlan\.preserveDraft/);
@@ -416,7 +416,7 @@ test('rate-limited and request-timeout statuses stay out of the 5xx server-runti
 test('the gateway failure branch warns about a possible duplicate instead of claiming an unsent turn', () => {
   const branchStart = sidepanelSource.indexOf('const recoveryPlan = gatewayFailureRecoveryPlan(');
   assert.ok(branchStart > 0, 'the gateway failure branch must consult the recovery plan');
-  const branchEnd = sidepanelSource.indexOf('Hermes Browser Extension error:', branchStart);
+  const branchEnd = sidepanelSource.indexOf('MyHermes error:', branchStart);
   const branch = sidepanelSource.slice(branchStart, branchEnd);
 
   assert.match(branch, /recoveryPlan\.duplicateSendRisk/);

@@ -1,10 +1,10 @@
 {
   "extensionName": {
-    "message": "Hermes Browser Extension",
+    "message": "MyHermes",
     "description": "Hermes Browser extensionName"
   },
   "extensionShortName": {
-    "message": "Hermes Ext",
+    "message": "MyHermes",
     "description": "Hermes Browser extensionShortName"
   },
   "extensionDescription": {
@@ -12,11 +12,11 @@
     "description": "Hermes Browser extensionDescription"
   },
   "openExtension": {
-    "message": "Åbn Hermes Browser Extension",
+    "message": "Åbn MyHermes",
     "description": "Hermes Browser openExtension"
   },
   "openSidebar": {
-    "message": "Åbn Hermes Browser Extension-sidepanel",
+    "message": "Åbn MyHermes-sidepanel",
     "description": "Hermes Browser openSidebar"
   },
   "commandFocusChat": {
@@ -28,11 +28,11 @@
     "description": "Hermes Browser commandVoiceAsk"
   },
   "runtime_a11y_extension_controls": {
-    "message": "Kontrolelementer til Hermes Browser Extension",
+    "message": "Kontrolelementer til MyHermes",
     "description": "Runtime interface message a11y.extension_controls"
   },
   "runtime_a11y_extension_header": {
-    "message": "Overskrift til Hermes Browser Extension",
+    "message": "Overskrift til MyHermes",
     "description": "Runtime interface message a11y.extension_header"
   },
   "runtime_a11y_live_subagents": {
@@ -60,7 +60,7 @@
     "description": "Runtime interface message account.notice.failed"
   },
   "runtime_account_notice_no_permission": {
-    "message": "Login kræver din tilladelse til, at Hermes Browser Extension kan se, hvor login-vinduet slutter. Vælg ”Log ind” igen, og tillad det.",
+    "message": "Login kræver din tilladelse til, at MyHermes kan se, hvor login-vinduet slutter. Vælg ”Log ind” igen, og tillad det.",
     "description": "Runtime interface message account.notice.no_permission"
   },
   "runtime_account_notice_no_window": {
@@ -132,7 +132,7 @@
     "description": "Runtime interface message account.unavailable.no_origin"
   },
   "runtime_account_unavailable_not_gated": {
-    "message": "Denne gateway er åben på denne computer og kræver intet login, så der er ingen Hermes-konto at bruge her. Parring med Hermes Browser Extension, eller Hermes Webs eget login, dækker Projekter i stedet.",
+    "message": "Denne gateway er åben på denne computer og kræver intet login, så der er ingen Hermes-konto at bruge her. Parring med MyHermes, eller Hermes Webs eget login, dækker Projekter i stedet.",
     "description": "Runtime interface message account.unavailable.not_gated"
   },
   "runtime_account_unavailable_unreachable": {
@@ -1944,7 +1944,7 @@
     "description": "Runtime interface message capability.reason.not_advertised"
   },
   "runtime_capability_reason_not_advertised_plugin": {
-    "message": "Ikke annonceret af denne gateway. Hermes Browser Extension kan ikke se, om companion-pluginet er indlæst, så det betyder ikke, at det mangler.",
+    "message": "Ikke annonceret af denne gateway. MyHermes kan ikke se, om companion-pluginet er indlæst, så det betyder ikke, at det mangler.",
     "description": "Runtime interface message capability.reason.not_advertised_plugin"
   },
   "runtime_capability_reason_not_connected": {
@@ -2992,19 +2992,19 @@
     "description": "Runtime interface message manifest.extension_description"
   },
   "runtime_manifest_extension_name": {
-    "message": "Hermes Browser Extension",
+    "message": "MyHermes",
     "description": "Runtime interface message manifest.extension_name"
   },
   "runtime_manifest_extension_short_name": {
-    "message": "Hermes Ext",
+    "message": "MyHermes",
     "description": "Runtime interface message manifest.extension_short_name"
   },
   "runtime_manifest_open_extension": {
-    "message": "Åbn Hermes Browser Extension",
+    "message": "Åbn MyHermes",
     "description": "Runtime interface message manifest.open_extension"
   },
   "runtime_manifest_open_sidebar": {
-    "message": "Åbn Hermes Browser Extension-sidepanel",
+    "message": "Åbn MyHermes-sidepanel",
     "description": "Runtime interface message manifest.open_sidebar"
   },
   "runtime_marketplace_adjusted": {
@@ -3140,7 +3140,7 @@
     "description": "Runtime interface message onboarding.font.title"
   },
   "runtime_onboarding_language_body": {
-    "message": "Hermes Browser Extension bruger det overalt. Du kan ændre det senere i Indstillinger.",
+    "message": "MyHermes bruger det overalt. Du kan ændre det senere i Indstillinger.",
     "description": "Runtime interface message onboarding.language.body"
   },
   "runtime_onboarding_language_body_suggested": {
@@ -3216,7 +3216,7 @@
     "description": "Runtime interface message onboarding.theme.title"
   },
   "runtime_onboarding_welcome_body": {
-    "message": "Velkommen til Hermes Browser",
+    "message": "Velkommen til MyHermes",
     "description": "Runtime interface message onboarding.welcome.body"
   },
   "runtime_onboarding_welcome_greeting": {
@@ -3232,7 +3232,7 @@
     "description": "Runtime interface message onboarding.welcome.start"
   },
   "runtime_onboarding_welcome_title": {
-    "message": "Hermes Browser",
+    "message": "MyHermes",
     "description": "Runtime interface message onboarding.welcome.title"
   },
   "runtime_pairing_approve_below": {
@@ -3252,11 +3252,11 @@
     "description": "Runtime interface message pairing.open_tab"
   },
   "runtime_permissions_not_granted": {
-    "message": "Mikrofontilladelse blev ikke givet.\n\n{error}\n\nKlik på Åbn mikrofonindstillinger, indstil Mikrofon til Tillad Hermes Browser Extension, vend tilbage hertil, og prøv igen.",
+    "message": "Mikrofontilladelse blev ikke givet.\n\n{error}\n\nKlik på Åbn mikrofonindstillinger, indstil Mikrofon til Tillad MyHermes, vend tilbage hertil, og prøv igen.",
     "description": "Runtime interface message permissions.not_granted"
   },
   "runtime_permissions_state": {
-    "message": "Mikrofontilladelsestilstand: {state}. Hvis din browser viser dette som blokeret, skal du åbne mikrofonindstillinger og indstille Mikrofon til Tillad Hermes Browser Extension.",
+    "message": "Mikrofontilladelsestilstand: {state}. Hvis din browser viser dette som blokeret, skal du åbne mikrofonindstillinger og indstille Mikrofon til Tillad MyHermes.",
     "description": "Runtime interface message permissions.state"
   },
   "runtime_picker_pick_different": {
@@ -4056,11 +4056,11 @@
     "description": "Runtime interface message session.legacy_new_chat"
   },
   "runtime_session_legacy_source_fork": {
-    "message": "Denne chat blev startet af en ældre version af Hermes Browser Extension, og denne gateway accepterer ikke længere nye beskeder i den. Din besked blev ikke sendt. Du kan fortsætte i en kopi af chatten.",
+    "message": "Denne chat blev startet af en ældre version af MyHermes, og denne gateway accepterer ikke længere nye beskeder i den. Din besked blev ikke sendt. Du kan fortsætte i en kopi af chatten.",
     "description": "Runtime interface message session.legacy_source_fork"
   },
   "runtime_session_legacy_source_no_fork": {
-    "message": "Denne chat blev startet af en ældre version af Hermes Browser Extension, og denne gateway accepterer ikke længere nye beskeder i den. Den kan ikke kopieres her, så start en ny chat for at fortsætte. Din besked står stadig i feltet.",
+    "message": "Denne chat blev startet af en ældre version af MyHermes, og denne gateway accepterer ikke længere nye beskeder i den. Den kan ikke kopieres her, så start en ny chat for at fortsætte. Din besked står stadig i feltet.",
     "description": "Runtime interface message session.legacy_source_no_fork"
   },
   "runtime_session_long_shared_notice": {
@@ -4068,7 +4068,7 @@
     "description": "Runtime interface message session.long_shared_notice"
   },
   "runtime_session_new_extension_session": {
-    "message": "Ny Hermes Browser Extension session",
+    "message": "Ny MyHermes session",
     "description": "Runtime interface message session.new_extension_session"
   },
   "runtime_session_origin_refused": {
@@ -4164,7 +4164,7 @@
     "description": "Runtime interface message settings.categories.edited_hint"
   },
   "runtime_settings_categories_home_copy": {
-    "message": "Alt hvad Hermes Browser Extension kan, grupperet efter formål.",
+    "message": "Alt hvad MyHermes kan, grupperet efter formål.",
     "description": "Runtime interface message settings.categories.home_copy"
   },
   "runtime_settings_categories_home_title": {
@@ -4684,7 +4684,7 @@
     "description": "Runtime interface message ui.apply.to.field"
   },
   "runtime_ui_approval_opened_approve_hermes_browser_extension_then_return_here": {
-    "message": "Godkendelse åbnet. Godkend Hermes Browser Extension, og vend derefter tilbage hertil.",
+    "message": "Godkendelse åbnet. Godkend MyHermes, og vend derefter tilbage hertil.",
     "description": "Runtime interface message ui.approval.opened.approve.hermes.browser.extension.then.return.here"
   },
   "runtime_ui_approve": {
@@ -5132,7 +5132,7 @@
     "description": "Runtime interface message ui.chrome.can.suppress.microphone.prompts.inside.extension.side.pa.79f6cc35"
   },
   "runtime_ui_chromium_can_block_microphone_capture_inside_extension_side_pan_88bae971": {
-    "message": "Nogle browsere blokerer mikrofonoptagelse i udvidelsessidebjælker. Denne synlige udvidelsesfane optager fra den samme oprindelse som Hermes Browser Extension, når Hermes STT er tilgængelig, eller bruger browserens taletilbagegang, når den tilsluttede runtime ikke afslører lydtransskription.",
+    "message": "Nogle browsere blokerer mikrofonoptagelse i udvidelsessidebjælker. Denne synlige udvidelsesfane optager fra den samme oprindelse som MyHermes, når Hermes STT er tilgængelig, eller bruger browserens taletilbagegang, når den tilsluttede runtime ikke afslører lydtransskription.",
     "description": "Runtime interface message ui.chromium.can.block.microphone.capture.inside.extension.side.pan.88bae971"
   },
   "runtime_ui_circle_hidden": {
@@ -6336,35 +6336,35 @@
     "description": "Runtime interface message ui.hermes.assist.model"
   },
   "runtime_ui_hermes_browser": {
-    "message": "Hermes Browser",
+    "message": "MyHermes",
     "description": "Runtime interface message ui.hermes.browser"
   },
   "runtime_ui_hermes_browser_bb83b5a0": {
-    "message": "Hermes Browser",
+    "message": "MyHermes",
     "description": "Runtime interface message ui.hermes.browser.bb83b5a0"
   },
   "runtime_ui_hermes_browser_extension": {
-    "message": "Hermes Browser Extension",
+    "message": "MyHermes",
     "description": "Runtime interface message ui.hermes.browser.extension"
   },
   "runtime_ui_hermes_browser_extension_connected": {
-    "message": "Hermes Browser Extension tilsluttet",
+    "message": "MyHermes tilsluttet",
     "description": "Runtime interface message ui.hermes.browser.extension.connected"
   },
   "runtime_ui_hermes_browser_extension_conversation": {
-    "message": "Hermes Browser Extension samtale",
+    "message": "MyHermes samtale",
     "description": "Runtime interface message ui.hermes.browser.extension.conversation"
   },
   "runtime_ui_hermes_browser_intro": {
-    "message": "Hermes Browser intro",
+    "message": "MyHermes intro",
     "description": "Runtime interface message ui.hermes.browser.intro"
   },
   "runtime_ui_hermes_browser_local_sidecar": {
-    "message": "Hermes Browser lokal sidevogn",
+    "message": "MyHermes lokal sidevogn",
     "description": "Runtime interface message ui.hermes.browser.local.sidecar"
   },
   "runtime_ui_hermes_browser_update_channel": {
-    "message": "Hermes Browser / opdatering kanal",
+    "message": "MyHermes / opdatering kanal",
     "description": "Runtime interface message ui.hermes.browser.update.channel"
   },
   "runtime_ui_hermes_chat_actions": {
@@ -6912,11 +6912,11 @@
     "description": "Runtime interface message ui.microphone"
   },
   "runtime_ui_microphone_access_is_already_enabled_for_hermes_browser_extension": {
-    "message": "Mikrofonadgang er allerede aktiveret for Hermes Browser Extension.",
+    "message": "Mikrofonadgang er allerede aktiveret for MyHermes.",
     "description": "Runtime interface message ui.microphone.access.is.already.enabled.for.hermes.browser.extension"
   },
   "runtime_ui_microphone_access_is_blocked_for_hermes_browser": {
-    "message": "Mikrofonadgang er blokeret for Hermes Browser Extension.",
+    "message": "Mikrofonadgang er blokeret for MyHermes.",
     "description": "Runtime interface message ui.microphone.access.is.blocked.for.hermes.browser"
   },
   "runtime_ui_microphone_access_is_enabled_return_to_the_hermes_side_panel_an_2839c056": {
@@ -7024,11 +7024,11 @@
     "description": "Runtime interface message ui.new.chat"
   },
   "runtime_ui_new_hermes_browser_extension_draft": {
-    "message": "Nyt Hermes Browser Extension udkast",
+    "message": "Nyt MyHermes udkast",
     "description": "Runtime interface message ui.new.hermes.browser.extension.draft"
   },
   "runtime_ui_new_hermes_browser_extension_session": {
-    "message": "Ny Hermes Browser Extension session",
+    "message": "Ny MyHermes session",
     "description": "Runtime interface message ui.new.hermes.browser.extension.session"
   },
   "runtime_ui_new_session": {
@@ -7080,7 +7080,7 @@
     "description": "Runtime interface message ui.no.audio.is.saved.by.this.page.in.hermes.stt.mode.audio.is.sent.df9cdcdc"
   },
   "runtime_ui_no_audio_is_saved_here_the_permission_only_lets_hermes_browser_e6a9c0e1": {
-    "message": "Ingen lyd gemmes her. Tilladelsen lader kun Hermes Browser Extension optage din stemme, når du klikker på mikrofonknappen.",
+    "message": "Ingen lyd gemmes her. Tilladelsen lader kun MyHermes optage din stemme, når du klikker på mikrofonknappen.",
     "description": "Runtime interface message ui.no.audio.is.saved.here.the.permission.only.lets.hermes.browser.e6a9c0e1"
   },
   "runtime_ui_no_browser_context_attached": {
@@ -7244,15 +7244,15 @@
     "description": "Runtime interface message ui.open.hermes.assist"
   },
   "runtime_ui_open_hermes_browser": {
-    "message": "Åbn Hermes Browser",
+    "message": "Åbn MyHermes",
     "description": "Runtime interface message ui.open.hermes.browser"
   },
   "runtime_ui_open_hermes_browser_always_opens_the_side_panel_only_selection_0b8dac3c": {
-    "message": "Åbn Hermes Browser åbner altid kun sidepanelet. Valghandlinger starter umiddelbart efter routing.",
+    "message": "Åbn MyHermes åbner altid kun sidepanelet. Valghandlinger starter umiddelbart efter routing.",
     "description": "Runtime interface message ui.open.hermes.browser.always.opens.the.side.panel.only.selection.0b8dac3c"
   },
   "runtime_ui_open_hermes_browser_uses_the_side_panel_only_selection_tasks_st_4f56df05": {
-    "message": "Åbn Hermes Browser bruger kun sidepanelet. Udvælgelsesopgaver starter automatisk efter routing.",
+    "message": "Åbn MyHermes bruger kun sidepanelet. Udvælgelsesopgaver starter automatisk efter routing.",
     "description": "Runtime interface message ui.open.hermes.browser.uses.the.side.panel.only.selection.tasks.st.4f56df05"
   },
   "runtime_ui_open_hermes_session": {
@@ -7276,7 +7276,7 @@
     "description": "Runtime interface message ui.open.navigation"
   },
   "runtime_ui_open_or_create_a_hermes_browser_extension_session_before_compac_4c0fdd2e": {
-    "message": "Åbn eller opret en Hermes Browser Extension-session, før du komprimerer konteksten.",
+    "message": "Åbn eller opret en MyHermes-session, før du komprimerer konteksten.",
     "description": "Runtime interface message ui.open.or.create.a.hermes.browser.extension.session.before.compac.4c0fdd2e"
   },
   "runtime_ui_open_quick_commands": {
@@ -7304,11 +7304,11 @@
     "description": "Runtime interface message ui.open.the.exact.session.in.the.full.hermes.web.workspace"
   },
   "runtime_ui_open_the_exact_session_in_the_hermes_browser_side_panel": {
-    "message": "Åbn den nøjagtige session i Hermes Browser Extension-sidepanelet.",
+    "message": "Åbn den nøjagtige session i MyHermes-sidepanelet.",
     "description": "Runtime interface message ui.open.the.exact.session.in.the.hermes.browser.side.panel"
   },
   "runtime_ui_open_the_hermes_extension_side_panel_from_your_browser_toolbar": {
-    "message": "Åbn Hermes Browser Extension-sidepanelet fra din browserværktøjslinje.",
+    "message": "Åbn MyHermes-sidepanelet fra din browserværktøjslinje.",
     "description": "Runtime interface message ui.open.the.hermes.extension.side.panel.from.your.browser.toolbar"
   },
   "runtime_ui_open_the_retained_assist_session_in_the_browser_side_panel_or_i_cac0449c": {
@@ -7504,7 +7504,7 @@
     "description": "Runtime interface message ui.preview.copy.only"
   },
   "runtime_ui_preview_mode_load_this_page_from_the_installed_hermes_browser_e_37e5a6d5": {
-    "message": "Eksempeltilstand: Indlæs denne side fra den installerede Hermes Browser Extension for at bruge tilsluttede Hermes-indstillinger og stemmediktering.",
+    "message": "Eksempeltilstand: Indlæs denne side fra den installerede MyHermes for at bruge tilsluttede Hermes-indstillinger og stemmediktering.",
     "description": "Runtime interface message ui.preview.mode.load.this.page.from.the.installed.hermes.browser.e.37e5a6d5"
   },
   "runtime_ui_previous": {
@@ -8820,7 +8820,7 @@
     "description": "Runtime interface message ui.use.the.active.tab.s.current.session.create.a.new.browser.sessi.83e1cfd3"
   },
   "runtime_ui_use_the_same_palette_and_chrome_language_as_hermes_browser": {
-    "message": "Brug samme palet og chrome-sprog som Hermes Browser Extension.",
+    "message": "Brug samme palet og chrome-sprog som MyHermes.",
     "description": "Runtime interface message ui.use.the.same.palette.and.chrome.language.as.hermes.browser"
   },
   "runtime_ui_use_this_when_a_remote_dashboard_url_bearer_token_or_cors_origi_9956db87": {
@@ -9144,7 +9144,7 @@
     "description": "Runtime interface message voice.monitor_unavailable.title"
   },
   "runtime_voice_permission_blocked": {
-    "message": "Mikrofontilladelse er blokeret for Hermes Browser Extension.\n\nKlik på Åbn mikrofonindstillinger, indstil Mikrofon til Tillad denne udvidelse, vend tilbage hertil, og klik derefter på Start diktering igen.\n\n{error}",
+    "message": "Mikrofontilladelse er blokeret for MyHermes.\n\nKlik på Åbn mikrofonindstillinger, indstil Mikrofon til Tillad denne udvidelse, vend tilbage hertil, og klik derefter på Start diktering igen.\n\n{error}",
     "description": "Runtime interface message voice.permission_blocked"
   },
   "runtime_voice_remember_hint": {
@@ -9260,7 +9260,7 @@
     "description": "Runtime interface message webapp.hint_local"
   },
   "runtime_webapp_hint_local_kept": {
-    "message": "Hermes Web er åbnet. Kør hermes webapp én gang på denne computer for at logge ind. Derefter holder Hermes Browser Extension denne browser logget ind, indtil du lukker den.",
+    "message": "Hermes Web er åbnet. Kør hermes webapp én gang på denne computer for at logge ind. Derefter holder MyHermes denne browser logget ind, indtil du lukker den.",
     "description": "Runtime interface message webapp.hint_local_kept"
   },
   "runtime_webapp_hint_signed_in": {
@@ -9268,7 +9268,7 @@
     "description": "Runtime interface message webapp.hint_signed_in"
   },
   "runtime_webapp_keep_signed_in_hint": {
-    "message": "På en Hermes, der parres med Hermes Browser Extension, bliver Hermes Web, projekter og botprofiler logget ind for dig uden noget at køre. Ellers beholder panelet denne browsers Hermes Web-login, indtil du lukker browseren, efter én hermes webapp. hermes webapp --sign-out afslutter det.",
+    "message": "På en Hermes, der parres med MyHermes, bliver Hermes Web, projekter og botprofiler logget ind for dig uden noget at køre. Ellers beholder panelet denne browsers Hermes Web-login, indtil du lukker browseren, efter én hermes webapp. hermes webapp --sign-out afslutter det.",
     "description": "Runtime interface message webapp.keep_signed_in_hint"
   },
   "runtime_webapp_keep_signed_in_label": {
@@ -9320,7 +9320,7 @@
     "description": "Runtime interface message webapp.reason_needs_address"
   },
   "runtime_webapp_reason_permission": {
-    "message": "Browseren gav ikke Hermes Browser Extension lov til at nå denne adresse:",
+    "message": "Browseren gav ikke MyHermes lov til at nå denne adresse:",
     "description": "Runtime interface message webapp.reason_permission"
   },
   "runtime_webapp_reason_unreachable": {

@@ -109,7 +109,7 @@ test('ownership copy states source, exact blast radius, and overwrite/reorder ri
 });
 
 test('source labels are stable and user-facing', () => {
-  assert.equal(foreignSessionSourceLabel({ source: 'hermes_browser' }), 'Hermes Browser Extension');
+  assert.equal(foreignSessionSourceLabel({ source: 'hermes_browser' }), 'MyHermes');
   assert.equal(foreignSessionSourceLabel({ source: 'hermes_web' }), 'Hermes Web');
   assert.equal(foreignSessionSourceLabel({ source: 'webui' }), 'Hermes Web');
   assert.equal(foreignSessionSourceLabel({ source: 'api' }), 'API');

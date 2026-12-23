@@ -98,7 +98,7 @@ export function buildSupportDiagnostics({
   const gatewayOrigin = redactDiagnosticUrl(settings.gatewayUrl || '');
   const warnings = Array.isArray(capabilities.warnings) ? capabilities.warnings : [];
   const lines = [
-    '# Hermes Browser Extension Diagnostics',
+    '# MyHermes Diagnostics',
     '',
     '## Extension',
     bullet('Extension version', extensionVersion || buildInfo.version || NOT_AVAILABLE),

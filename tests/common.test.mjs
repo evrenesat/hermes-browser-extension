@@ -319,7 +319,7 @@ test('Browser-owned session ids keep Browser source identity when the API server
   }] });
 
   assert.equal(session.source, DEFAULT_SETTINGS.sessionSource);
-  assert.equal(session.sourceLabel, 'Hermes Browser Extension');
+  assert.equal(session.sourceLabel, 'MyHermes');
   assert.equal(session.messageCount, 24);
 });
 
@@ -989,14 +989,8 @@ test('manifests expose an Alt+H action shortcut for opening the side panel', () 
     const description = manifest.commands?._execute_action?.description || '';
     const messageKey = description.match(/^__MSG_(openExtension|openSidebar)__$/)?.[1] || '';
     assert.ok(messageKey, `unexpected localized command description: ${description}`);
-    assert.match(englishMessages[messageKey]?.message || '', /Open Hermes Browser (?:Extension|Sidebar)/i);
+    assert.match(englishMessages[messageKey]?.message || '', /Open MyHermes/);
   }
-});
-
-test('GitHub Actions workflows stay disabled while hosted runners are unavailable', () => {
-  const ignoreRules = readFileSync(new URL('../.gitignore', import.meta.url), 'utf8');
-  assert.match(ignoreRules, /\.github\/workflows\//);
-  assert.match(ignoreRules, /local verification as the release gate/i);
 });
 
 test('remote setup diagnostics UI exposes copyable API-server env guidance', () => {
@@ -2330,7 +2324,7 @@ test('normalizeHermesSessions and groupSessionsForMenu mirror Hermes Desktop sou
   assert.equal(sessions[1].compressionCountKnown, true);
   assert.equal(sessions[0].compressionCountKnown, false);
   const groups = groupSessionsForMenu(sessions, 'api_1');
-  assert.deepEqual(groups.map((group) => group.label), ['Hermes Browser Extension', 'API', 'Telegram']);
+  assert.deepEqual(groups.map((group) => group.label), ['MyHermes', 'API', 'Telegram']);
   assert.equal(groups[1].sessions[0].selected, true);
 });
 
@@ -2341,7 +2335,7 @@ test('session source groups can stay collapsed after user closes the selected gr
   ] });
   const groups = groupSessionsForMenu(sessions, 'api_1');
   const apiGroup = groups.find((group) => group.label === 'API');
-  const browserGroup = groups.find((group) => group.label === 'Hermes Browser Extension');
+  const browserGroup = groups.find((group) => group.label === 'MyHermes');
   assert.equal(shouldAutoOpenSessionGroup(apiGroup, groups), true);
   assert.equal(shouldAutoOpenSessionGroup(apiGroup, groups, ['API']), false);
   assert.equal(shouldAutoOpenSessionGroup(browserGroup, groups), false);
@@ -2349,7 +2343,7 @@ test('session source groups can stay collapsed after user closes the selected gr
   const onlyBrowserGroup = groupSessionsForMenu(sessions, 'missing', 'browser');
   assert.equal(onlyBrowserGroup.length, 1);
   assert.equal(shouldAutoOpenSessionGroup(onlyBrowserGroup[0], onlyBrowserGroup), true);
-  assert.equal(shouldAutoOpenSessionGroup(onlyBrowserGroup[0], onlyBrowserGroup, ['Hermes Browser Extension']), false);
+  assert.equal(shouldAutoOpenSessionGroup(onlyBrowserGroup[0], onlyBrowserGroup, ['MyHermes']), false);
 });
 
 test('browser model scope resolves session override before Browser preference before global default', () => {

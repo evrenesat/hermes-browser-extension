@@ -1,31 +1,26 @@
-// The product is the Hermes Browser Extension. "Hermes Browser" alone is a
-// brand mark: the wordmarks, the welcome title and the right-click menu. Copy
-// that says what the product is, or what to reload, allow or look for, names
-// the extension; a separate Hermes Browser (a full browser) is planned.
+// The product is MyHermes. The gateway plugin keeps its upstream name, because
+// that is what `hermes plugins` lists.
 
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import english from '../extension/lib/locales/en.mjs';
+import { SUPPORTED_LOCALES, loadLocaleMessages } from '../extension/lib/i18n-registry.mjs';
 
-const BRAND_MARK_KEYS = new Set([
-  'ui.hermes.browser.bb83b5a0',
-  'ui.hermes.browser.update.channel',
-  'ui.hermes.browser',
-  'ui.hermes.browser.intro',
-  'ui.hermes.browser.local.sidecar',
-  'ui.open.hermes.browser',
-  'ui.open.hermes.browser.always.opens.the.side.panel.only.selection.0b8dac3c',
-  'ui.open.hermes.browser.uses.the.side.panel.only.selection.tasks.st.4f56df05',
-  'onboarding.welcome.title',
-]);
+const PLUGIN_NAME_KEY = 'capability.feature.browserCompanionPlugin';
+const STORE_DESCRIPTION_KEY = 'manifest.extension_description';
+const UPSTREAM_NAME_KEYS = new Set([PLUGIN_NAME_KEY, STORE_DESCRIPTION_KEY]);
 
-test('English copy uses the bare "Hermes Browser" only as a brand mark', () => {
-  const bare = Object.entries(english)
-    .filter(([, message]) => typeof message === 'string' && /Hermes Browser(?! Extension)/.test(message))
-    .map(([key]) => key);
-  assert.deepEqual(bare.filter((key) => !BRAND_MARK_KEYS.has(key)), []);
-  for (const key of BRAND_MARK_KEYS) assert.ok(bare.includes(key), `${key} still carries the brand mark`);
+test('every locale names the extension MyHermes', async () => {
+  for (const locale of SUPPORTED_LOCALES) {
+    const messages = await loadLocaleMessages(locale.id);
+    assert.equal(messages['manifest.extension_name'], 'MyHermes', locale.id);
+    assert.equal(messages['manifest.extension_short_name'], 'MyHermes', locale.id);
+    const upstream = Object.entries(messages)
+      .filter(([key, message]) => !UPSTREAM_NAME_KEYS.has(key) && /Hermes Browser/.test(JSON.stringify(message)))
+      .map(([key]) => key);
+    assert.deepEqual(upstream, [], locale.id);
+  }
 });
 
 test('English copy never calls the extension just "Browser" when it is the one acting', () => {

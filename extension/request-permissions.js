@@ -80,7 +80,7 @@ await applyStoredPanelAppearance(document.documentElement);
 (async () => {
   const state = await microphonePermissionState();
   if (state === 'granted') {
-    setStatus('Microphone access is already enabled for Hermes Browser Extension.');
+    setStatus('Microphone access is already enabled for MyHermes.');
     return;
   }
   setStatus('Click Allow microphone to request access. Your browser may require this request from a visible extension page.');

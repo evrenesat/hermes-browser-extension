@@ -120,7 +120,7 @@ function createContextMenuController({
 
     await createMenu({
       id: CONTEXT_MENU_ROOT_ID,
-      title: translate('ui.hermes.browser', 'Hermes Browser'),
+      title: translate('ui.hermes.browser', 'MyHermes'),
       contexts: ['page', 'selection', 'editable', 'link', 'image', 'video', 'audio'],
     });
     for (const item of enabledItems) {

@@ -1,6 +1,6 @@
 # Permissions
 
-Hermes Browser Extension is a Chrome/Edge/Chromium MV3 side panel (and a Firefox sidebar) for connecting the active browser page to your configured Hermes Agent runtime.
+MyHermes is a Chrome/Edge/Chromium MV3 side panel (and a Firefox sidebar) for connecting the active browser page to your configured Hermes Agent runtime.
 
 This document describes the permission model of the current release. Chromium builds request every permission below. Firefox builds omit `debugger`, `offscreen`, and `sidePanel`, and add the optional `<all_urls>` host permission described under Optional permissions.
 
@@ -67,7 +67,7 @@ The extension still blocks browser-internal and sensitive categories in code, in
 
 ## Permissions not requested
 
-Hermes Browser Extension does **not** request:
+MyHermes does **not** request:
 
 - `nativeMessaging`
 - `cookies`

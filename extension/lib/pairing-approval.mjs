@@ -21,7 +21,7 @@ export function extensionOrigin(runtime) {
   }
 }
 
-export function pairingStartBody(runtime, { name = 'Hermes Browser Extension' } = {}) {
+export function pairingStartBody(runtime, { name = 'MyHermes' } = {}) {
   return {
     name,
     extensionId: runtime?.id || '',

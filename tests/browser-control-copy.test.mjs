@@ -90,7 +90,7 @@ test('README and guides name the feature Hermes Control and avoid lease jargon',
   ]) {
     assert.doesNotMatch(text, JARGON, `${name} avoids lease and browser-control jargon`);
   }
-  assert.match(readme, /\*\*Hermes Control\*\* sets which tabs Hermes may operate/);
+  assert.match(readme, /Hermes Control lets Hermes operate a tab you attach/);
   assert.match(connectionGuide, /\| Hermes Control \| Yes \(Experimental\) \|/);
 });
 

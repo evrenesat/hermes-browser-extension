@@ -30,12 +30,12 @@ test('the extension origin is this install\'s exact origin, read from the runtim
 
 test('the pairing request carries the origin beside the id', () => {
   assert.deepEqual(pairingStartBody(CHROME), {
-    name: 'Hermes Browser Extension',
+    name: 'MyHermes',
     extensionId: 'abcdefghijklmnopabcdefghijklmnop',
     extensionOrigin: 'chrome-extension://abcdefghijklmnopabcdefghijklmnop',
   });
   assert.equal(pairingStartBody(FIREFOX).extensionOrigin, 'moz-extension://6f1c2a52-9d1c-4e2a-8f7e-0a4a5b3c9d10');
-  assert.deepEqual(pairingStartBody(undefined), { name: 'Hermes Browser Extension', extensionId: '', extensionOrigin: '' });
+  assert.deepEqual(pairingStartBody(undefined), { name: 'MyHermes', extensionId: '', extensionOrigin: '' });
 });
 
 test('the approval page is framed only when the gateway says it can be', () => {

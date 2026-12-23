@@ -48,7 +48,7 @@ Things to know:
 
 ```bash
 # from this repository (the Hermes plugin catalog has no entry for it yet)
-hermes plugins install https://github.com/abundantbeing/hermes-browser-extension.git#companion-plugin --enable
+hermes plugins install https://github.com/evrenesat/hermes-browser-extension.git#companion-plugin --enable
 
 # then restart the gateway, and check
 hermes plugins list

@@ -1501,7 +1501,7 @@ export function updateReviewState({
       ? 'Extension source alignment unverified'
       : versionComparison < 0 || alignmentState === 'build-ahead'
         ? 'This extension build is ahead'
-        : 'Hermes Browser Extension is current';
+        : 'MyHermes is current';
   const summary = alignmentState === 'custom-current'
     ? '0 main commits are missing. The loaded build also contains local changes.'
     : alignmentState === 'diverged'
@@ -3224,7 +3224,7 @@ export function speechRecognitionSilentlyFailed({
 }
 
 export function microphonePermissionHelp() {
-  return 'The current browser blocked microphone capture inside the side panel. Click the mic again to open the Hermes Voice Dictation tab, click Start dictation there to grant or record from a visible extension page, then the transcript will return to the side panel. If it is still blocked, open microphone settings and set Microphone to Allow for Hermes Browser Extension.';
+  return 'The current browser blocked microphone capture inside the side panel. Click the mic again to open the Hermes Voice Dictation tab, click Start dictation there to grant or record from a visible extension page, then the transcript will return to the side panel. If it is still blocked, open microphone settings and set Microphone to Allow for MyHermes.';
 }
 
 export function normalizeHermesModels(payload = {}, selectedModel = DEFAULT_SETTINGS.model) {
@@ -3350,7 +3350,7 @@ function normalizeSessionSourceLabel(source = '') {
   const special = {
     api: 'API',
     api_server: 'API',
-    hermes_browser: 'Hermes Browser Extension',
+    hermes_browser: 'MyHermes',
     telegram: 'Telegram',
     desktop: 'Desktop',
     cli: 'CLI',

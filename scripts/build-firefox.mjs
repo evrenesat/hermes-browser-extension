@@ -1,5 +1,5 @@
 /**
- * Firefox build script for Hermes Browser Extension.
+ * Firefox build script for MyHermes.
  *
  * Copies the extension source to dist/firefox/ and generates a Firefox-compatible
  * manifest.json by replacing Chromium's service worker with Firefox's module
@@ -8,6 +8,10 @@
  *
  * Firefox uses sidebar_action (already in the manifest) for sidebar support.
  * browser-runtime.mjs already detects Firefox via UA and browser.sidebarAction.
+ *
+ * With FIREFOX_BUILD_NUMBER set this is a release build: the version gets that
+ * number as its fourth part and the manifest carries the self-hosted update_url.
+ * Without it the build is for local use and never updates itself.
  */
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -16,13 +20,16 @@ import { writeContentExtractorRuntime } from './build-content-runtime.mjs';
 import { MANIFEST_TARGETS, manifestAssumptionsFor } from './manifest-profiles.mjs';
 import { checkReferencedFonts } from './check-referenced-fonts.mjs';
 import { checkSelfContained } from './check-self-contained.mjs';
+import { FIREFOX_ADDON_ID, FIREFOX_MIN_VERSION, UPDATE_URL, releaseVersion } from './firefox-release.mjs';
 import { syncHermesContextWindows } from './sync-hermes-context-windows.mjs';
 
 const root = process.cwd();
 const src = path.join(root, 'extension');
 const dest = path.join(root, 'dist', 'firefox');
 const buildInfoFileName = 'build-info.json';
-const FIREFOX_ADDON_ID = 'hermes-browser-extension@abundantbeing.github.io';
+const buildNumber = process.env.FIREFOX_BUILD_NUMBER || '';
+/** Licensed to the upstream project only, so the signed package ships without them and the CSS fallbacks apply. */
+const UPSTREAM_LICENSED_FONT = /^Rules.*\.woff2$/;
 const firefoxProfile = manifestAssumptionsFor(MANIFEST_TARGETS.FIREFOX);
 
 await writeContentExtractorRuntime({ rootDir: root });
@@ -34,7 +41,7 @@ function copyDir(from, to) {
   fs.mkdirSync(to, { recursive: true });
   for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
     if (entry.name === '.DS_Store') continue;
-    if (entry.name === buildInfoFileName) continue;
+    if (entry.name === buildInfoFileName || UPSTREAM_LICENSED_FONT.test(entry.name)) continue;
     const sourcePath = path.join(from, entry.name);
     const targetPath = path.join(to, entry.name);
     if (entry.isDirectory()) copyDir(sourcePath, targetPath);
@@ -57,7 +64,7 @@ function buildInfo() {
   const status = gitOutput(['status', '--short', '--untracked-files=no']);
   return {
     name: packageJson.name,
-    version: packageJson.version,
+    version: buildNumber ? releaseVersion(packageJson.version, buildNumber) : packageJson.version,
     commit,
     shortCommit: commit ? commit.slice(0, 7) : '',
     branch,
@@ -70,6 +77,8 @@ function buildInfo() {
 
 // Read source manifest and transform for Firefox
 const sourceManifest = JSON.parse(fs.readFileSync(path.join(src, 'manifest.json'), 'utf8'));
+
+if (buildNumber) sourceManifest.version = releaseVersion(sourceManifest.version, buildNumber);
 
 // Remove keys not represented by the Firefox manifest family.
 for (const key of firefoxProfile.removedManifestKeys) delete sourceManifest[key];
@@ -104,7 +113,8 @@ if (firefoxProfile.optionalHostPermissions?.length) {
 sourceManifest.browser_specific_settings = {
   gecko: {
     id: FIREFOX_ADDON_ID,
-    strict_min_version: '142.0',
+    strict_min_version: FIREFOX_MIN_VERSION,
+    ...(buildNumber ? { update_url: UPDATE_URL } : {}),
     data_collection_permissions: {
       required: ['websiteContent', 'personalCommunications'],
     },

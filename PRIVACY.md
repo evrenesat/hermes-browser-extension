@@ -1,12 +1,12 @@
 # Privacy
 
-Hermes Browser Extension is a load-unpacked public alpha that sends browser context to the Hermes Agent runtime you configure.
+MyHermes is a browser extension that sends browser context to the Hermes Agent runtime you configure.
 
 This document describes the shipped behavior of the current release.
 
 ## No analytics
 
-Hermes Browser Extension does not include analytics, telemetry, ads, tracking pixels, or third-party reporting SDKs.
+MyHermes does not include analytics, telemetry, ads, tracking pixels, or third-party reporting SDKs.
 
 ## Local storage
 
@@ -107,7 +107,7 @@ When the gateway API has no upload route (Hermes 0.22.5 has none), the extension
 
 To clear extension data:
 
-1. Open the Hermes Browser Extension side panel.
+1. Open MyHermes side panel.
 2. Open Settings.
 3. Click **Clear stored token**.
 4. Optionally remove the extension from `chrome://extensions` / `edge://extensions` to delete all extension-local storage.
