@@ -6,6 +6,8 @@
 - New Firefox add-on ID `hermes-browser-extension@evrenesat.github.io`. The old one belongs to the upstream author on addons.mozilla.org, so we couldn't sign with it. Settings from the old ID don't carry over.
 - Every merge to `main` signs an unlisted build and publishes it as a GitHub release. Firefox updates from `updates.json` in the latest release.
 - The in-app update check now looks at this repo. Signed builds say that Firefox does the updating and hide "Update now".
+- Verified in Firefox 162 with a clean profile: a permanent install of 0.4.0.1 updated to 0.4.0.2 through both the background check and Check for Updates. Firefox's automation mode turns add-on updates off, so such a test needs `remote.prefs.recommended=false`.
+- Two timing tests fail at random on a busy machine: `markdown-blocks` "malformed links never rescan" and `review-queue` "simultaneous processes". CI and the release job retry the checks once, so only a repeated failure blocks a release. Follow-up: make both tests deterministic.
 - The signed package leaves out the Rules fonts, which are licensed to the upstream project only. The CSS fallbacks apply.
 - Dropped the test and ignore rule that kept GitHub workflows out of the repo, and the listed-channel signing script.
 

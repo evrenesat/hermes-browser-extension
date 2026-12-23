@@ -535,7 +535,7 @@ export default Object.freeze({
   "items.count": Object.freeze({
     "other": "{count} 项",
   }),
-  "manifest.extension_description": "Hermes Agent 的浏览器原生侧边栏，可将网页上下文连接到本地或远程 Hermes 运行时。",
+  "manifest.extension_description": "Hermes Browser Extension 的简化版，界面更清爽：为 Hermes Agent 打造的紧凑侧边栏，适合键盘和语音操作。",
   "manifest.extension_name": "MyHermes",
   "manifest.extension_short_name": "MyHermes",
   "manifest.open_extension": "打开 MyHermes",

@@ -561,7 +561,7 @@ export default Object.freeze({
     "one": "{count} 항목",
     "other": "{count} 항목"
   },
-  "manifest.extension_description": "Hermes Agent용 브라우저 네이티브 사이드 패널입니다. 웹 컨텍스트를 로컬 또는 원격 Hermes 런타임에 연결하세요.",
+  "manifest.extension_description": "Hermes Browser Extension을 더 단순하고 차분하게 만든 버전입니다. 키보드와 음성에 맞춘 Hermes Agent용 소형 사이드 패널입니다.",
   "manifest.extension_name": "MyHermes",
   "manifest.extension_short_name": "MyHermes",
   "manifest.open_extension": "MyHermes 열기",

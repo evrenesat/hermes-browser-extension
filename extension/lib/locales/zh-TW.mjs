@@ -561,7 +561,7 @@ export default Object.freeze({
     "one": "{count} 個項目",
     "other": "{count} 個項目"
   },
-  "manifest.extension_description": "Hermes Agent 的瀏覽器原生側邊欄，可將網頁內容連線到您的本機或遠端 Hermes 執行環境。",
+  "manifest.extension_description": "Hermes Browser Extension 的簡化版，介面更清爽：為 Hermes Agent 打造的精簡側邊欄，適合鍵盤與語音操作。",
   "manifest.extension_name": "MyHermes",
   "manifest.extension_short_name": "MyHermes",
   "manifest.open_extension": "開啟 MyHermes",

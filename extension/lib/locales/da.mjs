@@ -561,7 +561,7 @@ export default Object.freeze({
     "one": "{count} element",
     "other": "{count} elementer"
   },
-  "manifest.extension_description": "Browserintegreret sidepanel til Hermes Agent. Forbind webkontekst med din lokale eller eksterne Hermes-runtime.",
+  "manifest.extension_description": "En forenklet og roligere udgave af Hermes Browser Extension: et kompakt sidepanel til Hermes Agent, lavet til tastatur og stemme.",
   "manifest.extension_name": "MyHermes",
   "manifest.extension_short_name": "MyHermes",
   "manifest.open_extension": "Åbn MyHermes",

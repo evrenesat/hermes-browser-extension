@@ -561,7 +561,7 @@ export default Object.freeze({
     "one": "{count} mục",
     "other": "{count} mục"
   },
-  "manifest.extension_description": "Thanh bên tích hợp sẵn trong trình duyệt dành cho Hermes Agent. Kết nối ngữ cảnh web với môi trường chạy Hermes cục bộ hoặc từ xa của bạn.",
+  "manifest.extension_description": "Phiên bản đơn giản và nhẹ nhàng hơn của Hermes Browser Extension: thanh bên nhỏ gọn cho Hermes Agent, dành cho bàn phím và giọng nói.",
   "manifest.extension_name": "MyHermes",
   "manifest.extension_short_name": "MyHermes",
   "manifest.open_extension": "Mở MyHermes",

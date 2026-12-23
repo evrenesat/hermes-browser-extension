@@ -561,7 +561,7 @@ export default Object.freeze({
     "one": "{count} รายการ",
     "other": "{count} รายการ"
   },
-  "manifest.extension_description": "แผงด้านข้างในตัวของเบราว์เซอร์สำหรับ Hermes Agent เชื่อมต่อบริบทเว็บกับรันไทม์ Hermes ในเครื่องหรือระยะไกลของคุณ",
+  "manifest.extension_description": "Hermes Browser Extension เวอร์ชันที่เรียบง่ายและสบายตากว่า: แผงด้านข้างขนาดกะทัดรัดสำหรับ Hermes Agent ออกแบบมาเพื่อแป้นพิมพ์และเสียง",
   "manifest.extension_name": "MyHermes",
   "manifest.extension_short_name": "MyHermes",
   "manifest.open_extension": "เปิด MyHermes",

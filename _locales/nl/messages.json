@@ -8,7 +8,7 @@
     "description": "Hermes Browser extensionShortName"
   },
   "extensionDescription": {
-    "message": "Browser-native zijbalk voor Hermes Agent. Verbind webcontext met uw lokale of externe Hermes-runtime.",
+    "message": "Een vereenvoudigde, rustigere versie van Hermes Browser Extension: een compacte zijbalk voor Hermes Agent, gemaakt voor toetsenbord en spraak.",
     "description": "Hermes Browser extensionDescription"
   },
   "openExtension": {
@@ -2988,7 +2988,7 @@
     "description": "Runtime interface message manifest.command_voice_ask"
   },
   "runtime_manifest_extension_description": {
-    "message": "Browser-native zijbalk voor Hermes Agent. Verbind webcontext met uw lokale of externe Hermes-runtime.",
+    "message": "Een vereenvoudigde, rustigere versie van Hermes Browser Extension: een compacte zijbalk voor Hermes Agent, gemaakt voor toetsenbord en spraak.",
     "description": "Runtime interface message manifest.extension_description"
   },
   "runtime_manifest_extension_name": {

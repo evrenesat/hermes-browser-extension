@@ -8,7 +8,7 @@
     "description": "Hermes Browser extensionShortName"
   },
   "extensionDescription": {
-    "message": "Panel lateral nativo del navegador para Hermes Agent. Conecta el contexto web con tu entorno de ejecución Hermes local o remoto.",
+    "message": "Una versión simplificada y más tranquila de Hermes Browser Extension: un panel lateral compacto para Hermes Agent, pensado para el teclado y la voz.",
     "description": "Hermes Browser extensionDescription"
   },
   "openExtension": {
@@ -2988,7 +2988,7 @@
     "description": "Runtime interface message manifest.command_voice_ask"
   },
   "runtime_manifest_extension_description": {
-    "message": "Panel lateral nativo del navegador para Hermes Agent. Conecta el contexto web con tu entorno de ejecución Hermes local o remoto.",
+    "message": "Una versión simplificada y más tranquila de Hermes Browser Extension: un panel lateral compacto para Hermes Agent, pensado para el teclado y la voz.",
     "description": "Runtime interface message manifest.extension_description"
   },
   "runtime_manifest_extension_name": {

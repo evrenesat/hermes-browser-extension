@@ -561,7 +561,7 @@ export default Object.freeze({
     "one": "{count} आइटम",
     "other": "{count} आइटम"
   },
-  "manifest.extension_description": "Hermes Agent के लिए ब्राउज़र-नेटिव साइड पैनल। वेब संदर्भ को अपने स्थानीय या रिमोट Hermes रनटाइम से कनेक्ट करें।",
+  "manifest.extension_description": "Hermes Browser Extension का सरल और शांत संस्करण: Hermes Agent के लिए एक छोटा साइड पैनल, कीबोर्ड और आवाज़ के लिए बनाया गया।",
   "manifest.extension_name": "MyHermes",
   "manifest.extension_short_name": "MyHermes",
   "manifest.open_extension": "MyHermes खोलें",

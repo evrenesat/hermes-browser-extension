@@ -8,7 +8,7 @@
     "description": "Hermes Browser extensionShortName"
   },
   "extensionDescription": {
-    "message": "Встроенная в браузер боковая панель для Hermes Agent. Подключите веб-контекст к локальной или удалённой среде выполнения Hermes.",
+    "message": "Упрощённая и более спокойная версия Hermes Browser Extension: компактная боковая панель для Hermes Agent, удобная для клавиатуры и голоса.",
     "description": "Hermes Browser extensionDescription"
   },
   "openExtension": {
@@ -2988,7 +2988,7 @@
     "description": "Runtime interface message manifest.command_voice_ask"
   },
   "runtime_manifest_extension_description": {
-    "message": "Встроенная в браузер боковая панель для Hermes Agent. Подключите веб-контекст к локальной или удалённой среде выполнения Hermes.",
+    "message": "Упрощённая и более спокойная версия Hermes Browser Extension: компактная боковая панель для Hermes Agent, удобная для клавиатуры и голоса.",
     "description": "Runtime interface message manifest.extension_description"
   },
   "runtime_manifest_extension_name": {

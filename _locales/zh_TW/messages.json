@@ -8,7 +8,7 @@
     "description": "Hermes Browser extensionShortName"
   },
   "extensionDescription": {
-    "message": "Hermes Agent 的瀏覽器原生側邊欄，可將網頁內容連線到您的本機或遠端 Hermes 執行環境。",
+    "message": "Hermes Browser Extension 的簡化版，介面更清爽：為 Hermes Agent 打造的精簡側邊欄，適合鍵盤與語音操作。",
     "description": "Hermes Browser extensionDescription"
   },
   "openExtension": {
@@ -2988,7 +2988,7 @@
     "description": "Runtime interface message manifest.command_voice_ask"
   },
   "runtime_manifest_extension_description": {
-    "message": "Hermes Agent 的瀏覽器原生側邊欄，可將網頁內容連線到您的本機或遠端 Hermes 執行環境。",
+    "message": "Hermes Browser Extension 的簡化版，介面更清爽：為 Hermes Agent 打造的精簡側邊欄，適合鍵盤與語音操作。",
     "description": "Runtime interface message manifest.extension_description"
   },
   "runtime_manifest_extension_name": {

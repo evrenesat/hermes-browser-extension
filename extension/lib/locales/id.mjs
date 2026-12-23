@@ -561,7 +561,7 @@ export default Object.freeze({
     "one": "{count} item",
     "other": "{count} item"
   },
-  "manifest.extension_description": "Panel samping bawaan browser untuk Hermes Agent. Hubungkan konteks web ke runtime Hermes lokal atau jarak jauh Anda.",
+  "manifest.extension_description": "Versi Hermes Browser Extension yang lebih sederhana dan tenang: panel samping ringkas untuk Hermes Agent, dibuat untuk keyboard dan suara.",
   "manifest.extension_name": "MyHermes",
   "manifest.extension_short_name": "MyHermes",
   "manifest.open_extension": "Buka MyHermes",

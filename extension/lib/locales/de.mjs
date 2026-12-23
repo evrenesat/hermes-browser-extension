@@ -561,7 +561,7 @@ export default Object.freeze({
     "one": "{count} Element",
     "other": "{count} Elemente"
   },
-  "manifest.extension_description": "Native Browser-Seitenleiste für Hermes Agent. Verbindet Webkontext mit Ihrer lokalen oder entfernten Hermes-Laufzeit.",
+  "manifest.extension_description": "Eine vereinfachte, ruhigere Version der Hermes Browser Extension: eine kompakte Seitenleiste für Hermes Agent, gemacht für Tastatur und Sprache.",
   "manifest.extension_name": "MyHermes",
   "manifest.extension_short_name": "MyHermes",
   "manifest.open_extension": "MyHermes öffnen",
