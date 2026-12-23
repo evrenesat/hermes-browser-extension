@@ -561,7 +561,7 @@ export default Object.freeze({
     "one": "{count} アイテム",
     "other": "{count} アイテム"
   },
-  "manifest.extension_description": "Hermes Agent 用のブラウザネイティブサイドパネル。ウェブのコンテキストをローカルまたはリモートの Hermes ランタイムに接続します。",
+  "manifest.extension_description": "Hermes Browser Extension をシンプルで落ち着いたデザインにした版です。キーボードと音声で使える、Hermes Agent 用のコンパクトなサイドパネル。",
   "manifest.extension_name": "MyHermes",
   "manifest.extension_short_name": "MyHermes",
   "manifest.open_extension": "MyHermes を開く",

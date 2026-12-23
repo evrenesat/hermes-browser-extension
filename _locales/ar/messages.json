@@ -8,7 +8,7 @@
     "description": "Hermes Browser extensionShortName"
   },
   "extensionDescription": {
-    "message": "لوحة جانبية مدمجة في المتصفح لـ Hermes Agent. اربط سياق الويب ببيئة تشغيل Hermes المحلية أو البعيدة.",
+    "message": "نسخة مبسّطة وأهدأ من Hermes Browser Extension: لوحة جانبية صغيرة لـ Hermes Agent، مصممة للوحة المفاتيح والصوت.",
     "description": "Hermes Browser extensionDescription"
   },
   "openExtension": {
@@ -2988,7 +2988,7 @@
     "description": "Runtime interface message manifest.command_voice_ask"
   },
   "runtime_manifest_extension_description": {
-    "message": "لوحة جانبية مدمجة في المتصفح لـ Hermes Agent. اربط سياق الويب ببيئة تشغيل Hermes المحلية أو البعيدة.",
+    "message": "نسخة مبسّطة وأهدأ من Hermes Browser Extension: لوحة جانبية صغيرة لـ Hermes Agent، مصممة للوحة المفاتيح والصوت.",
     "description": "Runtime interface message manifest.extension_description"
   },
   "runtime_manifest_extension_name": {

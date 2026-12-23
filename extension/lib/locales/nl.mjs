@@ -561,7 +561,7 @@ export default Object.freeze({
     "one": "{count}-artikel",
     "other": "{count}-artikelen"
   },
-  "manifest.extension_description": "Browser-native zijbalk voor Hermes Agent. Verbind webcontext met uw lokale of externe Hermes-runtime.",
+  "manifest.extension_description": "Een vereenvoudigde, rustigere versie van Hermes Browser Extension: een compacte zijbalk voor Hermes Agent, gemaakt voor toetsenbord en spraak.",
   "manifest.extension_name": "MyHermes",
   "manifest.extension_short_name": "MyHermes",
   "manifest.open_extension": "Open MyHermes",

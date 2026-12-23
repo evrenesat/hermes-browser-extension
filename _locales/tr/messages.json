@@ -8,7 +8,7 @@
     "description": "Hermes Browser extensionShortName"
   },
   "extensionDescription": {
-    "message": "Hermes Agent için tarayıcıya özgü yan panel. Web bağlamını yerel veya uzak Hermes çalışma zamanınıza bağlayın.",
+    "message": "Hermes Browser Extension'ın sadeleştirilmiş, daha sakin bir sürümü: Hermes Agent için klavye ve sesle kullanıma uygun, kompakt bir yan panel.",
     "description": "Hermes Browser extensionDescription"
   },
   "openExtension": {
@@ -2988,7 +2988,7 @@
     "description": "Runtime interface message manifest.command_voice_ask"
   },
   "runtime_manifest_extension_description": {
-    "message": "Hermes Agent için tarayıcıya özgü yan panel. Web bağlamını yerel veya uzak Hermes çalışma zamanınıza bağlayın.",
+    "message": "Hermes Browser Extension'ın sadeleştirilmiş, daha sakin bir sürümü: Hermes Agent için klavye ve sesle kullanıma uygun, kompakt bir yan panel.",
     "description": "Runtime interface message manifest.extension_description"
   },
   "runtime_manifest_extension_name": {

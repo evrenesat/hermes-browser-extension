@@ -561,7 +561,7 @@ export default Object.freeze({
     "one": "{count} öğe",
     "other": "{count} öğe"
   },
-  "manifest.extension_description": "Hermes Agent için tarayıcıya özgü yan panel. Web bağlamını yerel veya uzak Hermes çalışma zamanınıza bağlayın.",
+  "manifest.extension_description": "Hermes Browser Extension'ın sadeleştirilmiş, daha sakin bir sürümü: Hermes Agent için klavye ve sesle kullanıma uygun, kompakt bir yan panel.",
   "manifest.extension_name": "MyHermes",
   "manifest.extension_short_name": "MyHermes",
   "manifest.open_extension": "MyHermes'ı aç",

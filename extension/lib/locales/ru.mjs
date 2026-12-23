@@ -561,7 +561,7 @@ export default Object.freeze({
     "one": "{count} элемент",
     "other": "{count} элементов"
   },
-  "manifest.extension_description": "Встроенная в браузер боковая панель для Hermes Agent. Подключите веб-контекст к локальной или удалённой среде выполнения Hermes.",
+  "manifest.extension_description": "Упрощённая и более спокойная версия Hermes Browser Extension: компактная боковая панель для Hermes Agent, удобная для клавиатуры и голоса.",
   "manifest.extension_name": "MyHermes",
   "manifest.extension_short_name": "MyHermes",
   "manifest.open_extension": "Открыть MyHermes",

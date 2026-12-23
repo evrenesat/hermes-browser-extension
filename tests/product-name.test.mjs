@@ -16,6 +16,7 @@ test('every locale names the extension MyHermes', async () => {
     const messages = await loadLocaleMessages(locale.id);
     assert.equal(messages['manifest.extension_name'], 'MyHermes', locale.id);
     assert.equal(messages['manifest.extension_short_name'], 'MyHermes', locale.id);
+    assert.match(messages[STORE_DESCRIPTION_KEY], /Hermes Browser Extension/, `${locale.id} says what MyHermes is based on`);
     const upstream = Object.entries(messages)
       .filter(([key, message]) => !UPSTREAM_NAME_KEYS.has(key) && /Hermes Browser/.test(JSON.stringify(message)))
       .map(([key]) => key);

@@ -561,7 +561,7 @@ export default Object.freeze({
     "one": "{count} عنصر",
     "other": "{count} عناصر"
   },
-  "manifest.extension_description": "لوحة جانبية مدمجة في المتصفح لـ Hermes Agent. اربط سياق الويب ببيئة تشغيل Hermes المحلية أو البعيدة.",
+  "manifest.extension_description": "نسخة مبسّطة وأهدأ من Hermes Browser Extension: لوحة جانبية صغيرة لـ Hermes Agent، مصممة للوحة المفاتيح والصوت.",
   "manifest.extension_name": "MyHermes",
   "manifest.extension_short_name": "MyHermes",
   "manifest.open_extension": "افتح MyHermes",

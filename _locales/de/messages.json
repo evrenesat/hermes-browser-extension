@@ -8,7 +8,7 @@
     "description": "Hermes Browser extensionShortName"
   },
   "extensionDescription": {
-    "message": "Native Browser-Seitenleiste für Hermes Agent. Verbindet Webkontext mit Ihrer lokalen oder entfernten Hermes-Laufzeit.",
+    "message": "Eine vereinfachte, ruhigere Version der Hermes Browser Extension: eine kompakte Seitenleiste für Hermes Agent, gemacht für Tastatur und Sprache.",
     "description": "Hermes Browser extensionDescription"
   },
   "openExtension": {
@@ -2988,7 +2988,7 @@
     "description": "Runtime interface message manifest.command_voice_ask"
   },
   "runtime_manifest_extension_description": {
-    "message": "Native Browser-Seitenleiste für Hermes Agent. Verbindet Webkontext mit Ihrer lokalen oder entfernten Hermes-Laufzeit.",
+    "message": "Eine vereinfachte, ruhigere Version der Hermes Browser Extension: eine kompakte Seitenleiste für Hermes Agent, gemacht für Tastatur und Sprache.",
     "description": "Runtime interface message manifest.extension_description"
   },
   "runtime_manifest_extension_name": {

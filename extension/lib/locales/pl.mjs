@@ -561,7 +561,7 @@ export default Object.freeze({
     "one": "Pozycja {count}",
     "other": "Elementy {count}"
   },
-  "manifest.extension_description": "Natywny dla przeglądarki panel boczny dla Hermes Agent. Połącz kontekst internetowy z lokalnym lub zdalnym środowiskiem wykonawczym Hermes.",
+  "manifest.extension_description": "Uproszczona, spokojniejsza wersja Hermes Browser Extension: kompaktowy panel boczny dla Hermes Agent, stworzony do obsługi klawiaturą i głosem.",
   "manifest.extension_name": "MyHermes",
   "manifest.extension_short_name": "MyHermes",
   "manifest.open_extension": "Otwórz MyHermes",

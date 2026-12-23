@@ -561,7 +561,7 @@ export default Object.freeze({
     "one": "{count} elemento",
     "other": "{count} elementos"
   },
-  "manifest.extension_description": "Panel lateral nativo del navegador para Hermes Agent. Conecta el contexto web con tu entorno de ejecución Hermes local o remoto.",
+  "manifest.extension_description": "Una versión simplificada y más tranquila de Hermes Browser Extension: un panel lateral compacto para Hermes Agent, pensado para el teclado y la voz.",
   "manifest.extension_name": "MyHermes",
   "manifest.extension_short_name": "MyHermes",
   "manifest.open_extension": "Abrir MyHermes",
