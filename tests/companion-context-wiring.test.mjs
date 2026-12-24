@@ -210,7 +210,7 @@ test('a refused or failing upload never throws, and a vanished route stops later
   assert.equal(await helperD.run({ ...TURN(), context: null }), false, 'a malformed turn is swallowed');
 });
 
-test('capture wiring: the upload happens before the final consent read and stays fail-soft', () => {
+test('capture wiring: uploads are stateless, pre-consent, and pause after refusals', () => {
   const sender = panel.match(/async function askHermes\([\s\S]*?\n\}/)?.[0] || '';
   assert.ok(sender.includes('uploadCompanionCapture('), 'the send path uploads the capture');
   const resolverIndex = sender.indexOf('await turnOptions.resolveUserText()');
@@ -219,7 +219,8 @@ test('capture wiring: the upload happens before the final consent read and stays
   assert.ok(uploadAt >= 0 && uploadAt < resolverIndex, 'the capture upload is awaited before the consent resolver');
   const consentSlice = sender.slice(sender.indexOf('\n', resolverIndex) + 1, submitIndex);
   assert.doesNotMatch(consentSlice, /\bawait\b/, 'the consent gate stays the last await before the send');
-  assert.match(sender, /captureIdForFingerprint\(/);
-  assert.match(sender, /rememberCaptureForFingerprint\(/);
-  assert.match(sender, /if \(uploaded\.ok\) \{/, 'fail-soft: a failed upload leaves the turn unchanged');
+  // No dead-id reuse: the panel never caches capture ids across turns.
+  assert.doesNotMatch(sender, /captureIdFor|rememberCapture/);
+  assert.match(sender, /!captureUploadsRefused/, 'refused uploads pause until the next fresh probe');
+  assert.match(sender, /noteCaptureUploadRefused\(uploaded\.status\)/);
 });

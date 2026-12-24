@@ -161,8 +161,8 @@ def pre_tool_call(**kwargs: Any) -> dict[str, str] | None:
             tools.grant_lease(
                 "capture_chunk",
                 result,
+                f"{capture_id}:{offset}:{chunk_chars}",
                 identity=identity,
-                parameter=f"{capture_id}:{offset}:{chunk_chars}",
             )
             return None
 

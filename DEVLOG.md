@@ -1,5 +1,13 @@
 # DEVLOG
 
+## 2026-12-24: whole pages reach Hermes, every time
+
+- Capture chunk-pull itself was already on `main`; this change closes two gaps found while preparing the install on the Hermes host.
+- Plugin: the chunk-tool lease was granted under the wrong key, so a call without a runtime identity could never take it. The key is now the one the handler recomputes (`capture_id:offset:chunk_chars`), and a test covers the same-context path.
+- Panel: the capture id is no longer reused across turns. The plugin drops captures after a gateway restart or when its shelf is full, and a reused dead id cut the agent's view short with no way to recover. Every truncated full-depth turn uploads afresh.
+- A refused upload (route missing, capture off) pauses uploads until the next fresh plugin probe, so a host without the plugin pays no extra round trip per turn.
+- Three plugin tests that sat after `unittest.main()` and never ran now run (clipped flag, byte-cap eviction, same-context lease).
+
 ## 2026-12-23: MyHermes name and signed Firefox releases
 
 - The extension is now called MyHermes in every locale. Protocol markers, session titles and the plugin ID keep the upstream name (list in `ARCHITECTURE.md`).

@@ -6339,6 +6339,7 @@ async function refreshCompanionPluginStatus({ force = false } = {}) {
     else if (result.state !== COMPANION_STATES.unreachable) capabilityRuntime.ledger.forgetProbe(id);
   }
   if (result.state !== COMPANION_STATES.unreachable) companionProbe = { result, identityKey, gatewayUrl: settings.gatewayUrl };
+  captureUploadsRefused = false;
   refreshCapabilityViews();
   // The plugin may be what serves Hermes Control here (companionControlSupport).
   renderBrowserControl();
@@ -28907,13 +28908,12 @@ async function askHermes(userText, turnAttachments = [...attachments], turnOptio
     // Capture chunk-pull: when the page text was cut and the plugin accepts
     // captures, park the full processed text BEFORE the final consent read (the
     // consent gate allows no awaits between its read and the send). The
-    // plugin-issued id rides in the envelope; reuse it while the page text is
-    // unchanged (the plugin refreshes the binding on every turn that names it).
+    // plugin-issued id rides in the envelope; it is never reused across turns.
     // Fail-soft: any problem sends the turn exactly as it would have been
     // without chunking, and the dashboard-WS transport is untouched.
     const currentSessionId = String(settings.sessionId || '').trim();
     const captureTextForTurn = String(context.pageContext?.captureText || '');
-    if (settings.contextDepth === 'full' && settings.includePageText !== false && !dashboardTransport && captureTextForTurn) {
+    if (settings.contextDepth === 'full' && settings.includePageText !== false && !dashboardTransport && captureTextForTurn && !captureUploadsRefused) {
       const capturePlanFor = () => {
         syncCapabilityRuntime();
         const current = companionProbe && companionProbe.identityKey === capabilityRuntime.ledger.identityKey ? companionProbe.result : null;
@@ -28925,16 +28925,11 @@ async function askHermes(userText, turnAttachments = [...attachments], turnOptio
         capturePlan = capturePlanFor();
       }
       if (capturePlan === 'upload') {
-        const fingerprint = `${currentSessionId}:${captureTextFingerprint(captureTextForTurn)}`;
-        const reused = captureIdForFingerprint(fingerprint);
-        if (reused) {
-          context.pageContext = { ...context.pageContext, capture: { id: reused.id, chunkChars: reused.chunkChars } };
+        const uploaded = await uploadCompanionCapture({ fetchFn: (path, init) => apiFetch(path, init), sessionId: currentSessionId, text: captureTextForTurn, clipped: context.pageContext?.captureClipped === true });
+        if (uploaded.ok) {
+          context.pageContext = { ...context.pageContext, capture: { id: uploaded.capture_id, chunkChars: uploaded.chunk_chars } };
         } else {
-          const uploaded = await uploadCompanionCapture({ fetchFn: (path, init) => apiFetch(path, init), sessionId: currentSessionId, text: captureTextForTurn, clipped: context.pageContext?.captureClipped === true });
-          if (uploaded.ok) {
-            rememberCaptureForFingerprint(fingerprint, uploaded);
-            context.pageContext = { ...context.pageContext, capture: { id: uploaded.capture_id, chunkChars: uploaded.chunk_chars } };
-          }
+          noteCaptureUploadRefused(uploaded.status);
         }
       }
     }
@@ -29992,38 +29987,16 @@ function serializePreparedContextMenuTurn(turn, browserControl) {
 // right before the turn goes out; the plugin binds it to that turn only if the turn names
 // the same hash. Fail-soft: any problem leaves the turn exactly as it would have been, and
 // a gateway without the plugin (or without the route) never sees a request.
-// Capture chunk-pull reuse: while the page hash is unchanged, the same
-// plugin-issued capture id stays valid — every turn whose envelope names it
-// refreshes the plugin-side binding, so re-uploading identical text would
-// only burn the route's budget.
-const CAPTURE_REUSE_TTL_MS = 25 * 60 * 1000;
-const captureIdsByContextHash = new Map();
+// Capture uploads are deliberately stateless on this side: the plugin drops
+// captures in ordinary ways (gateway restart, per-session and global LRU
+// eviction, expired pending uploads), and reusing a dead id would truncate
+// the agent's view with no recourse. Every truncated full-depth turn uploads
+// afresh. Refusals (route gone, capture disabled) pause uploads until the
+// next fresh probe instead of paying the round trip every turn.
+let captureUploadsRefused = false;
 
-function captureTextFingerprint(text) {
-  let hash = 5381;
-  for (let index = 0; index < text.length; index += 1) {
-    hash = ((hash * 33) ^ text.charCodeAt(index)) >>> 0;
-  }
-  return `${text.length}:${hash.toString(16)}`;
-}
-
-function rememberCaptureForFingerprint(fingerprint, uploaded) {
-  const key = String(fingerprint || '');
-  if (!key || !uploaded?.capture_id) return;
-  const now = Date.now();
-  for (const [existing, entry] of captureIdsByContextHash) {
-    if (now - entry.at > CAPTURE_REUSE_TTL_MS) captureIdsByContextHash.delete(existing);
-  }
-  captureIdsByContextHash.set(key, { id: uploaded.capture_id, chunkChars: uploaded.chunk_chars, at: now });
-  while (captureIdsByContextHash.size > 8) {
-    captureIdsByContextHash.delete(captureIdsByContextHash.keys().next().value);
-  }
-}
-
-function captureIdForFingerprint(fingerprint) {
-  const entry = captureIdsByContextHash.get(String(fingerprint || ''));
-  if (!entry || Date.now() - entry.at > CAPTURE_REUSE_TTL_MS) return null;
-  return entry;
+function noteCaptureUploadRefused(status) {
+  if ([404, 405, 422].includes(Number(status) || 0)) captureUploadsRefused = true;
 }
 
 async function uploadReferenceContextToCompanion({ context, promptTabs, selectedPromptTabs, scope, protocolSettings, contextHash, dashboardTransport = false } = {}) {
