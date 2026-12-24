@@ -31,7 +31,6 @@ jobs:
       - name: Test the local build
         env:
           FIREFOX_BUILD_NUMBER: ''
-        # Two timing tests fail at random (see DEVLOG.md), so a failure has to happen twice to count.
         run: npm run build && npm run verify
       - name: Build the release
         run: npm run build:firefox && npm run lint:firefox
