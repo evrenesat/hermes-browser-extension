@@ -46,6 +46,7 @@
     "review:event:dry-run": "node scripts/hermes-review-github-event.mjs --dry-run",
     "review:watch": "node scripts/hermes-review-watch.mjs",
     "review:watch:dry-run": "node scripts/hermes-review-watch.mjs --dry-run",
+    "test:plugin": "python3 -m unittest discover -s tests -p 'test_*.py' && python3 tests/companion-plugin-review-regressions.py",
     "test:pytools": "python -m unittest discover -s tests/pytools",
     "bench:startup": "node scripts/bench-startup.mjs",
     "test:hover-guard": "npm run build && node -e \"process.env.HOVER_GUARD_ONLY='1'; import('./tests/e2e-effort-slider.mjs')\"",

@@ -142,19 +142,6 @@ class Regressions(unittest.TestCase):
         self.assertFalse(store._records, 'idle expired records retained')
         self.assertFalse(store._uploads, 'idle expired uploads retained')
 
-    def test_base_also_retains_idle_records(self):
-        source = subprocess.check_output(['git', 'show', 'origin/main:companion-plugin/context_store.py'], cwd=root.parent, text=True, encoding='utf8')
-        import types
-        base = types.ModuleType('review_plugin.base_context_store')
-        base.__package__ = 'review_plugin'
-        sys.modules[base.__name__] = base
-        exec(compile(source, 'origin/main:companion-plugin/context_store.py', 'exec'), base.__dict__)
-        store = base.BrowserContextStore(ttl_seconds=0.05)
-        owner = base.ContextOwner('principal', 'session', 'turn', 'task')
-        store.put_bcp_v2(turn('hashA', 'record'), owner)
-        time.sleep(0.3)
-        self.assertTrue(store._records, 'base retained no expired record')
-
     def test_expired_idle_upload_is_removed(self):
         store = storemod.BrowserContextStore(upload_ttl_seconds=0.05)
         store.put_session_upload('session', turn('hashB', 'upload'))

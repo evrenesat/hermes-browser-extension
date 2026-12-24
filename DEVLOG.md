@@ -1,5 +1,12 @@
 # DEVLOG
 
+## 2026-12-24: the two random test failures are fixed
+
+- `review-queue` "simultaneous processes" was a real fault, not a slow machine: `acquireReviewLock` made its recovery guard with `open(wx)` and wrote the owner into it afterwards, so a second process could read the empty guard, take it for a dead owner's, delete it and recover the lock at the same time. Two processes then held the lock together (about 1 run in 4 under load). The guard is now written to a private file and linked into place whole, and a dead owner's guard is removed only if it is still that same file. New test: a half-written guard holds the others back.
+- `markdown-blocks` "malformed links never rescan" measured wall time against 100 ms. It now measures CPU time (limit 500 ms), which a busy machine does not stretch and a rescan of the failed target still blows through.
+- Removed `test_base_also_retains_idle_records`: it asserted that `origin/main` still has the idle-record bug, so it failed once the fix was on main. The plugin Python tests now run in CI (`npm run test:plugin`).
+- CI and the release job no longer run the checks twice.
+
 ## 2026-12-23: MyHermes name and signed Firefox releases
 
 - The extension is now called MyHermes in every locale. Protocol markers, session titles and the plugin ID keep the upstream name (list in `ARCHITECTURE.md`).
@@ -7,7 +14,7 @@
 - Every merge to `main` signs an unlisted build and publishes it as a GitHub release. Firefox updates from `updates.json` in the latest release.
 - The in-app update check now looks at this repo. Signed builds say that Firefox does the updating and hide "Update now".
 - Verified in Firefox 162 with a clean profile: a permanent install of 0.4.0.1 updated to 0.4.0.2 through both the background check and Check for Updates. Firefox's automation mode turns add-on updates off, so such a test needs `remote.prefs.recommended=false`.
-- Two timing tests fail at random on a busy machine: `markdown-blocks` "malformed links never rescan" and `review-queue` "simultaneous processes". CI and the release job retry the checks once, so only a repeated failure blocks a release. Follow-up: make both tests deterministic.
+- Two timing tests failed at random on a busy machine (fixed on 24 Dec, see above).
 - The signed package leaves out the Rules fonts, which are licensed to the upstream project only. The CSS fallbacks apply.
 - Dropped the test and ignore rule that kept GitHub workflows out of the repo, and the listed-channel signing script.
 
