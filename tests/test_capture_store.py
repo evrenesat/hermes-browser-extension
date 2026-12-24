@@ -175,6 +175,43 @@ class EnvelopeIntegrationTests(unittest.TestCase):
         denied = json.loads(tools.browser_get_capture_chunk(hook_kwargs['args'], session_id='session', task_id='task1'))
         self.assertFalse(denied['available'])
 
+    def test_lease_flow_same_context_path(self):
+        """A grant made without a trusted runtime identity is still takeable
+        by the handler in the same execution context (the ContextVar lease)."""
+        store = storemod.BrowserContextStore()
+        hooks.set_store(store)
+        uploaded = store.captures.upload('session', 'w' * 30_000)
+        envelope = turn('page', capture={'id': uploaded['capture_id'], 'totalChars': 30_000, 'deliveredChars': 4, 'chunkChars': 24000})
+        store.put_bcp_v2(envelope, hook_owner())
+        hook_kwargs = {'tool_name': 'browser_get_capture_chunk', 'args': {'capture_id': uploaded['capture_id'], 'offset': 4, 'chunk_chars': 24000}, 'session_id': 'session', 'task_id': 'task1', 'turn_id': 'turn1'}
+        hooks.pre_llm_call(**{**hook_kwargs, 'user_message': envelope, 'tool_name': None})
+        assert hooks.pre_tool_call(**hook_kwargs) is None
+        # Same-context take: no session_id/task_id kwargs at all.
+        result = json.loads(tools.browser_get_capture_chunk(hook_kwargs['args']))
+        self.assertTrue(result['available'])
+        self.assertEqual(result['offset'], 4)
+        self.assertEqual(result['chunk'], 'w' * 24000)
+
+    def test_byte_cap_evicts_oldest_adopted(self):
+        store = capturemod.CaptureStore(max_chars=1000, max_bytes=2000, max_total_bytes=2500)
+        first = store.upload('s', 'a' * 900)['capture_id']
+        store.adopt_or_refresh(first, hook_owner('s'))
+        second = store.upload('s', 'b' * 900)['capture_id']
+        store.adopt_or_refresh(second, hook_owner('s'))
+        # 1800 bytes fit; a third capture pushes the shelf over 2500 and the
+        # oldest adopted capture is evicted.
+        third = store.upload('s', 'c' * 900)['capture_id']
+        store.adopt_or_refresh(third, hook_owner('s'))
+        self.assertIsNone(store.read_chunk(first, hook_owner('s'), 0, None))
+        self.assertIsNotNone(store.read_chunk(third, hook_owner('s'), 0, None))
+
+    def test_upload_records_clipped(self):
+        store = capturemod.CaptureStore()
+        capture_id = store.upload('s', 'text2', clipped=True)['capture_id']
+        store.adopt_or_refresh(capture_id, hook_owner('s'))
+        chunk = store.read_chunk(capture_id, hook_owner('s'), 0, None)
+        self.assertTrue(chunk['clipped'])
+
 
 if __name__ == '__main__':
     unittest.main()
