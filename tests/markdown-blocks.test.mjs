@@ -220,10 +220,13 @@ test('malformed links never rescan a failed target, so hostile replies render at
     '[a]((x)('.repeat(50_000),
   ];
   for (const input of hostile) {
-    const begin = Date.now();
+    // CPU time, not wall time: a busy machine delays a process without making it work more,
+    // while a rescan of the failed target costs seconds of CPU.
+    const begin = process.cpuUsage();
     const html = renderMarkdown(input);
-    const elapsed = Date.now() - begin;
-    assert.ok(elapsed < 100, `rendered in ${elapsed} ms`);
+    const used = process.cpuUsage(begin);
+    const elapsed = (used.user + used.system) / 1000;
+    assert.ok(elapsed < 500, `rendered in ${elapsed} ms of CPU`);
     // No Markdown link is made (a long bare URL may still be linked as itself).
     assert.doesNotMatch(html, />[ab]<\/a>/);
   }

@@ -18,6 +18,6 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - run: npm run build
-      # Two timing tests fail at random (see DEVLOG.md), so a failure has to happen twice to count.
-      - run: npm run verify || npm run verify
+      - run: npm run verify
       - run: npm run lint:firefox
+      - run: npm run test:plugin

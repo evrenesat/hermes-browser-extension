@@ -160,3 +160,31 @@ test('simultaneous processes recovering a dead owner cannot overlap their critic
   assert.ok(records.some((r) => r.granted));
   assert.equal(fs.existsSync(`${filename}.lock`), false);
 });
+
+test('a recovery guard that is still being written is never taken for a dead owner\'s', async (t) => {
+  const directory = temporary(t);
+  const filename = path.join(directory, 'ledger.json');
+  const departed = spawn(process.execPath, ['-e', '']);
+  await new Promise((resolve) => departed.once('exit', resolve));
+  fs.writeFileSync(`${filename}.lock`, JSON.stringify({ pid: departed.pid, token: 'departed' }));
+  // The reclaimer created its guard but has not written into it yet.
+  fs.writeFileSync(`${filename}.lock.reclaim`, '');
+  const moduleURL = new URL('../scripts/hermes-review-queue.mjs', import.meta.url).href;
+  const code = `
+    import { acquireReviewLock } from ${JSON.stringify(moduleURL)};
+    const release = acquireReviewLock(${JSON.stringify(filename)});
+    process.send({ granted: true });
+    release();
+  `;
+  const child = spawn(process.execPath, ['--input-type=module', '-e', code], { stdio: ['ignore', 'ignore', 'pipe', 'ipc'] });
+  t.after(() => child.kill());
+  const messages = [];
+  child.on('message', (message) => messages.push(message));
+  const exited = new Promise((resolve) => child.once('exit', resolve));
+  await new Promise((resolve) => setTimeout(resolve, 400));
+  assert.deepEqual(messages, [], 'the guard of a reclaimer that is mid-write must hold the others back');
+  assert.equal(JSON.parse(fs.readFileSync(`${filename}.lock`, 'utf8')).token, 'departed');
+  fs.unlinkSync(`${filename}.lock.reclaim`);
+  assert.equal(await exited, 0);
+  assert.deepEqual(messages, [{ granted: true }]);
+});

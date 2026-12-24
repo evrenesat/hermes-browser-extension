@@ -111,43 +111,49 @@ export function acquireReviewLock(filename) {
     const guard = `${lock}.reclaim`;
     const spin = () => { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5); };
     const deadline = Date.now() + 15_000;
-    let reclaimFd;
+    // The guard is published whole: written to a private file and linked into place, so no
+    // other process can ever read it half written and take it for a dead owner's.
+    const takeGuard = () => {
+      const staged = `${guard}.${process.pid}.${token}`;
+      fs.writeFileSync(staged, JSON.stringify({ pid: process.pid, token, started: new Date().toISOString() }));
+      try { fs.linkSync(staged, guard); return true; }
+      catch (linkError) { if (linkError.code === 'EEXIST') return false; throw linkError; }
+      finally { fs.unlinkSync(staged); }
+    };
     for (;;) {
-      try {
-        reclaimFd = fs.openSync(guard, 'wx');
-        break;
-      } catch (guardError) {
-        if (guardError.code !== 'EEXIST') throw guardError;
-        if (Date.now() >= deadline) throw new Error('Review lock recovery timed out waiting for the reclaim guard');
-        // Stale lock may already be gone; take it without reclaiming.
-        if (!fs.existsSync(lock)) {
+      if (takeGuard()) break;
+      if (Date.now() >= deadline) throw new Error('Review lock recovery timed out waiting for the reclaim guard');
+      // Stale lock may already be gone; take it without reclaiming.
+      if (!fs.existsSync(lock)) {
+        try {
+          create();
+        } catch (e) {
+          if (e.code === 'EEXIST') { spin(); continue; }
+          throw e;
+        }
+        return () => {
           try {
-            create();
-          } catch (e) {
-            if (e.code === 'EEXIST') { spin(); continue; }
-            throw e;
-          }
-          return () => {
-            try {
-              const owner = JSON.parse(fs.readFileSync(lock, 'utf8'));
-              if (owner.token === token && owner.pid === process.pid) fs.unlinkSync(lock);
-            } catch (err) { if (err.code !== 'ENOENT' && !(err instanceof SyntaxError)) throw err; }
-          };
-        }
-        // Another reclaimer holds `guard`: wait until it finishes or prove it is dead.
-        let guardOwner = null;
-        try { guardOwner = JSON.parse(fs.readFileSync(guard, 'utf8')); } catch { /* incomplete guard */ }
-        let guardAlive = false;
-        if (Number.isSafeInteger(guardOwner?.pid) && guardOwner.pid > 0) {
-          try { process.kill(guardOwner.pid, 0); guardAlive = true; } catch (probe) { guardAlive = probe.code !== 'ESRCH'; }
-        }
-        if (guardAlive) { spin(); continue; }
-        try { fs.unlinkSync(guard); } catch { spin(); continue; }
+            const owner = JSON.parse(fs.readFileSync(lock, 'utf8'));
+            if (owner.token === token && owner.pid === process.pid) fs.unlinkSync(lock);
+          } catch (err) { if (err.code !== 'ENOENT' && !(err instanceof SyntaxError)) throw err; }
+        };
       }
+      // Another reclaimer holds `guard`: wait until it finishes or prove it is dead.
+      let guardOwner = null;
+      try { guardOwner = JSON.parse(fs.readFileSync(guard, 'utf8')); } catch { /* guard just released */ }
+      let guardAlive = true;
+      if (Number.isSafeInteger(guardOwner?.pid) && guardOwner.pid > 0) {
+        try { process.kill(guardOwner.pid, 0); } catch (probe) { guardAlive = probe.code !== 'ESRCH'; }
+      }
+      if (guardAlive) { spin(); continue; }
+      // A dead owner's guard is removed only if it is still that very file.
+      try {
+        const again = JSON.parse(fs.readFileSync(guard, 'utf8'));
+        if (again.token === guardOwner.token) fs.unlinkSync(guard);
+      } catch { /* released or replaced meanwhile */ }
     }
     let failure = null;
     try {
-      fs.writeFileSync(reclaimFd, JSON.stringify({ pid: process.pid, token, started: new Date().toISOString() }));
       // Re-read only after taking the recovery guard. A competitor may already
       // have replaced the stale owner while we were waiting to reach this code.
       const owner = JSON.parse(fs.readFileSync(lock, 'utf8'));
@@ -161,7 +167,6 @@ export function acquireReviewLock(filename) {
     finally {
       // Cleanup never masks the real failure: a throw here would replace the
       // original error and hide why the run was refused.
-      try { fs.closeSync(reclaimFd); } catch { /* already closed */ }
       try { fs.unlinkSync(guard); } catch (e) { if (e.code !== 'ENOENT' && !failure) failure = e; }
     }
     if (failure) throw failure;
